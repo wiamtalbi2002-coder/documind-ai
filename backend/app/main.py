@@ -1,5 +1,6 @@
 ﻿from fastapi import FastAPI
 
+from app.api.documents import router as documents_router
 from app.db import Base, engine
 from app.models.document import Document  # noqa: F401 - enregistre la table
 
@@ -12,8 +13,10 @@ app = FastAPI(
     version="0.1.0",
 )
 
+app.include_router(documents_router)
 
-@app.get("/health")
+
+@app.get("/health", tags=["system"])
 def health():
     """Vérifie que l'API fonctionne."""
     return {"status": "ok"}
