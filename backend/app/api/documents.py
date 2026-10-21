@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.models.document import Document
+from app.services.classifier import classify
 from app.services.text_extractor import IMAGE_EXTENSIONS, extract_text
 
 # Dossier de stockage des fichiers : documind-ai/uploads (ignoré par Git)
@@ -32,6 +33,10 @@ class DocumentOut(BaseModel):
     extraction_method: str | None
     ocr_confidence: float | None
     category: str | None
+    category_confidence: float | None
+    category_reason: str | None
+    classification_method: str | None
+    classification_time_ms: int | None
     status: str
     processing_time_ms: int | None
     created_at: datetime
@@ -40,7 +45,7 @@ class DocumentOut(BaseModel):
 
 @router.post("", response_model=DocumentOut, status_code=201)
 def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db)):
-    """Importe un document (PDF ou image), extrait son texte et l'enregistre."""
+    """Importe un document (PDF ou image), extrait son texte, le classe et l'enregistre."""
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         accepted = ", ".join(sorted(ALLOWED_EXTENSIONS))
@@ -51,22 +56,31 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
     with stored_path.open("wb") as f:
         shutil.copyfileobj(file.file, f)
 
+    # 1. Extraction du texte (natif ou OCR)
     try:
-        result = extract_text(str(stored_path))
+        extraction = extract_text(str(stored_path))
     except Exception as exc:
         stored_path.unlink(missing_ok=True)
         raise HTTPException(422, f"Impossible de lire ce fichier : {exc}")
+
+    # 2. Classification (LLM, avec secours par mots-clés)
+    classification = classify(extraction["text"])
 
     doc = Document(
         filename=file.filename,
         file_path=str(stored_path),
         content_type=file.content_type,
-        page_count=result["page_count"],
-        extracted_text=result["text"],
-        extraction_method=result["method"],
-        ocr_confidence=result["ocr_confidence"],
-        status="text_extracted" if result["text"] else "empty",
-        processing_time_ms=result["duration_ms"],
+        page_count=extraction["page_count"],
+        extracted_text=extraction["text"],
+        extraction_method=extraction["method"],
+        ocr_confidence=extraction["ocr_confidence"],
+        category=classification["category"],
+        category_confidence=classification["confidence"],
+        category_reason=classification["reason"],
+        classification_method=classification["method"],
+        classification_time_ms=classification["duration_ms"],
+        status="classified" if extraction["text"] else "empty",
+        processing_time_ms=extraction["duration_ms"] + classification["duration_ms"],
     )
     db.add(doc)
     db.commit()
