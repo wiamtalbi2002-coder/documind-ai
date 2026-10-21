@@ -2,15 +2,18 @@
 import requests
 import streamlit as st
 
+from theme import SCAN_HTML, apply_theme
+
 API_URL = "http://127.0.0.1:8000"
 
 STATUS_LABELS = {
-    "uploaded": "📥 Importé",
-    "text_extracted": "✅ Texte extrait",
-    "needs_ocr": "🔍 OCR nécessaire",
+    "uploaded": "Importé",
+    "text_extracted": "Texte extrait",
+    "needs_ocr": "OCR nécessaire",
 }
 
-st.set_page_config(page_title="DocuMind AI", page_icon="📄", layout="wide")
+st.set_page_config(page_title="DocuMind AI", page_icon=":material/auto_awesome:", layout="wide")
+apply_theme()
 
 
 def api_is_up() -> bool:
@@ -22,44 +25,53 @@ def api_is_up() -> bool:
 
 # ---------- Barre latérale ----------
 with st.sidebar:
-    st.title("📄 DocuMind AI")
-    st.caption("Numérisation et analyse intelligente de documents")
+    st.markdown('<div class="brand">DocuMind AI</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="brand-sub">Numérisation et analyse intelligente de documents</div>',
+        unsafe_allow_html=True,
+    )
     if api_is_up():
-        st.success("API connectée")
+        st.success("API connectée", icon=":material/favorite:")
     else:
-        st.error("API injoignable. Lancez : uvicorn app.main:app --reload")
+        st.error("API injoignable. Lancez : uvicorn app.main:app --reload", icon=":material/cloud_off:")
         st.stop()
 
-tab_upload, tab_history = st.tabs(["📤 Importer", "🗂️ Historique"])
+tab_upload, tab_history = st.tabs([":material/upload_file: Importer", ":material/history: Historique"])
 
 # ---------- Onglet Importer ----------
 with tab_upload:
     st.header("Importer un document")
     uploaded = st.file_uploader("Déposez un fichier PDF", type=["pdf"])
 
-    if uploaded and st.button("Analyser le document", type="primary"):
-        with st.spinner("Traitement en cours..."):
-            response = requests.post(
-                f"{API_URL}/documents",
-                files={"file": (uploaded.name, uploaded.getvalue(), uploaded.type)},
-                timeout=120,
-            )
+    if uploaded and st.button("Analyser le document", type="primary", icon=":material/auto_awesome:"):
+        scan = st.empty()
+        scan.markdown(SCAN_HTML, unsafe_allow_html=True)
+
+        response = requests.post(
+            f"{API_URL}/documents",
+            files={"file": (uploaded.name, uploaded.getvalue(), uploaded.type)},
+            timeout=120,
+        )
+        scan.empty()
 
         if response.status_code == 201:
             doc = response.json()
-            st.success(f"Document #{doc['id']} traité avec succès")
+            st.success(f"Document #{doc['id']} traité avec succès", icon=":material/check_circle:")
 
             col1, col2, col3 = st.columns(3)
-            col1.metric("Pages", doc["page_count"])
-            col2.metric("Méthode d'extraction", doc["extraction_method"])
-            col3.metric("Temps de traitement", f"{doc['processing_time_ms']} ms")
+            col1.metric(":material/description: Pages", doc["page_count"])
+            col2.metric(":material/manage_search: Méthode", doc["extraction_method"])
+            col3.metric(":material/timer: Temps", f"{doc['processing_time_ms']} ms")
 
             if doc["status"] == "needs_ocr":
-                st.warning("Aucun texte trouvé : ce document semble être un scan. L'OCR sera ajouté prochainement.")
+                st.warning(
+                    "Aucun texte trouvé : ce document semble être un scan. L'OCR sera ajouté prochainement.",
+                    icon=":material/document_scanner:",
+                )
 
             st.text_area("Texte extrait", doc["extracted_text"] or "", height=400, key="upload_text")
         else:
-            st.error(response.json().get("detail", "Erreur inconnue"))
+            st.error(response.json().get("detail", "Erreur inconnue"), icon=":material/error:")
 
 # ---------- Onglet Historique ----------
 with tab_history:
@@ -67,7 +79,7 @@ with tab_history:
     docs = requests.get(f"{API_URL}/documents", timeout=10).json()
 
     if not docs:
-        st.info("Aucun document traité pour l'instant.")
+        st.info("Aucun document traité pour l'instant", icon=":material/inbox:")
     else:
         df = pd.DataFrame(docs)
         df["status"] = df["status"].map(STATUS_LABELS).fillna(df["status"])
