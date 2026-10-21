@@ -10,13 +10,13 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.models.document import Document
-from app.services.text_extractor import extract_text_from_pdf
+from app.services.text_extractor import IMAGE_EXTENSIONS, extract_text
 
 # Dossier de stockage des fichiers : documind-ai/uploads (ignoré par Git)
 UPLOAD_DIR = Path(__file__).resolve().parents[3] / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
-ALLOWED_EXTENSIONS = {".pdf"}
+ALLOWED_EXTENSIONS = {".pdf"} | IMAGE_EXTENSIONS
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -30,6 +30,7 @@ class DocumentOut(BaseModel):
     content_type: str | None
     page_count: int | None
     extraction_method: str | None
+    ocr_confidence: float | None
     category: str | None
     status: str
     processing_time_ms: int | None
@@ -39,10 +40,11 @@ class DocumentOut(BaseModel):
 
 @router.post("", response_model=DocumentOut, status_code=201)
 def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db)):
-    """Importe un document, extrait son texte et l'enregistre."""
+    """Importe un document (PDF ou image), extrait son texte et l'enregistre."""
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
-        raise HTTPException(400, f"Format non supporté : {ext}. Formats acceptés : PDF.")
+        accepted = ", ".join(sorted(ALLOWED_EXTENSIONS))
+        raise HTTPException(400, f"Format non supporté : {ext}. Formats acceptés : {accepted}")
 
     # Nom unique pour éviter d'écraser un fichier existant
     stored_path = UPLOAD_DIR / f"{uuid.uuid4().hex}{ext}"
@@ -50,10 +52,10 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
         shutil.copyfileobj(file.file, f)
 
     try:
-        result = extract_text_from_pdf(str(stored_path))
-    except Exception:
+        result = extract_text(str(stored_path))
+    except Exception as exc:
         stored_path.unlink(missing_ok=True)
-        raise HTTPException(422, "Impossible de lire ce PDF (fichier corrompu ?).")
+        raise HTTPException(422, f"Impossible de lire ce fichier : {exc}")
 
     doc = Document(
         filename=file.filename,
@@ -62,7 +64,8 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
         page_count=result["page_count"],
         extracted_text=result["text"],
         extraction_method=result["method"],
-        status="text_extracted" if result["method"] == "native" else "needs_ocr",
+        ocr_confidence=result["ocr_confidence"],
+        status="text_extracted" if result["text"] else "empty",
         processing_time_ms=result["duration_ms"],
     )
     db.add(doc)
