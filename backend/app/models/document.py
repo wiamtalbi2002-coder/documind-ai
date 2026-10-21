@@ -17,9 +17,16 @@ class Document(Base):
     extracted_text: Mapped[str | None] = mapped_column(Text)
     extraction_method: Mapped[str | None] = mapped_column(String(20))  # "native" ou "ocr"
     ocr_confidence: Mapped[float | None] = mapped_column(Float)   # confiance moyenne Tesseract (0-100)
-    category: Mapped[str | None] = mapped_column(String(50))      # facture, attestation... (plus tard)
+
+    # Classification
+    category: Mapped[str | None] = mapped_column(String(50))      # facture, attestation, formulaire, autre
+    category_confidence: Mapped[float | None] = mapped_column(Float)   # 0 à 1
+    category_reason: Mapped[str | None] = mapped_column(Text)     # justification donnée par l'IA
+    classification_method: Mapped[str | None] = mapped_column(String(30))  # llm, keywords_fallback...
+    classification_time_ms: Mapped[int | None] = mapped_column(Integer)
+
     status: Mapped[str] = mapped_column(String(20), default="uploaded")
-    processing_time_ms: Mapped[int | None] = mapped_column(Integer)  # pour nos indicateurs
+    processing_time_ms: Mapped[int | None] = mapped_column(Integer)  # temps total
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
