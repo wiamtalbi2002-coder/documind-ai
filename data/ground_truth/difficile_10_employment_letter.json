@@ -1,0 +1,11 @@
+{
+  "file": "difficile_10_employment_letter.pdf",
+  "category": "attestation",
+  "kind": "difficile",
+  "piege": "Attestation de travail en anglais (« This is to confirm ») : aucun mot-clé français.",
+  "fields": {
+    "beneficiaire": "Omar Tazi",
+    "organisme": "Northwind Cloud Services Ltd.",
+    "date": "05/10/2026"
+  }
+}

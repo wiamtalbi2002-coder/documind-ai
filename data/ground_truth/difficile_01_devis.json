@@ -1,0 +1,7 @@
+{
+  "file": "difficile_01_devis.pdf",
+  "category": "autre",
+  "kind": "difficile",
+  "piege": "Devis : contient montant HT, TVA, TTC et ICE, mais ce n'est pas une facture (aucun paiement demandé).",
+  "fields": {}
+}

@@ -1,0 +1,7 @@
+{
+  "file": "difficile_14_demande_remboursement.pdf",
+  "category": "formulaire",
+  "kind": "difficile",
+  "piege": "Formulaire de remboursement : ses champs parlent de facture, TVA, TTC, mais c'est un formulaire vide à compléter.",
+  "fields": {}
+}

@@ -1,0 +1,11 @@
+{
+  "file": "difficile_09_confirmation_emploi.pdf",
+  "category": "attestation",
+  "kind": "difficile",
+  "piege": "Confirme un emploi sans « attestation », « atteste », « certifie » ni « soussigné ».",
+  "fields": {
+    "beneficiaire": "Nadia Berrada",
+    "organisme": "Menara Services SA",
+    "date": "11/10/2026"
+  }
+}

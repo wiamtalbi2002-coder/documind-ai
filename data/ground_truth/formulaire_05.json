@@ -1,0 +1,15 @@
+{
+  "file": "formulaire_05.pdf",
+  "category": "formulaire",
+  "kind": "native",
+  "fields": {
+    "type_formulaire": "Fiche De Renseignements",
+    "organisme": "EMSI Marrakech",
+    "nom": "Tazi",
+    "prenom": "Hamza",
+    "date_naissance": "28/07/1986",
+    "email": "hamza.tazi@exemple.ma",
+    "telephone": "0626064746",
+    "date": "23/09/2026"
+  }
+}

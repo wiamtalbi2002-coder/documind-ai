@@ -1,0 +1,15 @@
+{
+  "file": "formulaire_01.pdf",
+  "category": "formulaire",
+  "kind": "native",
+  "fields": {
+    "type_formulaire": "Formulaire D'Inscription",
+    "organisme": "Clinique Al Amal",
+    "nom": "Kettani",
+    "prenom": "Karim",
+    "date_naissance": "08/01/1987",
+    "email": "karim.kettani@exemple.ma",
+    "telephone": "0603105183",
+    "date": "09/08/2026"
+  }
+}

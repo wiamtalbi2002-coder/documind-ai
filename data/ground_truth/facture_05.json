@@ -1,0 +1,15 @@
+{
+  "file": "facture_05.pdf",
+  "category": "facture",
+  "kind": "native",
+  "fields": {
+    "numero_facture": "FA-2026-771",
+    "date": "16/07/2026",
+    "fournisseur": "Rif Logistique SARL",
+    "ice": "724238849696532",
+    "client": "Société Nour Distribution",
+    "montant_ht": 4390.0,
+    "tva": 878.0,
+    "montant_ttc": 5268.0
+  }
+}

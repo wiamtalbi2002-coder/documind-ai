@@ -1,0 +1,5 @@
+﻿categorie,precision,rappel,f1,support
+facture,0.6,0.75,0.667,12
+attestation,1.0,0.7,0.824,10
+formulaire,0.875,0.7,0.778,10
+autre,0.417,0.5,0.455,10

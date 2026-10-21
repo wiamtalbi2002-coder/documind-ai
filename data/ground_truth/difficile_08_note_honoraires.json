@@ -1,0 +1,11 @@
+{
+  "file": "difficile_08_note_honoraires.pdf",
+  "category": "facture",
+  "kind": "difficile",
+  "piege": "Note d'honoraires d'un avocat : c'est une demande de paiement, sans le mot « facture » ni « TVA ».",
+  "fields": {
+    "numero": "NH-2026-019",
+    "date": "18/09/2026",
+    "total": "7 500,00 DH"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "file": "facture_01.pdf",
+  "category": "facture",
+  "kind": "native",
+  "fields": {
+    "numero_facture": "FA-2026-754",
+    "date": "04/01/2026",
+    "fournisseur": "Atlas Fournitures SARL",
+    "ice": "433218196001338",
+    "client": "EMSI Marrakech",
+    "montant_ht": 7870.0,
+    "tva": 1574.0,
+    "montant_ttc": 9444.0
+  }
+}
