@@ -1,6 +1,6 @@
-from datetime import datetime
+﻿from datetime import datetime
 
-from sqlalchemy import DateTime, Integer, String, Text, func
+from sqlalchemy import DateTime, Float, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -16,6 +16,7 @@ class Document(Base):
     page_count: Mapped[int | None] = mapped_column(Integer)
     extracted_text: Mapped[str | None] = mapped_column(Text)
     extraction_method: Mapped[str | None] = mapped_column(String(20))  # "native" ou "ocr"
+    ocr_confidence: Mapped[float | None] = mapped_column(Float)   # confiance moyenne Tesseract (0-100)
     category: Mapped[str | None] = mapped_column(String(50))      # facture, attestation... (plus tard)
     status: Mapped[str] = mapped_column(String(20), default="uploaded")
     processing_time_ms: Mapped[int | None] = mapped_column(Integer)  # pour nos indicateurs

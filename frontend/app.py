@@ -5,10 +5,12 @@ import streamlit as st
 from theme import SCAN_HTML, apply_theme
 
 API_URL = "http://127.0.0.1:8000"
+ACCEPTED_TYPES = ["pdf", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp"]
 
 STATUS_LABELS = {
     "uploaded": "Importé",
     "text_extracted": "Texte extrait",
+    "empty": "Aucun texte trouvé",
     "needs_ocr": "OCR nécessaire",
 }
 
@@ -41,7 +43,7 @@ tab_upload, tab_history = st.tabs([":material/upload_file: Importer", ":material
 # ---------- Onglet Importer ----------
 with tab_upload:
     st.header("Importer un document")
-    uploaded = st.file_uploader("Déposez un fichier PDF", type=["pdf"])
+    uploaded = st.file_uploader("Déposez un PDF ou une image (scan, photo)", type=ACCEPTED_TYPES)
 
     if uploaded and st.button("Analyser le document", type="primary", icon=":material/auto_awesome:"):
         scan = st.empty()
@@ -50,7 +52,7 @@ with tab_upload:
         response = requests.post(
             f"{API_URL}/documents",
             files={"file": (uploaded.name, uploaded.getvalue(), uploaded.type)},
-            timeout=120,
+            timeout=300,
         )
         scan.empty()
 
@@ -58,15 +60,19 @@ with tab_upload:
             doc = response.json()
             st.success(f"Document #{doc['id']} traité avec succès", icon=":material/check_circle:")
 
-            col1, col2, col3 = st.columns(3)
+            confidence = doc["ocr_confidence"]
+            col1, col2, col3, col4 = st.columns(4)
             col1.metric(":material/description: Pages", doc["page_count"])
             col2.metric(":material/manage_search: Méthode", doc["extraction_method"])
             col3.metric(":material/timer: Temps", f"{doc['processing_time_ms']} ms")
+            col4.metric(":material/verified: Confiance OCR", f"{confidence} %" if confidence is not None else "—")
 
-            if doc["status"] == "needs_ocr":
+            if doc["status"] == "empty":
+                st.warning("Aucun texte n'a été trouvé dans ce document.", icon=":material/search_off:")
+            elif confidence is not None and confidence < 60:
                 st.warning(
-                    "Aucun texte trouvé : ce document semble être un scan. L'OCR sera ajouté prochainement.",
-                    icon=":material/document_scanner:",
+                    "Confiance OCR faible : le texte peut contenir des erreurs. Vérifiez la qualité du scan.",
+                    icon=":material/warning:",
                 )
 
             st.text_area("Texte extrait", doc["extracted_text"] or "", height=400, key="upload_text")
@@ -90,7 +96,8 @@ with tab_history:
         )
 
         st.dataframe(
-            df[["id", "filename", "page_count", "extraction_method", "status", "processing_time_ms", "created_at"]],
+            df[["id", "filename", "page_count", "extraction_method", "ocr_confidence",
+                "status", "processing_time_ms", "created_at"]],
             hide_index=True,
             width="stretch",
             column_config={
@@ -98,6 +105,7 @@ with tab_history:
                 "filename": "Fichier",
                 "page_count": "Pages",
                 "extraction_method": "Méthode",
+                "ocr_confidence": st.column_config.NumberColumn("Confiance OCR", format="%.1f %%"),
                 "status": "Statut",
                 "processing_time_ms": "Temps (ms)",
                 "created_at": "Date",
