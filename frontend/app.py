@@ -2,6 +2,7 @@
 import requests
 import streamlit as st
 
+from dashboard import render_dashboard
 from theme import SCAN_HTML, apply_theme
 
 API_URL = "http://127.0.0.1:8000"
@@ -220,8 +221,8 @@ with st.sidebar:
         st.error("API injoignable. Lancez : uvicorn app.main:app --reload", icon=":material/cloud_off:")
         st.stop()
 
-tab_upload, tab_history, tab_export = st.tabs(
-    [":material/upload_file: Importer", ":material/history: Historique", ":material/download: Export"]
+tab_upload, tab_history, tab_export, tab_dashboard = st.tabs(
+    [":material/upload_file: Importer", ":material/history: Historique", ":material/download: Export", ":material/monitoring: Tableau de bord"]
 )
 
 # ---------- Onglet Importer ----------
@@ -330,3 +331,8 @@ with tab_export:
                 file_name=f"documind_{category}s.{fmt}", mime=mime, key=f"export_all_{fmt}",
                 icon=":material/download:",
             )
+
+# ---------- Onglet Tableau de bord ----------
+with tab_dashboard:
+    st.header("Tableau de bord")
+    render_dashboard(api_get("/stats").json())
