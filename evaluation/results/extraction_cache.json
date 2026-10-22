@@ -1,0 +1,919 @@
+{
+  "gemini-flash-lite-latest": {
+    "attestation_01.pdf": {
+      "category": "attestation",
+      "fields": {
+        "type_attestation": "ATTESTATION DE TRAVAIL",
+        "beneficiaire": "Imane Fassi",
+        "organisme": "Menara Services SA",
+        "date": "25/03/2026",
+        "signataire": "Le Directeur"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-3.1-flash-lite",
+      "duration_ms": 44586
+    },
+    "attestation_01_scan.pdf": {
+      "category": "attestation",
+      "fields": {
+        "type_attestation": "attestation de travail",
+        "beneficiaire": "Imane Fassi",
+        "organisme": "Menara Services SA",
+        "date": "25/03/2026",
+        "signataire": "Le Directeur"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4681
+    },
+    "attestation_02.pdf": {
+      "category": "attestation",
+      "fields": {
+        "type_attestation": "attestation de scolarité",
+        "beneficiaire": "Salma Fassi",
+        "organisme": "EMSI Marrakech",
+        "date": "25/09/2026",
+        "signataire": "La Directrice des Ressources Humaines"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 7870
+    },
+    "attestation_02_photo.jpg": {
+      "category": "attestation",
+      "fields": {
+        "type_attestation": "ATTESTATION DE SCOLARITÉ",
+        "beneficiaire": "Salma Fassi",
+        "organisme": "EMSI Marrakech",
+        "date": "25/09/2026",
+        "signataire": "La Directrice des Ressources Humaines"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-3.1-flash-lite",
+      "duration_ms": 20926
+    },
+    "attestation_03.pdf": {
+      "category": "attestation",
+      "fields": {
+        "type_attestation": "attestation de stage",
+        "beneficiaire": "Karim Kettani",
+        "organisme": "Clinique Al Amal",
+        "date": "03/02/2026",
+        "signataire": "Le Président de la Commune"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 14863
+    },
+    "attestation_04.pdf": {
+      "category": "attestation",
+      "fields": {
+        "type_attestation": "attestation de salaire",
+        "beneficiaire": "Hamza Fassi",
+        "organisme": "Commune de Marrakech",
+        "date": "06/05/2026",
+        "signataire": "La Directrice des Ressources Humaines"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4636
+    },
+    "attestation_05.pdf": {
+      "category": "attestation",
+      "fields": {
+        "type_attestation": "Attestation de résidence",
+        "beneficiaire": "Youssef Lahlou",
+        "organisme": "Atlas Fournitures SARL",
+        "date": "17/08/2026",
+        "signataire": "Le Président de la Commune"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 15558
+    },
+    "facture_01.pdf": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-754",
+        "date": "04/01/2026",
+        "fournisseur": "Atlas Fournitures SARL",
+        "ice": "433218196001338",
+        "client": "EMSI Marrakech",
+        "montant_ht": 7870.0,
+        "tva": 1574.0,
+        "montant_ttc": 9444.0,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 7977
+    },
+    "facture_01_scan.pdf": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-754",
+        "date": "04/01/2026",
+        "fournisseur": "Atlas Fournitures SARL",
+        "ice": "433218196001338",
+        "client": "EMSI Marrakech",
+        "montant_ht": 7870.0,
+        "tva": 1574.0,
+        "montant_ttc": 9444.0,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 14862
+    },
+    "facture_02.pdf": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-384",
+        "date": "26/01/2026",
+        "fournisseur": "Sahara Informatique SARL",
+        "ice": "265423511615594",
+        "client": "Cabinet Benali Conseil",
+        "montant_ht": 560.0,
+        "tva": 112.0,
+        "montant_ttc": 672.0,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 27019
+    },
+    "facture_03.pdf": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-949",
+        "date": "21/10/2026",
+        "fournisseur": "Menara Services SA",
+        "ice": "593103413164752",
+        "client": "Clinique Al Amal",
+        "montant_ht": 7350.0,
+        "tva": 1470.0,
+        "montant_ttc": 8820.0,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 27374
+    },
+    "facture_04.pdf": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-763",
+        "date": "03/10/2026",
+        "fournisseur": "Ocean Print SARL",
+        "ice": "283276483503056",
+        "client": "Hôtel Palmeraie",
+        "montant_ht": 2317.0,
+        "tva": 463.4,
+        "montant_ttc": 2780.4,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 14176
+    },
+    "facture_05.pdf": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-771",
+        "date": "16/07/2026",
+        "fournisseur": "Rif Logistique SARL",
+        "ice": "724238849696532",
+        "client": "Société Nour Distribution",
+        "montant_ht": 4390.0,
+        "tva": 878.0,
+        "montant_ttc": 5268.0,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4241
+    },
+    "facture_06.pdf": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-911",
+        "date": "22/07/2026",
+        "fournisseur": "Kasbah Bureautique SARL",
+        "ice": "916697848018451",
+        "client": "Lycée Ibn Rochd",
+        "montant_ht": 1890.0,
+        "tva": 378.0,
+        "montant_ttc": 2268.0,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 22119
+    },
+    "formulaire_01.pdf": {
+      "category": "formulaire",
+      "fields": {
+        "type_formulaire": "FORMULAIRE D'INSCRIPTION",
+        "organisme": "Clinique Al Amal",
+        "nom": "KETTANI",
+        "prenom": "KARIM",
+        "date_naissance": "08/01/1987",
+        "email": "karim.kettani@exemple.ma",
+        "telephone": "0603105183",
+        "date": "09/08/2026"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date_naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de l'e-mail",
+          "ok": true,
+          "message": "E-mail valide",
+          "fields": [
+            "email"
+          ]
+        },
+        {
+          "rule": "Téléphone marocain",
+          "ok": true,
+          "message": "Numéro valide",
+          "fields": [
+            "telephone"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 13188
+    },
+    "formulaire_01_scan.pdf": {
+      "category": "formulaire",
+      "fields": {
+        "type_formulaire": "FORMULAIRE D'INSCRIPTION",
+        "organisme": "Clinique AI Amal",
+        "nom": "KETTANI",
+        "prenom": "KARIM",
+        "date_naissance": "08/01/1987",
+        "email": "karim.kettani@exemple.ma",
+        "telephone": "0603105183",
+        "date": "09/08/2026"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date_naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de l'e-mail",
+          "ok": true,
+          "message": "E-mail valide",
+          "fields": [
+            "email"
+          ]
+        },
+        {
+          "rule": "Téléphone marocain",
+          "ok": true,
+          "message": "Numéro valide",
+          "fields": [
+            "telephone"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 5336
+    },
+    "formulaire_02.pdf": {
+      "category": "formulaire",
+      "fields": {
+        "type_formulaire": "DEMANDE DE CONGÉ",
+        "organisme": "Commune de Marrakech",
+        "nom": "KETTANI",
+        "prenom": "SALMA",
+        "date_naissance": "19/08/1992",
+        "email": "salma.kettani@exemple.ma",
+        "telephone": "0676311656",
+        "date": "14/08/2026"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date_naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de l'e-mail",
+          "ok": true,
+          "message": "E-mail valide",
+          "fields": [
+            "email"
+          ]
+        },
+        {
+          "rule": "Téléphone marocain",
+          "ok": true,
+          "message": "Numéro valide",
+          "fields": [
+            "telephone"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 12450
+    },
+    "formulaire_02_photo.jpg": {
+      "category": "formulaire",
+      "fields": {
+        "type_formulaire": "DEMANDE DE CONGÉ",
+        "organisme": "Commune de Marrakech",
+        "nom": "L KETTANI",
+        "prenom": "SALMA",
+        "date_naissance": "19/08/1992",
+        "email": "salma.kettani@exemple.ma",
+        "telephone": "0676311656",
+        "date": "14/08/2026"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date_naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de l'e-mail",
+          "ok": true,
+          "message": "E-mail valide",
+          "fields": [
+            "email"
+          ]
+        },
+        {
+          "rule": "Téléphone marocain",
+          "ok": true,
+          "message": "Numéro valide",
+          "fields": [
+            "telephone"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 6705
+    },
+    "formulaire_03.pdf": {
+      "category": "formulaire",
+      "fields": {
+        "type_formulaire": "FORMULAIRE DE RÉCLAMATION",
+        "organisme": "Atlas Fournitures SARL",
+        "nom": "BENNANI",
+        "prenom": "YASMINE",
+        "date_naissance": "02/07/1995",
+        "email": "yasmine.bennani@exemple.ma",
+        "telephone": "0613338726",
+        "date": "06/05/2026"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date_naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de l'e-mail",
+          "ok": true,
+          "message": "E-mail valide",
+          "fields": [
+            "email"
+          ]
+        },
+        {
+          "rule": "Téléphone marocain",
+          "ok": true,
+          "message": "Numéro valide",
+          "fields": [
+            "telephone"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4621
+    },
+    "formulaire_04.pdf": {
+      "category": "formulaire",
+      "fields": {
+        "type_formulaire": "DEMANDE DE BOURSE",
+        "organisme": "Menara Services SA",
+        "nom": "TAZI",
+        "prenom": "HAMZA",
+        "date_naissance": "28/02/1999",
+        "email": "hamza.tazi@exemple.ma",
+        "telephone": "0681080132",
+        "date": "14/08/2026"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date_naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de l'e-mail",
+          "ok": true,
+          "message": "E-mail valide",
+          "fields": [
+            "email"
+          ]
+        },
+        {
+          "rule": "Téléphone marocain",
+          "ok": true,
+          "message": "Numéro valide",
+          "fields": [
+            "telephone"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4982
+    },
+    "formulaire_05.pdf": {
+      "category": "formulaire",
+      "fields": {
+        "type_formulaire": "FICHE DE RENSEIGNEMENTS",
+        "organisme": "EMSI Marrakech",
+        "nom": "TAZI",
+        "prenom": "HAMZA",
+        "date_naissance": "28/07/1986",
+        "email": "hamza.tazi@exemple.ma",
+        "telephone": "0626064746",
+        "date": "23/09/2026"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date_naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de l'e-mail",
+          "ok": true,
+          "message": "E-mail valide",
+          "fields": [
+            "email"
+          ]
+        },
+        {
+          "rule": "Téléphone marocain",
+          "ok": true,
+          "message": "Numéro valide",
+          "fields": [
+            "telephone"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4617
+    },
+    "facture_02_photo.jpg": {
+      "category": "facture",
+      "fields": {
+        "numero_facture": "FA-2026-384",
+        "date": "26/01/2026",
+        "fournisseur": "Sahara Informatique SARL",
+        "ice": "265423511615594",
+        "client": "Cabinet Benali Conseil",
+        "montant_ht": 560.0,
+        "tva": 112.0,
+        "montant_ttc": 672.0,
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "ICE à 15 chiffres",
+          "ok": true,
+          "message": "ICE valide",
+          "fields": [
+            "ice"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 11448
+    }
+  }
+}
