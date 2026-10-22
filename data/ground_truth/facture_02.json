@@ -1,0 +1,15 @@
+{
+  "file": "facture_02.pdf",
+  "category": "facture",
+  "kind": "native",
+  "fields": {
+    "numero_facture": "FA-2026-384",
+    "date": "26/01/2026",
+    "fournisseur": "Sahara Informatique SARL",
+    "ice": "265423511615594",
+    "client": "Cabinet Benali Conseil",
+    "montant_ht": 560.0,
+    "tva": 112.0,
+    "montant_ttc": 672.0
+  }
+}

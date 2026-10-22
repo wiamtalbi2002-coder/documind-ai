@@ -1,0 +1,12 @@
+{
+  "file": "attestation_03.pdf",
+  "category": "attestation",
+  "kind": "native",
+  "fields": {
+    "type_attestation": "Attestation De Stage",
+    "beneficiaire": "Karim Kettani",
+    "organisme": "Clinique Al Amal",
+    "date": "03/02/2026",
+    "signataire": "Le Président de la Commune"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "file": "difficile_07_factura_espagnol.pdf",
+  "category": "facture",
+  "kind": "difficile",
+  "piege": "Facture en espagnol (« Factura », « IVA ») : les mots-clés français ne la reconnaissent pas.",
+  "fields": {
+    "numero": "F-2026/0311",
+    "date": "02/10/2026",
+    "total": "2.420,00 EUR"
+  }
+}

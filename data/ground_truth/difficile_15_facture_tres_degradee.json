@@ -1,0 +1,11 @@
+{
+  "file": "difficile_15_facture_tres_degradee.pdf",
+  "category": "facture",
+  "kind": "difficile",
+  "piege": "Facture scannée en très basse résolution, inclinée, bruitée et floue : teste les limites de l'OCR.",
+  "fields": {
+    "numero_facture": "FA-2026-881",
+    "date": "19/10/2026",
+    "montant_ttc": 5130.0
+  }
+}

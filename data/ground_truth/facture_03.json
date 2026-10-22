@@ -1,0 +1,15 @@
+{
+  "file": "facture_03.pdf",
+  "category": "facture",
+  "kind": "native",
+  "fields": {
+    "numero_facture": "FA-2026-949",
+    "date": "21/10/2026",
+    "fournisseur": "Menara Services SA",
+    "ice": "593103413164752",
+    "client": "Clinique Al Amal",
+    "montant_ht": 7350.0,
+    "tva": 1470.0,
+    "montant_ttc": 8820.0
+  }
+}

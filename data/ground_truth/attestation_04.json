@@ -1,0 +1,12 @@
+{
+  "file": "attestation_04.pdf",
+  "category": "attestation",
+  "kind": "native",
+  "fields": {
+    "type_attestation": "Attestation De Salaire",
+    "beneficiaire": "Hamza Fassi",
+    "organisme": "Commune de Marrakech",
+    "date": "06/05/2026",
+    "signataire": "La Directrice des Ressources Humaines"
+  }
+}
