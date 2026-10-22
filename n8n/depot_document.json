@@ -1,0 +1,205 @@
+{
+  "name": "DocuMind - Dépôt de document",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "DocuMind AI - Dépôt de document",
+        "formDescription": "Déposez une facture, une attestation ou un formulaire (PDF ou image). Il sera analysé automatiquement.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "document",
+              "fieldType": "file",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "13f4a495-a94e-4087-bd14-0cb3849caec3",
+      "name": "On form submission",
+      "webhookId": "e3a4d0b3-e6c9-4db8-a2c5-e15d62a56fba"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/documents",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "document"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b12b39d7-6632-40ae-bdd3-fa540072be84",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Analyse la réponse de l'API DocuMind et décide si un humain doit vérifier le document\nconst d = $input.first().json;\nconst raisons = [];\n\nif (d.status === 'empty') raisons.push('Aucun texte trouvé dans le document');\nif (d.classification_method !== 'llm') raisons.push(\"IA indisponible : classement fait par mots-clés\");\nif (d.category === 'autre') raisons.push(\"Type de document non pris en charge (ni facture, ni attestation, ni formulaire)\");\nif (d.extraction_status === 'error') raisons.push(\"Extraction des informations échouée : \" + (d.extraction_error || ''));\nif (d.ocr_confidence !== null && d.ocr_confidence < 60) raisons.push(`Scan de mauvaise qualité (confiance OCR ${d.ocr_confidence} %)`);\nif (d.category_confidence !== null && d.category_confidence < 0.7) raisons.push(`Type de document incertain (confiance ${Math.round(d.category_confidence * 100)} %)`);\nfor (const c of (d.field_checks || [])) {\n  if (!c.ok) raisons.push(`${c.rule} : ${c.message}`);\n}\n\n// Résumé lisible des champs extraits\nconst f = d.fields || {};\nconst resume = Object.entries(f)\n  .filter(([, v]) => v !== null && v !== '')\n  .map(([k, v]) => `${k} : ${v}`)\n  .join(' | ');\n\nreturn [{\n  json: {\n    document_id: d.id,\n    fichier: d.filename,\n    categorie: d.category,\n    a_verifier: raisons.length > 0,\n    raisons: raisons.join(' ; '),\n    resume: resume || 'Aucun champ extrait',\n    lien: `http://localhost:8501`,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "2ebd76d6-7399-4398-9192-94adb37a5645",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5077da13-f20d-42b2-b011-cc76b5e64fd8",
+              "leftValue": "={{ $json.a_verifier }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "ff557262-e9b3-4516-9f68-0b9feae80d49",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Document accepté",
+        "completionMessage": "=Votre {{ $json.categorie }} « {{ $json.fichier }} » a été analysé et enregistré sous le n° {{ $json.document_id }}.\n\nInformations extraites : {{ $json.resume }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        896,
+        96
+      ],
+      "id": "cb841e11-ef3d-4a09-97f1-5e38a266b31d",
+      "name": "Form",
+      "webhookId": "728cfaaa-9c65-410f-9e8b-63dd653a28ca"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Document à vérifier",
+        "completionMessage": "=Votre document « {{ $json.fichier }} » a été enregistré sous le n° {{ $json.document_id }}, mais il doit être vérifié par un agent.\n\nPoints à vérifier : {{ $json.raisons }}\n\nInformations extraites : {{ $json.resume }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "790db726-9d5c-447b-aac6-99d41c003bf6",
+      "name": "Form1",
+      "webhookId": "93deaa6d-0c2f-4747-8d7b-24c2f0253b0c"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Form1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "024faa74-592d-4de3-aad1-80996493624f",
+  "meta": {
+    "instanceId": "6374f9336d68b318ceb22a6730b1b2326b13092a61ac2f87df7e4c98bd19f49e"
+  },
+  "nodeGroups": [],
+  "id": "Ht0ZRSTl6bKEfc9S",
+  "tags": []
+}
