@@ -1,6 +1,7 @@
 ﻿from datetime import datetime
 
 from sqlalchemy import DateTime, Float, Integer, String, Text, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -24,6 +25,14 @@ class Document(Base):
     category_reason: Mapped[str | None] = mapped_column(Text)     # justification donnée par l'IA
     classification_method: Mapped[str | None] = mapped_column(String(30))  # llm, keywords_fallback...
     classification_time_ms: Mapped[int | None] = mapped_column(Integer)
+
+    # Extraction des informations
+    fields: Mapped[dict | None] = mapped_column(JSONB)            # champs extraits (numéro, date, montants...)
+    field_checks: Mapped[list | None] = mapped_column(JSONB)      # résultats des contrôles métier
+    extraction_status: Mapped[str | None] = mapped_column(String(20))  # llm, error, none
+    extraction_error: Mapped[str | None] = mapped_column(Text)
+    extraction_time_ms: Mapped[int | None] = mapped_column(Integer)
+    llm_model: Mapped[str | None] = mapped_column(String(60))     # modèle Gemini qui a répondu
 
     status: Mapped[str] = mapped_column(String(20), default="uploaded")
     processing_time_ms: Mapped[int | None] = mapped_column(Integer)  # temps total

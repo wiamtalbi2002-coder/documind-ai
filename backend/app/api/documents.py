@@ -1,16 +1,23 @@
-﻿import shutil
+﻿import csv
+import io
+import json
+import shutil
 import uuid
 from datetime import datetime
 from pathlib import Path
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
+from app.models.correction import Correction
 from app.models.document import Document
 from app.services.classifier import classify
+from app.services.extractor import SCHEMAS, extract_fields, validate
 from app.services.text_extractor import IMAGE_EXTENSIONS, extract_text
 
 # Dossier de stockage des fichiers : documind-ai/uploads (ignoré par Git)
@@ -37,26 +44,59 @@ class DocumentOut(BaseModel):
     category_reason: str | None
     classification_method: str | None
     classification_time_ms: int | None
+    fields: dict | None
+    field_checks: list | None
+    extraction_status: str | None
+    extraction_error: str | None
+    extraction_time_ms: int | None
+    llm_model: str | None
     status: str
     processing_time_ms: int | None
     created_at: datetime
     extracted_text: str | None
 
 
+class FieldsUpdate(BaseModel):
+    """Corrections envoyées par l'utilisateur."""
+    fields: dict[str, Any]
+    validate_document: bool = False   # True = l'utilisateur a tout vérifié
+
+
+def _apply_extraction(doc: Document) -> None:
+    """Lance (ou relance) l'extraction des champs et met le document à jour."""
+    if doc.category not in SCHEMAS or not doc.extracted_text:
+        doc.extraction_status = "none"
+        return
+    result = extract_fields(doc.extracted_text, doc.category)
+    doc.fields = result["fields"] or None
+    doc.field_checks = result["checks"] or None
+    doc.extraction_status = result["method"]
+    doc.extraction_error = result["error"] or None
+    doc.extraction_time_ms = result["duration_ms"]
+    doc.llm_model = result.get("model")
+    doc.status = "extracted" if result["method"] == "llm" else "extraction_failed"
+
+
+def _get_or_404(db: Session, document_id: int) -> Document:
+    doc = db.get(Document, document_id)
+    if doc is None:
+        raise HTTPException(404, "Document introuvable")
+    return doc
+
+
 @router.post("", response_model=DocumentOut, status_code=201)
 def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db)):
-    """Importe un document (PDF ou image), extrait son texte, le classe et l'enregistre."""
+    """Importe un document : lecture du texte, classification, puis extraction des champs."""
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         accepted = ", ".join(sorted(ALLOWED_EXTENSIONS))
         raise HTTPException(400, f"Format non supporté : {ext}. Formats acceptés : {accepted}")
 
-    # Nom unique pour éviter d'écraser un fichier existant
     stored_path = UPLOAD_DIR / f"{uuid.uuid4().hex}{ext}"
     with stored_path.open("wb") as f:
         shutil.copyfileobj(file.file, f)
 
-    # 1. Extraction du texte (natif ou OCR)
+    # 1. Lecture du texte (natif ou OCR)
     try:
         extraction = extract_text(str(stored_path))
     except Exception as exc:
@@ -80,8 +120,14 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
         classification_method=classification["method"],
         classification_time_ms=classification["duration_ms"],
         status="classified" if extraction["text"] else "empty",
-        processing_time_ms=extraction["duration_ms"] + classification["duration_ms"],
     )
+
+    # 3. Extraction des champs selon la catégorie
+    _apply_extraction(doc)
+    doc.processing_time_ms = (
+        extraction["duration_ms"] + classification["duration_ms"] + (doc.extraction_time_ms or 0)
+    )
+
     db.add(doc)
     db.commit()
     db.refresh(doc)
@@ -94,10 +140,116 @@ def list_documents(db: Session = Depends(get_db)):
     return db.scalars(select(Document).order_by(Document.created_at.desc())).all()
 
 
+@router.get("/export")
+def export_documents(
+    category: Literal["facture", "attestation", "formulaire"],
+    format: Literal["csv", "json"] = "csv",
+    db: Session = Depends(get_db),
+):
+    """Exporte les champs de tous les documents d'une catégorie (un document par ligne)."""
+    docs = db.scalars(
+        select(Document).where(Document.category == category).order_by(Document.id)
+    ).all()
+    columns = list(SCHEMAS[category].model_fields)
+    rows = [
+        {"id": d.id, "fichier": d.filename, "statut": d.status, **{c: (d.fields or {}).get(c) for c in columns}}
+        for d in docs
+    ]
+    filename = f"documind_{category}s.{format}"
+    if format == "json":
+        content = json.dumps(rows, ensure_ascii=False, indent=2)
+        media = "application/json"
+    else:
+        buffer = io.StringIO()
+        writer = csv.DictWriter(buffer, fieldnames=["id", "fichier", "statut", *columns], delimiter=";")
+        writer.writeheader()
+        writer.writerows(rows)
+        content = "\ufeff" + buffer.getvalue()   # BOM : Excel affiche correctement les accents
+        media = "text/csv"
+    return Response(content, media_type=f"{media}; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+
+
 @router.get("/{document_id}", response_model=DocumentOut)
 def get_document(document_id: int, db: Session = Depends(get_db)):
     """Renvoie un document par son identifiant."""
-    doc = db.get(Document, document_id)
-    if doc is None:
-        raise HTTPException(404, "Document introuvable")
+    return _get_or_404(db, document_id)
+
+
+@router.post("/{document_id}/extract", response_model=DocumentOut)
+def rerun_extraction(document_id: int, db: Session = Depends(get_db)):
+    """Relance l'extraction des champs (utile si l'IA était indisponible)."""
+    doc = _get_or_404(db, document_id)
+    _apply_extraction(doc)
+    db.commit()
+    db.refresh(doc)
     return doc
+
+
+@router.patch("/{document_id}/fields", response_model=DocumentOut)
+def update_fields(document_id: int, payload: FieldsUpdate, db: Session = Depends(get_db)):
+    """Enregistre les corrections de l'utilisateur, refait les contrôles métier et valide si demandé."""
+    doc = _get_or_404(db, document_id)
+    if doc.category not in SCHEMAS:
+        raise HTTPException(400, "Ce type de document n'a pas de champs à corriger")
+
+    allowed = set(SCHEMAS[doc.category].model_fields)
+    unknown = set(payload.fields) - allowed
+    if unknown:
+        raise HTTPException(400, f"Champs inconnus : {', '.join(sorted(unknown))}")
+
+    current = dict(doc.fields or {})
+    changes = []
+    for name, new_value in payload.fields.items():
+        if new_value == "":
+            new_value = None
+        if current.get(name) != new_value:
+            changes.append((name, current.get(name), new_value))
+            current[name] = new_value
+
+    checks = validate(doc.category, current)
+    failed = [c for c in checks if not c["ok"]]
+    if payload.validate_document and failed:
+        # on refuse de valider un document incohérent : rien n'est enregistré
+        details = " ; ".join(f"{c['rule']} ({c['message']})" for c in failed)
+        raise HTTPException(409, f"Validation impossible, contrôles en échec : {details}")
+
+    for name, old_value, new_value in changes:
+        db.add(Correction(document_id=doc.id, field=name, old_value=old_value, new_value=new_value))
+    doc.fields = current                       # nouveau dict : SQLAlchemy détecte le changement
+    doc.field_checks = checks or None
+    if payload.validate_document:
+        doc.status = "validated"
+    elif changes:
+        doc.status = "extracted"               # modifié après coup : il faudra le revalider
+    db.commit()
+    db.refresh(doc)
+    return doc
+
+
+@router.get("/{document_id}/export")
+def export_document(document_id: int, format: Literal["csv", "json"] = "json", db: Session = Depends(get_db)):
+    """Exporte les champs d'un document en JSON ou en CSV."""
+    doc = _get_or_404(db, document_id)
+    data = {"id": doc.id, "fichier": doc.filename, "categorie": doc.category, "statut": doc.status,
+            **(doc.fields or {})}
+    stem = Path(doc.filename).stem
+    if format == "json":
+        content, media = json.dumps(data, ensure_ascii=False, indent=2), "application/json"
+    else:
+        buffer = io.StringIO()
+        writer = csv.DictWriter(buffer, fieldnames=list(data), delimiter=";")
+        writer.writeheader()
+        writer.writerow(data)
+        content, media = "\ufeff" + buffer.getvalue(), "text/csv"
+    return Response(content, media_type=f"{media}; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{stem}.{format}"'})
+
+
+@router.get("/{document_id}/corrections")
+def list_corrections(document_id: int, db: Session = Depends(get_db)):
+    """Historique des corrections faites sur un document."""
+    _get_or_404(db, document_id)
+    rows = db.scalars(select(Correction).where(Correction.document_id == document_id).order_by(Correction.id)).all()
+    return [{"field": c.field, "old_value": c.old_value, "new_value": c.new_value, "created_at": c.created_at}
+            for c in rows]
