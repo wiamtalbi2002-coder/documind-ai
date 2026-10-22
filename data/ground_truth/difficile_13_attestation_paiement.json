@@ -1,0 +1,11 @@
+{
+  "file": "difficile_13_attestation_paiement.pdf",
+  "category": "attestation",
+  "kind": "difficile",
+  "piege": "Attestation de paiement : cite une facture, la TVA, le TTC et l'ICE plusieurs fois, mais certifie un fait.",
+  "fields": {
+    "beneficiaire": "Société Nour Distribution",
+    "organisme": "Atlas Fournitures SARL",
+    "date": "16/10/2026"
+  }
+}

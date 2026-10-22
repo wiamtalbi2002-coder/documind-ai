@@ -1,0 +1,12 @@
+{
+  "file": "attestation_05.pdf",
+  "category": "attestation",
+  "kind": "native",
+  "fields": {
+    "type_attestation": "Attestation De Résidence",
+    "beneficiaire": "Youssef Lahlou",
+    "organisme": "Atlas Fournitures SARL",
+    "date": "17/08/2026",
+    "signataire": "Le Président de la Commune"
+  }
+}

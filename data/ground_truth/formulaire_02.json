@@ -1,0 +1,15 @@
+{
+  "file": "formulaire_02.pdf",
+  "category": "formulaire",
+  "kind": "native",
+  "fields": {
+    "type_formulaire": "Demande De Congé",
+    "organisme": "Commune de Marrakech",
+    "nom": "Kettani",
+    "prenom": "Salma",
+    "date_naissance": "19/08/1992",
+    "email": "salma.kettani@exemple.ma",
+    "telephone": "0676311656",
+    "date": "14/08/2026"
+  }
+}

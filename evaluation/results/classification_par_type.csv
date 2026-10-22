@@ -1,0 +1,5 @@
+﻿kind,documents,accuracy_llm,accuracy_mots_cles,extraction_ms_moyen,confiance_ocr_moyenne
+difficile,15,0.867,0.067,81.067,51.8
+native,20,1.0,1.0,5.4,
+photo,3,1.0,1.0,551.667,92.133
+scan_pdf,4,1.0,1.0,1171.0,92.15

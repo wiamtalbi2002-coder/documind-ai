@@ -1,0 +1,13 @@
+{
+  "file": "attestation_02_photo.jpg",
+  "category": "attestation",
+  "kind": "photo",
+  "fields": {
+    "type_attestation": "Attestation De Scolarité",
+    "beneficiaire": "Salma Fassi",
+    "organisme": "EMSI Marrakech",
+    "date": "25/09/2026",
+    "signataire": "La Directrice des Ressources Humaines"
+  },
+  "source": "attestation_02.pdf"
+}

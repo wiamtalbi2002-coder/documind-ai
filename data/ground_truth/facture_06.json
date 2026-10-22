@@ -1,0 +1,15 @@
+{
+  "file": "facture_06.pdf",
+  "category": "facture",
+  "kind": "native",
+  "fields": {
+    "numero_facture": "FA-2026-911",
+    "date": "22/07/2026",
+    "fournisseur": "Kasbah Bureautique SARL",
+    "ice": "916697848018451",
+    "client": "Lycée Ibn Rochd",
+    "montant_ht": 1890.0,
+    "tva": 378.0,
+    "montant_ttc": 2268.0
+  }
+}

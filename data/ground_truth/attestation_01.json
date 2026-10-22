@@ -1,0 +1,12 @@
+{
+  "file": "attestation_01.pdf",
+  "category": "attestation",
+  "kind": "native",
+  "fields": {
+    "type_attestation": "Attestation De Travail",
+    "beneficiaire": "Imane Fassi",
+    "organisme": "Menara Services SA",
+    "date": "25/03/2026",
+    "signataire": "Le Directeur"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "gemini-flash-lite-latest": {
+    "attestation_01.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie explicitement qu'une personne exerce au sein de l'entreprise en tant que comptable.",
+      "method": "llm",
+      "duration_ms": 2018
+    },
+    "attestation_01_scan.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie explicitement qu'une personne exerce au sein de l'entreprise en tant que comptable.",
+      "method": "llm",
+      "duration_ms": 8874
+    },
+    "attestation_02.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie l'inscription d'un étudiant et comporte l'intitulé attestation de scolarité.",
+      "method": "llm",
+      "duration_ms": 2112
+    },
+    "attestation_02_photo.jpg": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie la scolarite d'une etudiante et s'intitule attestation de scolarite.",
+      "method": "llm",
+      "duration_ms": 11585
+    },
+    "attestation_03.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie qu'une personne a effectué un stage au sein de l'établissement.",
+      "method": "llm",
+      "duration_ms": 10209
+    },
+    "attestation_04.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie un fait lié à l'emploi et au salaire d'une personne.",
+      "method": "llm",
+      "duration_ms": 8498
+    },
+    "attestation_05.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie la résidence d'une personne et porte explicitement le titre 'ATTESTATION DE RÉSIDENCE'.",
+      "method": "llm",
+      "duration_ms": 3860
+    },
+    "autre_01.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un compte rendu de réunion et ne correspond ni à une facture, ni à une attestation, ni à un formulaire.",
+      "method": "llm",
+      "duration_ms": 1564
+    },
+    "autre_01_scan.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un compte rendu de réunion et ne correspond à aucune des autres catégories.",
+      "method": "llm",
+      "duration_ms": 2826
+    },
+    "autre_02.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un cours académique sur le NLP et ne correspond à aucune catégorie administrative.",
+      "method": "llm",
+      "duration_ms": 6709
+    },
+    "autre_03.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un curriculum vitae, qui correspond à la catégorie autre.",
+      "method": "llm",
+      "duration_ms": 1511
+    },
+    "autre_04.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un article informatif sur le tourisme et ne correspond ni à une facture, ni à une attestation, ni à un formulaire.",
+      "method": "llm",
+      "duration_ms": 7769
+    },
+    "facture_01.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient les éléments caractéristiques d'une facture, notamment un numéro de facture, les détails des articles avec les prix HT, la TVA et le total TTC.",
+      "method": "llm",
+      "duration_ms": 10123
+    },
+    "facture_01_scan.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient un numéro de facture, des détails de produits, des montants HT et TTC ainsi qu'un taux de TVA.",
+      "method": "llm",
+      "duration_ms": 1497
+    },
+    "facture_02.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient un en-tête explicite de facture, un numéro, des désignations d'articles avec prix et les montants HT, TVA et TTC.",
+      "method": "llm",
+      "duration_ms": 6507
+    },
+    "facture_02_photo.jpg": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient les éléments caractéristiques d'une facture, tels que le numéro de facture, les montants HT et TTC, ainsi que la TVA.",
+      "method": "llm",
+      "duration_ms": 8862
+    },
+    "facture_03.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient un numéro de facture, des désignations d'articles, des montants HT et TTC ainsi qu'un identifiant ICE.",
+      "method": "llm",
+      "duration_ms": 18654
+    },
+    "facture_04.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient un numéro de facture, des désignations d'articles, des montants HT et TTC ainsi qu'un identifiant ICE.",
+      "method": "llm",
+      "duration_ms": 2341
+    },
+    "facture_05.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient un numéro de facture, des détails de produits, des montants HT et TTC ainsi qu'un ICE.",
+      "method": "llm",
+      "duration_ms": 3221
+    },
+    "facture_06.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient un numéro de facture, des désignations d'articles ainsi que les montants HT et TTC.",
+      "method": "llm",
+      "duration_ms": 2036
+    },
+    "formulaire_01.pdf": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document contient explicitement la mention FORMULAIRE D'INSCRIPTION ainsi que des champs à remplir.",
+      "method": "llm",
+      "duration_ms": 3804
+    },
+    "formulaire_01_scan.pdf": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document contient explicitement les mentions formulaire d'inscription et des champs à remplir.",
+      "method": "llm",
+      "duration_ms": 2850
+    },
+    "formulaire_02.pdf": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document comporte des champs à remplir pour une demande de congé.",
+      "method": "llm",
+      "duration_ms": 4711
+    },
+    "formulaire_02_photo.jpg": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document comporte explicitement les mentions 'DEMANDE DE CONGÉ' et des champs à remplir comme le nom, le prénom et une case à cocher.",
+      "method": "llm",
+      "duration_ms": 7103
+    },
+    "formulaire_03.pdf": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document contient explicitement les termes FORMULAIRE DE RECLAMATION et des champs a remplir.",
+      "method": "llm",
+      "duration_ms": 5798
+    },
+    "formulaire_04.pdf": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document comporte des champs à remplir pour une demande de bourse.",
+      "method": "llm",
+      "duration_ms": 2366
+    },
+    "formulaire_05.pdf": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document comporte des champs à remplir, un nom de fiche de renseignements et des cases à cocher.",
+      "method": "llm",
+      "duration_ms": 1883
+    },
+    "difficile_01_devis.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un devis et non une facture, une attestation ou un formulaire.",
+      "method": "llm",
+      "duration_ms": 5298
+    },
+    "difficile_02_bon_commande.pdf": {
+      "category": "facture",
+      "confidence": 0.85,
+      "reason": "Le document contient des éléments de facturation et un montant TTC mais correspond à un bon de commande.",
+      "method": "llm",
+      "duration_ms": 2571
+    },
+    "difficile_03_article_facturation.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un article informatif sur la facture électronique et non une facture réelle.",
+      "method": "llm",
+      "duration_ms": 1955
+    },
+    "difficile_04_guide_formulaire.pdf": {
+      "category": "autre",
+      "confidence": 0.95,
+      "reason": "Le document est un guide explicatif et non un formulaire, une facture ou une attestation.",
+      "method": "llm",
+      "duration_ms": 5604
+    },
+    "difficile_05_email_facture.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document est une relance concernant une facture impayée avec un montant TTC et des références de paiement.",
+      "method": "llm",
+      "duration_ms": 3379
+    },
+    "difficile_06_bill_anglais.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient un numéro de facture, des détails de facturation, des montants et un total à payer.",
+      "method": "llm",
+      "duration_ms": 9908
+    },
+    "difficile_07_factura_espagnol.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient les mentions explicites d'une facture, telles que le numéro, la date, la base imponible et le total à payer.",
+      "method": "llm",
+      "duration_ms": 12623
+    },
+    "difficile_08_note_honoraires.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document est une note d'honoraires comportant un montant et des prestations.",
+      "method": "llm",
+      "duration_ms": 3600
+    },
+    "difficile_09_confirmation_emploi.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie l'emploi d'une personne au sein d'une entreprise.",
+      "method": "llm",
+      "duration_ms": 2613
+    },
+    "difficile_10_employment_letter.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document certifie l'emploi et le salaire d'une personne, ce qui correspond à une attestation de travail.",
+      "method": "llm",
+      "duration_ms": 1564
+    },
+    "difficile_11_dossier_candidature.pdf": {
+      "category": "formulaire",
+      "confidence": 1.0,
+      "reason": "Le document comporte des champs à remplir pour un dossier de candidature.",
+      "method": "llm",
+      "duration_ms": 3134
+    },
+    "difficile_12_application_form.pdf": {
+      "category": "formulaire",
+      "confidence": 0.99,
+      "reason": "Le document comporte des champs à remplir pour une inscription à un marathon.",
+      "method": "llm",
+      "duration_ms": 5299
+    },
+    "difficile_13_attestation_paiement.pdf": {
+      "category": "attestation",
+      "confidence": 0.95,
+      "reason": "Le document certifie le règlement d'une facture et utilise la structure d'une attestation.",
+      "method": "llm",
+      "duration_ms": 2835
+    },
+    "difficile_14_demande_remboursement.pdf": {
+      "category": "formulaire",
+      "confidence": 0.95,
+      "reason": "Le document contient des champs vides a remplir pour une demande de remboursement avec signature.",
+      "method": "llm",
+      "duration_ms": 1359
+    },
+    "difficile_15_facture_tres_degradee.pdf": {
+      "category": "facture",
+      "confidence": 0.95,
+      "reason": "Le document contient la mention Total TTC et des montants en dirhams marocains typiques d'une facture.",
+      "method": "llm",
+      "duration_ms": 2424
+    }
+  }
+}

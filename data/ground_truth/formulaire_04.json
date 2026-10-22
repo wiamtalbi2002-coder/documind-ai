@@ -1,0 +1,15 @@
+{
+  "file": "formulaire_04.pdf",
+  "category": "formulaire",
+  "kind": "native",
+  "fields": {
+    "type_formulaire": "Demande De Bourse",
+    "organisme": "Menara Services SA",
+    "nom": "Tazi",
+    "prenom": "Hamza",
+    "date_naissance": "28/02/1999",
+    "email": "hamza.tazi@exemple.ma",
+    "telephone": "0681080132",
+    "date": "14/08/2026"
+  }
+}

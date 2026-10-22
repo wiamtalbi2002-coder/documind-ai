@@ -1,0 +1,11 @@
+{
+  "file": "difficile_06_bill_anglais.pdf",
+  "category": "facture",
+  "kind": "difficile",
+  "piege": "Facture rédigée en anglais avec le mot « Bill » : aucun mot-clé français (facture, TVA, TTC...).",
+  "fields": {
+    "numero": "B-88213",
+    "date": "07/10/2026",
+    "total": "1,236.00 USD"
+  }
+}

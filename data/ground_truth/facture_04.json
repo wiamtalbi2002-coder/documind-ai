@@ -1,0 +1,15 @@
+{
+  "file": "facture_04.pdf",
+  "category": "facture",
+  "kind": "native",
+  "fields": {
+    "numero_facture": "FA-2026-763",
+    "date": "03/10/2026",
+    "fournisseur": "Ocean Print SARL",
+    "ice": "283276483503056",
+    "client": "Hôtel Palmeraie",
+    "montant_ht": 2317.0,
+    "tva": 463.4,
+    "montant_ttc": 2780.4
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "file": "formulaire_03.pdf",
+  "category": "formulaire",
+  "kind": "native",
+  "fields": {
+    "type_formulaire": "Formulaire De Réclamation",
+    "organisme": "Atlas Fournitures SARL",
+    "nom": "Bennani",
+    "prenom": "Yasmine",
+    "date_naissance": "02/07/1995",
+    "email": "yasmine.bennani@exemple.ma",
+    "telephone": "0613338726",
+    "date": "06/05/2026"
+  }
+}
