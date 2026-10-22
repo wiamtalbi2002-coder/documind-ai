@@ -1,21 +1,13 @@
-﻿import os
-import re
+﻿import re
 import time
-from pathlib import Path
 from typing import Literal
 
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
 from pydantic import BaseModel
 
-load_dotenv(Path(__file__).resolve().parents[3] / ".env")
+from app.services.llm import PRIMARY_MODEL, generate_json
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
-MAX_CHARS = 6000  # on n'envoie que le début du document : suffisant pour le classer
-
-_api_key = os.getenv("GEMINI_API_KEY")
-_client = genai.Client(api_key=_api_key) if _api_key else None
+MODEL = PRIMARY_MODEL     # modèle principal (utilisé aussi par le script d'évaluation)
+MAX_CHARS = 6000          # on n'envoie que le début du document : suffisant pour le classer
 
 
 class ClassificationResult(BaseModel):
@@ -70,26 +62,16 @@ def classify_with_keywords(text: str) -> dict:
     }
 
 
-# ---------- Méthode 2 : LLM (Gemini) ----------
+# ---------- Méthode 2 : LLM (Gemini, avec modèles de secours) ----------
 def classify_with_llm(text: str) -> dict:
-    if _client is None:
-        raise RuntimeError("GEMINI_API_KEY manquante dans .env")
-
-    response = _client.models.generate_content(
-        model=MODEL,
-        contents=PROMPT.format(text=text[:MAX_CHARS]),
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=ClassificationResult,
-            thinking_config=types.ThinkingConfig(thinking_level="low"),
-        ),
-    )
-    result = response.parsed or ClassificationResult.model_validate_json(response.text)
+    answer = generate_json(PROMPT.format(text=text[:MAX_CHARS]), ClassificationResult)
+    result = answer["data"]
     return {
         "category": result.category,
         "confidence": round(min(max(result.confidence, 0.0), 1.0), 2),
         "reason": result.reason,
         "method": "llm",
+        "model": answer["model"],
     }
 
 
@@ -106,9 +88,7 @@ def classify(text: str) -> dict:
         except Exception as exc:
             result = classify_with_keywords(text)
             result["method"] = "keywords_fallback"
-            result["reason"] += f" (IA indisponible : {exc.__class__.__name__})"
+            result["reason"] += f" (IA indisponible : {str(exc)[:120]})"
 
     result["duration_ms"] = int((time.perf_counter() - start) * 1000)
     return result
-
-

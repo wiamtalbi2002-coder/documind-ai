@@ -11,10 +11,12 @@ STATUS_LABELS = {
     "uploaded": "Importé",
     "text_extracted": "Texte extrait",
     "classified": "Classé",
+    "extracted": "Champs extraits",
+    "extraction_failed": "Extraction échouée",
+    "validated": "Validé",
     "empty": "Aucun texte trouvé",
     "needs_ocr": "OCR nécessaire",
 }
-
 CATEGORY_LABELS = {
     "facture": ":material/receipt_long: Facture",
     "attestation": ":material/workspace_premium: Attestation",
@@ -22,18 +24,30 @@ CATEGORY_LABELS = {
     "autre": ":material/description: Autre",
 }
 CATEGORY_PLAIN = {"facture": "Facture", "attestation": "Attestation", "formulaire": "Formulaire", "autre": "Autre"}
+METHOD_LABELS = {"llm": "IA (Gemini)", "keywords_fallback": "Mots-clés (secours)", "keywords": "Mots-clés", "none": "—"}
 
-METHOD_LABELS = {
-    "llm": "IA (Gemini)",
-    "keywords_fallback": "Mots-clés (secours)",
-    "keywords": "Mots-clés",
-    "none": "—",
+# Champs affichés pour chaque catégorie (ordre + libellé lisible)
+FIELD_LABELS = {
+    "facture": {
+        "numero_facture": "N° de facture", "date": "Date", "fournisseur": "Fournisseur", "ice": "ICE",
+        "client": "Client", "montant_ht": "Montant HT", "tva": "TVA", "montant_ttc": "Montant TTC", "devise": "Devise",
+    },
+    "attestation": {
+        "type_attestation": "Type d'attestation", "beneficiaire": "Bénéficiaire", "organisme": "Organisme",
+        "date": "Date", "signataire": "Signataire",
+    },
+    "formulaire": {
+        "type_formulaire": "Type de formulaire", "organisme": "Organisme", "nom": "Nom", "prenom": "Prénom",
+        "date_naissance": "Date de naissance", "email": "E-mail", "telephone": "Téléphone", "date": "Date de la demande",
+    },
 }
+AMOUNT_FIELDS = {"montant_ht", "tva", "montant_ttc"}
 
 st.set_page_config(page_title="DocuMind AI", page_icon=":material/auto_awesome:", layout="wide")
 apply_theme()
 
 
+# ---------- Appels à l'API ----------
 def api_is_up() -> bool:
     try:
         return requests.get(f"{API_URL}/health", timeout=2).ok
@@ -41,24 +55,174 @@ def api_is_up() -> bool:
         return False
 
 
+def api_get(path: str, **params):
+    response = requests.get(f"{API_URL}{path}", params=params, timeout=30)
+    response.raise_for_status()
+    return response
+
+
+def error_detail(response) -> str:
+    try:
+        return response.json().get("detail", response.text)
+    except ValueError:
+        return response.text
+
+
+# ---------- Petites aides d'affichage ----------
 def pct(value, scale=1):
     return f"{value * scale:.0f} %" if value is not None else "—"
+
+
+def to_display(value) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, float):
+        return f"{value:.2f}"
+    return str(value)
+
+
+def parse_amount(text: str):
+    """Accepte « 7 870,00 », « 7870.00 » ou « 7870 »."""
+    cleaned = text.replace("\u00a0", "").replace(" ", "").replace(",", ".")
+    if not cleaned:
+        return None
+    try:
+        return round(float(cleaned), 2)
+    except ValueError:
+        return text  # valeur invalide : on la garde telle quelle, le contrôle métier la signalera
+
+
+# ---------- Écran de vérification et de correction ----------
+def render_fields_editor(doc: dict, key: str) -> None:
+    """Affiche les champs extraits, les contrôles et permet de corriger, valider et exporter."""
+    category = doc.get("category")
+    labels = FIELD_LABELS.get(category)
+    if not labels:
+        st.info("Ce type de document n'a pas de champs à extraire.", icon=":material/info:")
+        return
+
+    if doc.get("extraction_status") != "llm":
+        st.warning(
+            f"L'extraction automatique n'a pas abouti : {doc.get('extraction_error') or 'IA indisponible'}",
+            icon=":material/cloud_off:",
+        )
+        if st.button("Relancer l'extraction", key=f"{key}_retry", icon=":material/refresh:"):
+            with st.spinner("Nouvelle tentative d'extraction..."):
+                response = requests.post(f"{API_URL}/documents/{doc['id']}/extract", timeout=180)
+            if response.ok:
+                st.session_state[f"{key}_doc"] = response.json()
+                st.rerun()
+            st.error(error_detail(response), icon=":material/error:")
+        return
+
+    checks = doc.get("field_checks") or []
+    flagged = {field: c["message"] for c in checks if not c["ok"] for field in c["fields"]}
+    fields = doc.get("fields") or {}
+
+    # Résumé des contrôles métier
+    if checks:
+        for c in checks:
+            if c["ok"]:
+                st.markdown(f":material/check_circle: :green[{c['rule']}]")
+            else:
+                st.markdown(f":material/warning: :orange[**{c['rule']}** — {c['message']}]")
+    missing = [labels[f] for f in labels if fields.get(f) in (None, "")]
+    if missing:
+        st.caption("Champs non trouvés : " + ", ".join(missing))
+
+    if doc.get("status") == "validated":
+        st.success("Document vérifié et validé", icon=":material/verified:")
+
+    with st.form(key=f"{key}_form"):
+        st.caption("Vérifiez les valeurs proposées par l'IA, corrigez-les si besoin, puis enregistrez.")
+        cols = st.columns(2)
+        inputs = {}
+        for i, (name, label) in enumerate(labels.items()):
+            shown = f":orange[{label} ⚠]" if name in flagged else label
+            inputs[name] = cols[i % 2].text_input(
+                shown, value=to_display(fields.get(name)), key=f"{key}_{doc['id']}_{name}",
+                help=flagged.get(name),
+            )
+        save_col, validate_col = st.columns(2)
+        save = save_col.form_submit_button("Enregistrer les corrections", icon=":material/save:")
+        validate = validate_col.form_submit_button("Valider le document", type="primary", icon=":material/verified:")
+
+    if save or validate:
+        new_fields = {
+            name: (parse_amount(value) if name in AMOUNT_FIELDS else (value.strip() or None))
+            for name, value in inputs.items()
+        }
+        changed = sum(1 for n, v in new_fields.items() if v != fields.get(n))
+        response = requests.patch(
+            f"{API_URL}/documents/{doc['id']}/fields",
+            json={"fields": new_fields, "validate_document": bool(validate)},
+            timeout=30,
+        )
+        if response.ok:
+            st.session_state[f"{key}_doc"] = response.json()
+            st.session_state[f"{key}_msg"] = (
+                f"{changed} champ(s) corrigé(s)" + (" — document validé" if validate else "")
+            )
+            st.rerun()
+        else:
+            st.error(error_detail(response), icon=":material/error:")
+
+    if st.session_state.get(f"{key}_msg"):
+        st.toast(st.session_state.pop(f"{key}_msg"), icon=":material/check_circle:")
+
+    # Export du document
+    exp1, exp2 = st.columns(2)
+    stem = doc["filename"].rsplit(".", 1)[0]
+    for col, fmt, mime in [(exp1, "json", "application/json"), (exp2, "csv", "text/csv")]:
+        col.download_button(
+            f"Exporter en {fmt.upper()}",
+            data=api_get(f"/documents/{doc['id']}/export", format=fmt).content,
+            file_name=f"{stem}.{fmt}", mime=mime, key=f"{key}_{doc['id']}_dl_{fmt}",
+            icon=":material/download:",
+        )
+
+
+def render_classification(doc: dict) -> None:
+    st.subheader("Type de document")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Catégorie", CATEGORY_LABELS.get(doc["category"], doc["category"] or "—"))
+    c2.metric(":material/psychology: Confiance de l'IA", pct(doc["category_confidence"], 100))
+    c3.metric(":material/bolt: Méthode", METHOD_LABELS.get(doc["classification_method"], "—"))
+    if doc["category_reason"]:
+        st.info(doc["category_reason"], icon=":material/lightbulb:")
+    if doc["classification_method"] == "keywords_fallback":
+        st.warning("L'IA était indisponible : classement fait par mots-clés.", icon=":material/wifi_off:")
+
+
+def render_reading(doc: dict) -> None:
+    st.subheader("Lecture du document")
+    confidence = doc["ocr_confidence"]
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric(":material/description: Pages", doc["page_count"])
+    col2.metric(":material/manage_search: Méthode", doc["extraction_method"])
+    col3.metric(":material/timer: Temps total", f"{(doc['processing_time_ms'] or 0) / 1000:.1f} s")
+    col4.metric(":material/verified: Confiance OCR", pct(confidence))
+    if doc["status"] == "empty":
+        st.warning("Aucun texte n'a été trouvé dans ce document.", icon=":material/search_off:")
+    elif confidence is not None and confidence < 60:
+        st.warning("Confiance OCR faible : le texte peut contenir des erreurs. Vérifiez la qualité du scan.",
+                   icon=":material/warning:")
 
 
 # ---------- Barre latérale ----------
 with st.sidebar:
     st.markdown('<div class="brand">DocuMind AI</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="brand-sub">Numérisation et analyse intelligente de documents</div>',
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div class="brand-sub">Numérisation et analyse intelligente de documents</div>',
+                unsafe_allow_html=True)
     if api_is_up():
         st.success("API connectée", icon=":material/favorite:")
     else:
         st.error("API injoignable. Lancez : uvicorn app.main:app --reload", icon=":material/cloud_off:")
         st.stop()
 
-tab_upload, tab_history = st.tabs([":material/upload_file: Importer", ":material/history: Historique"])
+tab_upload, tab_history, tab_export = st.tabs(
+    [":material/upload_file: Importer", ":material/history: Historique", ":material/download: Export"]
+)
 
 # ---------- Onglet Importer ----------
 with tab_upload:
@@ -68,55 +232,33 @@ with tab_upload:
     if uploaded and st.button("Analyser le document", type="primary", icon=":material/auto_awesome:"):
         scan = st.empty()
         scan.markdown(SCAN_HTML, unsafe_allow_html=True)
-
         response = requests.post(
             f"{API_URL}/documents",
             files={"file": (uploaded.name, uploaded.getvalue(), uploaded.type)},
             timeout=300,
         )
         scan.empty()
-
         if response.status_code == 201:
-            doc = response.json()
-            st.success(f"Document #{doc['id']} analysé avec succès", icon=":material/check_circle:")
-
-            # --- Classification ---
-            st.subheader("Type de document")
-            c1, c2, c3 = st.columns(3)
-            c1.metric("Catégorie", CATEGORY_LABELS.get(doc["category"], doc["category"] or "—"))
-            c2.metric(":material/psychology: Confiance de l'IA", pct(doc["category_confidence"], 100))
-            c3.metric(":material/bolt: Méthode", METHOD_LABELS.get(doc["classification_method"], "—"))
-
-            if doc["category_reason"]:
-                st.info(doc["category_reason"], icon=":material/lightbulb:")
-            if doc["classification_method"] == "keywords_fallback":
-                st.warning("L'IA était indisponible : classement fait par mots-clés.", icon=":material/wifi_off:")
-
-            # --- Extraction ---
-            st.subheader("Lecture du document")
-            confidence = doc["ocr_confidence"]
-            col1, col2, col3, col4 = st.columns(4)
-            col1.metric(":material/description: Pages", doc["page_count"])
-            col2.metric(":material/manage_search: Méthode", doc["extraction_method"])
-            col3.metric(":material/timer: Temps total", f"{doc['processing_time_ms']} ms")
-            col4.metric(":material/verified: Confiance OCR", pct(confidence))
-
-            if doc["status"] == "empty":
-                st.warning("Aucun texte n'a été trouvé dans ce document.", icon=":material/search_off:")
-            elif confidence is not None and confidence < 60:
-                st.warning(
-                    "Confiance OCR faible : le texte peut contenir des erreurs. Vérifiez la qualité du scan.",
-                    icon=":material/warning:",
-                )
-
-            st.text_area("Texte extrait", doc["extracted_text"] or "", height=350, key="upload_text")
+            st.session_state["upload_doc"] = response.json()
         else:
-            st.error(response.json().get("detail", "Erreur inconnue"), icon=":material/error:")
+            st.session_state.pop("upload_doc", None)
+            st.error(error_detail(response), icon=":material/error:")
+
+    doc = st.session_state.get("upload_doc")
+    if doc:
+        st.success(f"Document #{doc['id']} analysé : {doc['filename']}", icon=":material/check_circle:")
+        render_classification(doc)
+        st.subheader("Informations extraites")
+        render_fields_editor(doc, key="upload")
+        render_reading(doc)
+        with st.expander("Texte extrait"):
+            st.text_area("Texte extrait", doc["extracted_text"] or "", height=300,
+                         key=f"upload_text_{doc['id']}", label_visibility="collapsed")
 
 # ---------- Onglet Historique ----------
 with tab_history:
     st.header("Historique des traitements")
-    docs = requests.get(f"{API_URL}/documents", timeout=10).json()
+    docs = api_get("/documents").json()
 
     if not docs:
         st.info("Aucun document traité pour l'instant", icon=":material/inbox:")
@@ -126,15 +268,15 @@ with tab_history:
         df["category"] = df["category"].map(CATEGORY_PLAIN).fillna("—")
         df["classification_method"] = df["classification_method"].map(METHOD_LABELS).fillna("—")
         df["category_confidence"] = df["category_confidence"] * 100
+        df["processing_time_ms"] = df["processing_time_ms"] / 1000
         df["created_at"] = (
             pd.to_datetime(df["created_at"], utc=True)
             .dt.tz_convert("Africa/Casablanca")
             .dt.strftime("%d/%m/%Y %H:%M")
         )
-
         st.dataframe(
             df[["id", "filename", "category", "category_confidence", "classification_method",
-                "extraction_method", "ocr_confidence", "processing_time_ms", "created_at"]],
+                "extraction_method", "ocr_confidence", "status", "processing_time_ms", "created_at"]],
             hide_index=True,
             width="stretch",
             column_config={
@@ -145,17 +287,46 @@ with tab_history:
                 "classification_method": "Classé par",
                 "extraction_method": "Lecture",
                 "ocr_confidence": st.column_config.NumberColumn("Confiance OCR", format="%.1f %%"),
-                "processing_time_ms": "Temps (ms)",
+                "status": "Statut",
+                "processing_time_ms": st.column_config.NumberColumn("Temps (s)", format="%.1f"),
                 "created_at": "Date",
             },
         )
 
         selected_id = st.selectbox(
-            "Voir le détail d'un document",
+            "Voir et corriger un document",
             df["id"],
             format_func=lambda i: f"#{i} — {df.loc[df['id'] == i, 'filename'].iloc[0]}",
         )
-        selected = next(d for d in docs if d["id"] == selected_id)
+        key = f"hist_{selected_id}"
+        selected = st.session_state.get(f"{key}_doc") or next(d for d in docs if d["id"] == selected_id)
         if selected["category_reason"]:
             st.info(selected["category_reason"], icon=":material/lightbulb:")
-        st.text_area("Texte extrait", selected["extracted_text"] or "", height=300, key="history_text")
+        render_fields_editor(selected, key=key)
+
+        corrections = api_get(f"/documents/{selected_id}/corrections").json()
+        if corrections:
+            with st.expander(f"Historique des corrections ({len(corrections)})"):
+                st.dataframe(pd.DataFrame(corrections), hide_index=True, width="stretch")
+        with st.expander("Texte extrait"):
+            st.text_area("Texte extrait", selected["extracted_text"] or "", height=300,
+                         key=f"history_text_{selected_id}", label_visibility="collapsed")
+
+# ---------- Onglet Export ----------
+with tab_export:
+    st.header("Exporter les données")
+    st.caption("Un fichier par type de document : une ligne par document, une colonne par champ.")
+    category = st.selectbox("Type de document", list(FIELD_LABELS), format_func=lambda c: CATEGORY_PLAIN[c])
+    preview = api_get("/documents/export", category=category, format="json").json()
+    if not preview:
+        st.info("Aucun document de ce type pour l'instant.", icon=":material/inbox:")
+    else:
+        st.dataframe(pd.DataFrame(preview), hide_index=True, width="stretch")
+        c1, c2 = st.columns(2)
+        for col, fmt, mime in [(c1, "csv", "text/csv"), (c2, "json", "application/json")]:
+            col.download_button(
+                f"Télécharger en {fmt.upper()}",
+                data=api_get("/documents/export", category=category, format=fmt).content,
+                file_name=f"documind_{category}s.{fmt}", mime=mime, key=f"export_all_{fmt}",
+                icon=":material/download:",
+            )
