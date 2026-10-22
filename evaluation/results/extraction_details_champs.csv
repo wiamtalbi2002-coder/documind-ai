@@ -1,0 +1,156 @@
+﻿file,category,kind,field,expected,predicted,correct,missing
+attestation_01.pdf,attestation,native,type_attestation,Attestation De Travail,ATTESTATION DE TRAVAIL,True,False
+attestation_01.pdf,attestation,native,beneficiaire,Imane Fassi,Imane Fassi,True,False
+attestation_01.pdf,attestation,native,organisme,Menara Services SA,Menara Services SA,True,False
+attestation_01.pdf,attestation,native,date,25/03/2026,25/03/2026,True,False
+attestation_01.pdf,attestation,native,signataire,Le Directeur,Le Directeur,True,False
+attestation_01_scan.pdf,attestation,scan_pdf,type_attestation,Attestation De Travail,attestation de travail,True,False
+attestation_01_scan.pdf,attestation,scan_pdf,beneficiaire,Imane Fassi,Imane Fassi,True,False
+attestation_01_scan.pdf,attestation,scan_pdf,organisme,Menara Services SA,Menara Services SA,True,False
+attestation_01_scan.pdf,attestation,scan_pdf,date,25/03/2026,25/03/2026,True,False
+attestation_01_scan.pdf,attestation,scan_pdf,signataire,Le Directeur,Le Directeur,True,False
+attestation_02.pdf,attestation,native,type_attestation,Attestation De Scolarité,attestation de scolarité,True,False
+attestation_02.pdf,attestation,native,beneficiaire,Salma Fassi,Salma Fassi,True,False
+attestation_02.pdf,attestation,native,organisme,EMSI Marrakech,EMSI Marrakech,True,False
+attestation_02.pdf,attestation,native,date,25/09/2026,25/09/2026,True,False
+attestation_02.pdf,attestation,native,signataire,La Directrice des Ressources Humaines,La Directrice des Ressources Humaines,True,False
+attestation_02_photo.jpg,attestation,photo,type_attestation,Attestation De Scolarité,ATTESTATION DE SCOLARITÉ,True,False
+attestation_02_photo.jpg,attestation,photo,beneficiaire,Salma Fassi,Salma Fassi,True,False
+attestation_02_photo.jpg,attestation,photo,organisme,EMSI Marrakech,EMSI Marrakech,True,False
+attestation_02_photo.jpg,attestation,photo,date,25/09/2026,25/09/2026,True,False
+attestation_02_photo.jpg,attestation,photo,signataire,La Directrice des Ressources Humaines,La Directrice des Ressources Humaines,True,False
+attestation_03.pdf,attestation,native,type_attestation,Attestation De Stage,attestation de stage,True,False
+attestation_03.pdf,attestation,native,beneficiaire,Karim Kettani,Karim Kettani,True,False
+attestation_03.pdf,attestation,native,organisme,Clinique Al Amal,Clinique Al Amal,True,False
+attestation_03.pdf,attestation,native,date,03/02/2026,03/02/2026,True,False
+attestation_03.pdf,attestation,native,signataire,Le Président de la Commune,Le Président de la Commune,True,False
+attestation_04.pdf,attestation,native,type_attestation,Attestation De Salaire,attestation de salaire,True,False
+attestation_04.pdf,attestation,native,beneficiaire,Hamza Fassi,Hamza Fassi,True,False
+attestation_04.pdf,attestation,native,organisme,Commune de Marrakech,Commune de Marrakech,True,False
+attestation_04.pdf,attestation,native,date,06/05/2026,06/05/2026,True,False
+attestation_04.pdf,attestation,native,signataire,La Directrice des Ressources Humaines,La Directrice des Ressources Humaines,True,False
+attestation_05.pdf,attestation,native,type_attestation,Attestation De Résidence,Attestation de résidence,True,False
+attestation_05.pdf,attestation,native,beneficiaire,Youssef Lahlou,Youssef Lahlou,True,False
+attestation_05.pdf,attestation,native,organisme,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
+attestation_05.pdf,attestation,native,date,17/08/2026,17/08/2026,True,False
+attestation_05.pdf,attestation,native,signataire,Le Président de la Commune,Le Président de la Commune,True,False
+facture_01.pdf,facture,native,numero_facture,FA-2026-754,FA-2026-754,True,False
+facture_01.pdf,facture,native,date,04/01/2026,04/01/2026,True,False
+facture_01.pdf,facture,native,fournisseur,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
+facture_01.pdf,facture,native,ice,433218196001338,433218196001338,True,False
+facture_01.pdf,facture,native,client,EMSI Marrakech,EMSI Marrakech,True,False
+facture_01.pdf,facture,native,montant_ht,7870.0,7870.0,True,False
+facture_01.pdf,facture,native,tva,1574.0,1574.0,True,False
+facture_01.pdf,facture,native,montant_ttc,9444.0,9444.0,True,False
+facture_01_scan.pdf,facture,scan_pdf,numero_facture,FA-2026-754,FA-2026-754,True,False
+facture_01_scan.pdf,facture,scan_pdf,date,04/01/2026,04/01/2026,True,False
+facture_01_scan.pdf,facture,scan_pdf,fournisseur,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
+facture_01_scan.pdf,facture,scan_pdf,ice,433218196001338,433218196001338,True,False
+facture_01_scan.pdf,facture,scan_pdf,client,EMSI Marrakech,EMSI Marrakech,True,False
+facture_01_scan.pdf,facture,scan_pdf,montant_ht,7870.0,7870.0,True,False
+facture_01_scan.pdf,facture,scan_pdf,tva,1574.0,1574.0,True,False
+facture_01_scan.pdf,facture,scan_pdf,montant_ttc,9444.0,9444.0,True,False
+facture_02.pdf,facture,native,numero_facture,FA-2026-384,FA-2026-384,True,False
+facture_02.pdf,facture,native,date,26/01/2026,26/01/2026,True,False
+facture_02.pdf,facture,native,fournisseur,Sahara Informatique SARL,Sahara Informatique SARL,True,False
+facture_02.pdf,facture,native,ice,265423511615594,265423511615594,True,False
+facture_02.pdf,facture,native,client,Cabinet Benali Conseil,Cabinet Benali Conseil,True,False
+facture_02.pdf,facture,native,montant_ht,560.0,560.0,True,False
+facture_02.pdf,facture,native,tva,112.0,112.0,True,False
+facture_02.pdf,facture,native,montant_ttc,672.0,672.0,True,False
+facture_02_photo.jpg,facture,photo,numero_facture,FA-2026-384,FA-2026-384,True,False
+facture_02_photo.jpg,facture,photo,date,26/01/2026,26/01/2026,True,False
+facture_02_photo.jpg,facture,photo,fournisseur,Sahara Informatique SARL,Sahara Informatique SARL,True,False
+facture_02_photo.jpg,facture,photo,ice,265423511615594,265423511615594,True,False
+facture_02_photo.jpg,facture,photo,client,Cabinet Benali Conseil,Cabinet Benali Conseil,True,False
+facture_02_photo.jpg,facture,photo,montant_ht,560.0,560.0,True,False
+facture_02_photo.jpg,facture,photo,tva,112.0,112.0,True,False
+facture_02_photo.jpg,facture,photo,montant_ttc,672.0,672.0,True,False
+facture_03.pdf,facture,native,numero_facture,FA-2026-949,FA-2026-949,True,False
+facture_03.pdf,facture,native,date,21/10/2026,21/10/2026,True,False
+facture_03.pdf,facture,native,fournisseur,Menara Services SA,Menara Services SA,True,False
+facture_03.pdf,facture,native,ice,593103413164752,593103413164752,True,False
+facture_03.pdf,facture,native,client,Clinique Al Amal,Clinique Al Amal,True,False
+facture_03.pdf,facture,native,montant_ht,7350.0,7350.0,True,False
+facture_03.pdf,facture,native,tva,1470.0,1470.0,True,False
+facture_03.pdf,facture,native,montant_ttc,8820.0,8820.0,True,False
+facture_04.pdf,facture,native,numero_facture,FA-2026-763,FA-2026-763,True,False
+facture_04.pdf,facture,native,date,03/10/2026,03/10/2026,True,False
+facture_04.pdf,facture,native,fournisseur,Ocean Print SARL,Ocean Print SARL,True,False
+facture_04.pdf,facture,native,ice,283276483503056,283276483503056,True,False
+facture_04.pdf,facture,native,client,Hôtel Palmeraie,Hôtel Palmeraie,True,False
+facture_04.pdf,facture,native,montant_ht,2317.0,2317.0,True,False
+facture_04.pdf,facture,native,tva,463.4,463.4,True,False
+facture_04.pdf,facture,native,montant_ttc,2780.4,2780.4,True,False
+facture_05.pdf,facture,native,numero_facture,FA-2026-771,FA-2026-771,True,False
+facture_05.pdf,facture,native,date,16/07/2026,16/07/2026,True,False
+facture_05.pdf,facture,native,fournisseur,Rif Logistique SARL,Rif Logistique SARL,True,False
+facture_05.pdf,facture,native,ice,724238849696532,724238849696532,True,False
+facture_05.pdf,facture,native,client,Société Nour Distribution,Société Nour Distribution,True,False
+facture_05.pdf,facture,native,montant_ht,4390.0,4390.0,True,False
+facture_05.pdf,facture,native,tva,878.0,878.0,True,False
+facture_05.pdf,facture,native,montant_ttc,5268.0,5268.0,True,False
+facture_06.pdf,facture,native,numero_facture,FA-2026-911,FA-2026-911,True,False
+facture_06.pdf,facture,native,date,22/07/2026,22/07/2026,True,False
+facture_06.pdf,facture,native,fournisseur,Kasbah Bureautique SARL,Kasbah Bureautique SARL,True,False
+facture_06.pdf,facture,native,ice,916697848018451,916697848018451,True,False
+facture_06.pdf,facture,native,client,Lycée Ibn Rochd,Lycée Ibn Rochd,True,False
+facture_06.pdf,facture,native,montant_ht,1890.0,1890.0,True,False
+facture_06.pdf,facture,native,tva,378.0,378.0,True,False
+facture_06.pdf,facture,native,montant_ttc,2268.0,2268.0,True,False
+formulaire_01.pdf,formulaire,native,type_formulaire,Formulaire D'Inscription,FORMULAIRE D'INSCRIPTION,True,False
+formulaire_01.pdf,formulaire,native,organisme,Clinique Al Amal,Clinique Al Amal,True,False
+formulaire_01.pdf,formulaire,native,nom,Kettani,KETTANI,True,False
+formulaire_01.pdf,formulaire,native,prenom,Karim,KARIM,True,False
+formulaire_01.pdf,formulaire,native,date_naissance,08/01/1987,08/01/1987,True,False
+formulaire_01.pdf,formulaire,native,email,karim.kettani@exemple.ma,karim.kettani@exemple.ma,True,False
+formulaire_01.pdf,formulaire,native,telephone,0603105183,0603105183,True,False
+formulaire_01.pdf,formulaire,native,date,09/08/2026,09/08/2026,True,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,type_formulaire,Formulaire D'Inscription,FORMULAIRE D'INSCRIPTION,True,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,organisme,Clinique Al Amal,Clinique AI Amal,False,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,nom,Kettani,KETTANI,True,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,prenom,Karim,KARIM,True,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,date_naissance,08/01/1987,08/01/1987,True,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,email,karim.kettani@exemple.ma,karim.kettani@exemple.ma,True,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,telephone,0603105183,0603105183,True,False
+formulaire_01_scan.pdf,formulaire,scan_pdf,date,09/08/2026,09/08/2026,True,False
+formulaire_02.pdf,formulaire,native,type_formulaire,Demande De Congé,DEMANDE DE CONGÉ,True,False
+formulaire_02.pdf,formulaire,native,organisme,Commune de Marrakech,Commune de Marrakech,True,False
+formulaire_02.pdf,formulaire,native,nom,Kettani,KETTANI,True,False
+formulaire_02.pdf,formulaire,native,prenom,Salma,SALMA,True,False
+formulaire_02.pdf,formulaire,native,date_naissance,19/08/1992,19/08/1992,True,False
+formulaire_02.pdf,formulaire,native,email,salma.kettani@exemple.ma,salma.kettani@exemple.ma,True,False
+formulaire_02.pdf,formulaire,native,telephone,0676311656,0676311656,True,False
+formulaire_02.pdf,formulaire,native,date,14/08/2026,14/08/2026,True,False
+formulaire_02_photo.jpg,formulaire,photo,type_formulaire,Demande De Congé,DEMANDE DE CONGÉ,True,False
+formulaire_02_photo.jpg,formulaire,photo,organisme,Commune de Marrakech,Commune de Marrakech,True,False
+formulaire_02_photo.jpg,formulaire,photo,nom,Kettani,L KETTANI,False,False
+formulaire_02_photo.jpg,formulaire,photo,prenom,Salma,SALMA,True,False
+formulaire_02_photo.jpg,formulaire,photo,date_naissance,19/08/1992,19/08/1992,True,False
+formulaire_02_photo.jpg,formulaire,photo,email,salma.kettani@exemple.ma,salma.kettani@exemple.ma,True,False
+formulaire_02_photo.jpg,formulaire,photo,telephone,0676311656,0676311656,True,False
+formulaire_02_photo.jpg,formulaire,photo,date,14/08/2026,14/08/2026,True,False
+formulaire_03.pdf,formulaire,native,type_formulaire,Formulaire De Réclamation,FORMULAIRE DE RÉCLAMATION,True,False
+formulaire_03.pdf,formulaire,native,organisme,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
+formulaire_03.pdf,formulaire,native,nom,Bennani,BENNANI,True,False
+formulaire_03.pdf,formulaire,native,prenom,Yasmine,YASMINE,True,False
+formulaire_03.pdf,formulaire,native,date_naissance,02/07/1995,02/07/1995,True,False
+formulaire_03.pdf,formulaire,native,email,yasmine.bennani@exemple.ma,yasmine.bennani@exemple.ma,True,False
+formulaire_03.pdf,formulaire,native,telephone,0613338726,0613338726,True,False
+formulaire_03.pdf,formulaire,native,date,06/05/2026,06/05/2026,True,False
+formulaire_04.pdf,formulaire,native,type_formulaire,Demande De Bourse,DEMANDE DE BOURSE,True,False
+formulaire_04.pdf,formulaire,native,organisme,Menara Services SA,Menara Services SA,True,False
+formulaire_04.pdf,formulaire,native,nom,Tazi,TAZI,True,False
+formulaire_04.pdf,formulaire,native,prenom,Hamza,HAMZA,True,False
+formulaire_04.pdf,formulaire,native,date_naissance,28/02/1999,28/02/1999,True,False
+formulaire_04.pdf,formulaire,native,email,hamza.tazi@exemple.ma,hamza.tazi@exemple.ma,True,False
+formulaire_04.pdf,formulaire,native,telephone,0681080132,0681080132,True,False
+formulaire_04.pdf,formulaire,native,date,14/08/2026,14/08/2026,True,False
+formulaire_05.pdf,formulaire,native,type_formulaire,Fiche De Renseignements,FICHE DE RENSEIGNEMENTS,True,False
+formulaire_05.pdf,formulaire,native,organisme,EMSI Marrakech,EMSI Marrakech,True,False
+formulaire_05.pdf,formulaire,native,nom,Tazi,TAZI,True,False
+formulaire_05.pdf,formulaire,native,prenom,Hamza,HAMZA,True,False
+formulaire_05.pdf,formulaire,native,date_naissance,28/07/1986,28/07/1986,True,False
+formulaire_05.pdf,formulaire,native,email,hamza.tazi@exemple.ma,hamza.tazi@exemple.ma,True,False
+formulaire_05.pdf,formulaire,native,telephone,0626064746,0626064746,True,False
+formulaire_05.pdf,formulaire,native,date,23/09/2026,23/09/2026,True,False
