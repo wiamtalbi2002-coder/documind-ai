@@ -1,6 +1,6 @@
 {
   "file": "difficile_05_email_facture.pdf",
-  "category": "autre",
+  "category": "courrier",
   "kind": "difficile",
   "piege": "E-mail imprimé qui transmet une facture en pièce jointe : c'est un e-mail, pas la facture elle-même.",
   "fields": {}

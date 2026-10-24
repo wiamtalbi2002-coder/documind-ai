@@ -1,0 +1,16 @@
+{
+  "file": "releve_bancaire_02.pdf",
+  "category": "releve_bancaire",
+  "kind": "native",
+  "fields": {
+    "banque": "Attijariwafa bank",
+    "titulaire": "Mehdi Fassi",
+    "compte_fin": "5997",
+    "periode_debut": "01/09/2026",
+    "periode_fin": "30/09/2026",
+    "solde_initial": 14415.62,
+    "total_credits": 14375.14,
+    "total_debits": 7912.23,
+    "solde_final": 20878.53
+  }
+}

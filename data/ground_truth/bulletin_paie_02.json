@@ -1,0 +1,14 @@
+{
+  "file": "bulletin_paie_02.pdf",
+  "category": "bulletin_paie",
+  "kind": "native",
+  "fields": {
+    "employeur": "Sahara Informatique SARL",
+    "salarie": "Salma Kettani",
+    "matricule": "M-6013",
+    "periode": "Septembre 2026",
+    "salaire_brut": 22000.0,
+    "total_retenues": 3682.8,
+    "salaire_net": 18317.2
+  }
+}

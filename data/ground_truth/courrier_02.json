@@ -1,0 +1,12 @@
+{
+  "file": "courrier_02.pdf",
+  "category": "courrier",
+  "kind": "native",
+  "fields": {
+    "expediteur": "Ocean Print SARL",
+    "destinataire": "Clinique Al Amal",
+    "date": "04/08/2026",
+    "objet": "Convocation à une réunion de suivi",
+    "reference": "DOS-577"
+  }
+}

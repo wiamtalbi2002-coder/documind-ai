@@ -1,0 +1,14 @@
+{
+  "file": "contrat_02.pdf",
+  "category": "contrat",
+  "kind": "native",
+  "fields": {
+    "type_contrat": "Contrat de travail à durée déterminée",
+    "partie_1": "Ocean Print SARL",
+    "partie_2": "Omar El Amrani",
+    "date_signature": "27/06/2026",
+    "date_debut": "01/07/2026",
+    "date_fin": "30/06/2027",
+    "montant": 6000.0
+  }
+}

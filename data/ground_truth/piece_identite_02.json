@@ -1,0 +1,13 @@
+{
+  "file": "piece_identite_02.pdf",
+  "category": "piece_identite",
+  "kind": "native",
+  "fields": {
+    "type_piece": "Carte nationale d'identité électronique",
+    "nom": "Alaoui",
+    "prenom": "Salma",
+    "date_naissance": "22/03/1992",
+    "date_expiration": "09/07/2031",
+    "numero_partiel": "479"
+  }
+}

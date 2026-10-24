@@ -1,0 +1,16 @@
+{
+  "file": "releve_bancaire_01.pdf",
+  "category": "releve_bancaire",
+  "kind": "native",
+  "fields": {
+    "banque": "Banque Populaire",
+    "titulaire": "Imane Idrissi",
+    "compte_fin": "5136",
+    "periode_debut": "01/09/2026",
+    "periode_fin": "30/09/2026",
+    "solde_initial": 4634.46,
+    "total_credits": 14164.81,
+    "total_debits": 3829.52,
+    "solde_final": 14969.75
+  }
+}

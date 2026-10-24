@@ -1,12 +1,12 @@
 {
   "modele": "gemini-flash-lite-latest",
-  "nb_documents_total": 42,
-  "nb_documents_evalues": 42,
+  "nb_documents_total": 71,
+  "nb_documents_evalues": 71,
   "evaluation_complete": true,
-  "accuracy_llm": 0.952,
-  "accuracy_mots_cles": 0.667,
-  "temps_moyen_extraction_ms": 182,
-  "temps_moyen_llm_ms": 5082,
-  "temps_median_llm_ms": 3489,
-  "temps_max_llm_ms": 18654
+  "accuracy_llm": 1.0,
+  "accuracy_mots_cles": 0.845,
+  "temps_moyen_extraction_ms": 407,
+  "temps_moyen_llm_ms": 2490,
+  "temps_median_llm_ms": 2399,
+  "temps_max_llm_ms": 5459
 }

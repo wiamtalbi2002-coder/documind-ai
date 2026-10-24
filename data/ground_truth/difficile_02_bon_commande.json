@@ -1,6 +1,6 @@
 {
   "file": "difficile_02_bon_commande.pdf",
-  "category": "autre",
+  "category": "bon_commande",
   "kind": "difficile",
   "piege": "Bon de commande : montants HT/TVA/TTC présents, mais c'est une commande du client, pas une facture.",
   "fields": {}

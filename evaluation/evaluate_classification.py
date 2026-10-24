@@ -1,4 +1,4 @@
-﻿"""Évaluation de la classification DocuMind sur le jeu de test.
+"""Évaluation de la classification DocuMind sur le jeu de test.
 
 Compare deux méthodes sur les mêmes textes :
   - LLM (Gemini)
@@ -29,7 +29,8 @@ OUT = ROOT / "evaluation" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE_FILE = OUT / "llm_cache.json"
 
-CATEGORIES = ["facture", "attestation", "formulaire", "autre"]
+from app.categories import CATEGORY_KEYS  # noqa: E402
+CATEGORIES = list(CATEGORY_KEYS)
 PAUSE_S = 5          # pause entre deux appels à Gemini (15 requêtes/minute max)
 MAX_RETRIES = 3
 
@@ -74,6 +75,8 @@ def per_class_metrics(df: pd.DataFrame, pred_col: str) -> pd.DataFrame:
         tp = int(((df[pred_col] == c) & (df["expected"] == c)).sum())
         fp = int(((df[pred_col] == c) & (df["expected"] != c)).sum())
         fn = int(((df[pred_col] != c) & (df["expected"] == c)).sum())
+        if tp + fp + fn == 0:
+            continue  # catégorie absente du jeu de test
         precision = tp / (tp + fp) if tp + fp else 0.0
         recall = tp / (tp + fn) if tp + fn else 0.0
         f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0

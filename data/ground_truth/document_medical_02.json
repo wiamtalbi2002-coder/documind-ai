@@ -1,0 +1,12 @@
+{
+  "file": "document_medical_02.pdf",
+  "category": "document_medical",
+  "kind": "native",
+  "fields": {
+    "type_document": "Ordonnance",
+    "medecin": "Dr. Hamza Berrada",
+    "patient": "Imane Lahlou",
+    "date": "06/06/2026",
+    "duree_arret_jours": null
+  }
+}

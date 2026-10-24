@@ -1,0 +1,12 @@
+{
+  "file": "document_medical_01.pdf",
+  "category": "document_medical",
+  "kind": "native",
+  "fields": {
+    "type_document": "Certificat médical",
+    "medecin": "Dr. Nadia Chraibi",
+    "patient": "Salma Idrissi",
+    "date": "06/05/2026",
+    "duree_arret_jours": 9
+  }
+}

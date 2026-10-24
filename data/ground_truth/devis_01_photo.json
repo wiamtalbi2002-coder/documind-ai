@@ -1,0 +1,16 @@
+{
+  "file": "devis_01_photo.jpg",
+  "category": "devis",
+  "kind": "photo",
+  "fields": {
+    "numero_devis": "DV-2026-221",
+    "date": "11/09/2026",
+    "date_validite": "11/10/2026",
+    "fournisseur": "Rif Logistique SARL",
+    "client": "EMSI Marrakech",
+    "montant_ht": 27550.0,
+    "tva": 5510.0,
+    "montant_ttc": 33060.0
+  },
+  "source": "devis_01.pdf"
+}

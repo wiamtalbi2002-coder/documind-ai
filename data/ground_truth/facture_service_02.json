@@ -1,0 +1,15 @@
+{
+  "file": "facture_service_02.pdf",
+  "category": "facture_service",
+  "kind": "native",
+  "fields": {
+    "fournisseur": "Redal",
+    "type_service": "Eau",
+    "numero_contrat": "7397429079",
+    "titulaire": "Karim Chraibi",
+    "periode": "Septembre 2026",
+    "consommation": "318 m3",
+    "date_echeance": "17/08/2026",
+    "montant_ttc": 755.97
+  }
+}

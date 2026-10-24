@@ -1,0 +1,15 @@
+{
+  "file": "devis_02.pdf",
+  "category": "devis",
+  "kind": "native",
+  "fields": {
+    "numero_devis": "DV-2026-102",
+    "date": "20/02/2026",
+    "date_validite": "20/03/2026",
+    "fournisseur": "Atlas Fournitures SARL",
+    "client": "Clinique Al Amal",
+    "montant_ht": 3570.0,
+    "tva": 714.0,
+    "montant_ttc": 4284.0
+  }
+}
