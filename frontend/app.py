@@ -3,7 +3,7 @@ import requests
 import streamlit as st
 
 from dashboard import render_dashboard
-from theme import SCAN_HTML, apply_theme
+from theme import SCAN_HTML, apply_theme, render_hero
 
 API_URL = "http://127.0.0.1:8000"
 ACCEPTED_TYPES = ["pdf", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp"]
@@ -227,6 +227,7 @@ tab_upload, tab_history, tab_export, tab_dashboard = st.tabs(
 
 # ---------- Onglet Importer ----------
 with tab_upload:
+    render_hero()
     st.header("Importer un document")
     uploaded = st.file_uploader("Déposez un PDF ou une image (scan, photo)", type=ACCEPTED_TYPES)
 

@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 RESULTS = Path(__file__).resolve().parents[1] / "evaluation" / "results"
-PINK, LAVENDER, PLUM = "#EC4899", "#A855F7", "#4A1D3F"
+PINK, LAVENDER, PLUM = "#EC4899", "#0EA5E9", "#0C2D48"  # rose, bleu ciel, encre
 
 CATEGORY_NAMES = {"facture": "Facture", "attestation": "Attestation", "formulaire": "Formulaire",
                   "autre": "Autre", "non classé": "Non classé"}
