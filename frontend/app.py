@@ -18,31 +18,10 @@ STATUS_LABELS = {
     "empty": "Aucun texte trouvé",
     "needs_ocr": "OCR nécessaire",
 }
-CATEGORY_LABELS = {
-    "facture": ":material/receipt_long: Facture",
-    "attestation": ":material/workspace_premium: Attestation",
-    "formulaire": ":material/assignment: Formulaire",
-    "autre": ":material/description: Autre",
-}
-CATEGORY_PLAIN = {"facture": "Facture", "attestation": "Attestation", "formulaire": "Formulaire", "autre": "Autre"}
 METHOD_LABELS = {"llm": "IA (Gemini)", "keywords_fallback": "Mots-clés (secours)", "keywords": "Mots-clés", "none": "—"}
-
-# Champs affichés pour chaque catégorie (ordre + libellé lisible)
-FIELD_LABELS = {
-    "facture": {
-        "numero_facture": "N° de facture", "date": "Date", "fournisseur": "Fournisseur", "ice": "ICE",
-        "client": "Client", "montant_ht": "Montant HT", "tva": "TVA", "montant_ttc": "Montant TTC", "devise": "Devise",
-    },
-    "attestation": {
-        "type_attestation": "Type d'attestation", "beneficiaire": "Bénéficiaire", "organisme": "Organisme",
-        "date": "Date", "signataire": "Signataire",
-    },
-    "formulaire": {
-        "type_formulaire": "Type de formulaire", "organisme": "Organisme", "nom": "Nom", "prenom": "Prénom",
-        "date_naissance": "Date de naissance", "email": "E-mail", "telephone": "Téléphone", "date": "Date de la demande",
-    },
-}
-AMOUNT_FIELDS = {"montant_ht", "tva", "montant_ttc"}
+# Categories et champs : charges depuis le catalogue de l'API (voir backend/app/categories.py)
+CATEGORY_LABELS, CATEGORY_PLAIN, FIELD_LABELS = {}, {}, {}
+AMOUNT_FIELDS, INT_FIELDS, SENSITIVE = set(), set(), set()
 
 st.set_page_config(page_title="DocuMind AI", page_icon=":material/auto_awesome:", layout="wide")
 apply_theme()
@@ -54,6 +33,26 @@ def api_is_up() -> bool:
         return requests.get(f"{API_URL}/health", timeout=2).ok
     except requests.RequestException:
         return False
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def load_catalog():
+    return requests.get(f"{API_URL}/categories", timeout=5).json()
+
+
+def apply_catalog(catalog):
+    for c in catalog:
+        CATEGORY_LABELS[c["key"]] = f'{c["icon"]} {c["label"]}'
+        CATEGORY_PLAIN[c["key"]] = c["label"]
+        if c["sensitive"]:
+            SENSITIVE.add(c["key"])
+        if c["fields"]:
+            FIELD_LABELS[c["key"]] = {f["name"]: f["label"] for f in c["fields"]}
+        for f in c["fields"]:
+            if f["type"] == "amount":
+                AMOUNT_FIELDS.add(f["name"])
+            elif f["type"] == "int":
+                INT_FIELDS.add(f["name"])
 
 
 def api_get(path: str, **params):
@@ -93,6 +92,16 @@ def parse_amount(text: str):
         return text  # valeur invalide : on la garde telle quelle, le contrôle métier la signalera
 
 
+
+def parse_int(text: str):
+    cleaned = text.replace(" ", "").strip()
+    if not cleaned:
+        return None
+    try:
+        return int(float(cleaned.replace(",", ".")))
+    except ValueError:
+        return text
+
 # ---------- Écran de vérification et de correction ----------
 def render_fields_editor(doc: dict, key: str) -> None:
     """Affiche les champs extraits, les contrôles et permet de corriger, valider et exporter."""
@@ -116,6 +125,9 @@ def render_fields_editor(doc: dict, key: str) -> None:
             st.error(error_detail(response), icon=":material/error:")
         return
 
+    if category in SENSITIVE:
+        st.caption(":material/lock: Données sensibles : seules les informations nécessaires sont extraites "
+                   "(numéros partiels, aucun diagnostic).")
     checks = doc.get("field_checks") or []
     flagged = {field: c["message"] for c in checks if not c["ok"] for field in c["fields"]}
     fields = doc.get("fields") or {}
@@ -150,7 +162,9 @@ def render_fields_editor(doc: dict, key: str) -> None:
 
     if save or validate:
         new_fields = {
-            name: (parse_amount(value) if name in AMOUNT_FIELDS else (value.strip() or None))
+            name: (parse_amount(value) if name in AMOUNT_FIELDS
+                   else parse_int(value) if name in INT_FIELDS
+                   else (value.strip() or None))
             for name, value in inputs.items()
         }
         changed = sum(1 for n, v in new_fields.items() if v != fields.get(n))
@@ -220,6 +234,7 @@ with st.sidebar:
     else:
         st.error("API injoignable. Lancez : uvicorn app.main:app --reload", icon=":material/cloud_off:")
         st.stop()
+    apply_catalog(load_catalog())
 
 tab_upload, tab_history, tab_export, tab_dashboard = st.tabs(
     [":material/upload_file: Importer", ":material/history: Historique", ":material/download: Export", ":material/monitoring: Tableau de bord"]
@@ -336,4 +351,4 @@ with tab_export:
 # ---------- Onglet Tableau de bord ----------
 with tab_dashboard:
     st.header("Tableau de bord")
-    render_dashboard(api_get("/stats").json())
+    render_dashboard(api_get("/stats").json(), CATEGORY_PLAIN)
