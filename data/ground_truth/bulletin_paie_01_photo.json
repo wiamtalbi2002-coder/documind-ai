@@ -1,0 +1,15 @@
+{
+  "file": "bulletin_paie_01_photo.jpg",
+  "category": "bulletin_paie",
+  "kind": "photo",
+  "fields": {
+    "employeur": "Ocean Print SARL",
+    "salarie": "Mehdi Alaoui",
+    "matricule": "M-9269",
+    "periode": "Septembre 2026",
+    "salaire_brut": 15000.0,
+    "total_retenues": 1761.0,
+    "salaire_net": 13239.0
+  },
+  "source": "bulletin_paie_01.pdf"
+}

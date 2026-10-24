@@ -181,7 +181,9 @@ def render_evaluation() -> None:
                 st.caption("Ces erreurs proviennent de l'OCR sur des scans et des photos, pas de l'IA.")
 
 
-def render_dashboard(stats: dict) -> None:
+def render_dashboard(stats: dict, category_names=None) -> None:
+    if category_names:
+        CATEGORY_NAMES.update(category_names)
     render_usage(stats)
     st.divider()
     render_evaluation()

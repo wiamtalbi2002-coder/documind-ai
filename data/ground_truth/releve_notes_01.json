@@ -1,0 +1,14 @@
+{
+  "file": "releve_notes_01.pdf",
+  "category": "releve_notes",
+  "kind": "native",
+  "fields": {
+    "etablissement": "EMSI Marrakech",
+    "etudiant": "Mehdi Fassi",
+    "filiere": "Ingénierie IA & Data Science - 5e année",
+    "annee": "2025-2026",
+    "moyenne": 13.39,
+    "mention": "Assez bien",
+    "decision": "Admis"
+  }
+}

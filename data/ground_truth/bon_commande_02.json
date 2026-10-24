@@ -1,0 +1,15 @@
+{
+  "file": "bon_commande_02.pdf",
+  "category": "bon_commande",
+  "kind": "native",
+  "fields": {
+    "numero_commande": "BC-9815",
+    "date": "10/05/2026",
+    "acheteur": "Hôtel Palmeraie",
+    "fournisseur": "Sahara Informatique SARL",
+    "date_livraison": "10/06/2026",
+    "montant_ht": 2505.0,
+    "tva": 501.0,
+    "montant_ttc": 3006.0
+  }
+}

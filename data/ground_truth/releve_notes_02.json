@@ -1,0 +1,14 @@
+{
+  "file": "releve_notes_02.pdf",
+  "category": "releve_notes",
+  "kind": "native",
+  "fields": {
+    "etablissement": "Université Cadi Ayyad",
+    "etudiant": "Yasmine Tazi",
+    "filiere": "Ingénierie IA & Data Science - 5e année",
+    "annee": "2025-2026",
+    "moyenne": 14.22,
+    "mention": "Bien",
+    "decision": "Admis"
+  }
+}

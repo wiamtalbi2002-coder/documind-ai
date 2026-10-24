@@ -1,0 +1,14 @@
+{
+  "file": "contrat_01.pdf",
+  "category": "contrat",
+  "kind": "native",
+  "fields": {
+    "type_contrat": "Contrat de bail",
+    "partie_1": "Nadia Alaoui",
+    "partie_2": "Sara Tazi",
+    "date_signature": "13/01/2026",
+    "date_debut": "01/02/2026",
+    "date_fin": "28/01/2027",
+    "montant": 3500.0
+  }
+}

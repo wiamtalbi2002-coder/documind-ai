@@ -1,0 +1,13 @@
+{
+  "file": "piece_identite_01.pdf",
+  "category": "piece_identite",
+  "kind": "native",
+  "fields": {
+    "type_piece": "Carte nationale d'identité électronique",
+    "nom": "Lahlou",
+    "prenom": "Karim",
+    "date_naissance": "23/11/1980",
+    "date_expiration": "05/11/2031",
+    "numero_partiel": "560"
+  }
+}

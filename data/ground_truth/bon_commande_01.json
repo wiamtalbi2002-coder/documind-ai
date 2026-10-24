@@ -1,0 +1,15 @@
+{
+  "file": "bon_commande_01.pdf",
+  "category": "bon_commande",
+  "kind": "native",
+  "fields": {
+    "numero_commande": "BC-7508",
+    "date": "09/06/2026",
+    "acheteur": "Clinique Al Amal",
+    "fournisseur": "Ocean Print SARL",
+    "date_livraison": "09/07/2026",
+    "montant_ht": 3660.0,
+    "tva": 732.0,
+    "montant_ttc": 4392.0
+  }
+}

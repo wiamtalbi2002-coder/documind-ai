@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import io
 import json
 import shutil
@@ -142,11 +142,13 @@ def list_documents(db: Session = Depends(get_db)):
 
 @router.get("/export")
 def export_documents(
-    category: Literal["facture", "attestation", "formulaire"],
+    category: str,
     format: Literal["csv", "json"] = "csv",
     db: Session = Depends(get_db),
 ):
     """Exporte les champs de tous les documents d'une catégorie (un document par ligne)."""
+    if category not in SCHEMAS:
+        raise HTTPException(400, f"Catégorie sans champs à exporter : {category}")
     docs = db.scalars(
         select(Document).where(Document.category == category).order_by(Document.id)
     ).all()

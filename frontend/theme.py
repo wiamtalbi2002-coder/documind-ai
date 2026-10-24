@@ -1,4 +1,4 @@
-﻿import streamlit as st
+import streamlit as st
 
 # Palette « Ciel & Rose » : bleu ciel + rose, avec des documents qui s'envolent en arrière-plan
 SKY, PINK, INK = "#0EA5E9", "#EC4899", "#0C2D48"
@@ -214,7 +214,7 @@ HERO_HTML = (
     '</div><div class="lens"></div><div class="badge-ok">✓</div></div>'
     '<div class="hero-text">'
     "<h3>Vos documents, lus et compris en quelques secondes</h3>"
-    "<p>Déposez une facture, une attestation ou un formulaire : DocuMind le lit, le classe "
+    "<p>Déposez une facture, un devis, une fiche de paie, un contrat… parmi 16 types de documents : DocuMind le lit, le classe "
     "et en extrait les informations clés, prêtes à vérifier.</p>"
     '<span class="chip">OCR</span><span class="chip">Classification IA</span>'
     '<span class="chip">Extraction des champs</span><span class="chip">Export CSV / JSON</span>'

@@ -1,0 +1,13 @@
+{
+  "file": "recu_02.pdf",
+  "category": "recu",
+  "kind": "native",
+  "fields": {
+    "commercant": "Marjane Ménara",
+    "date": "21/08/2026",
+    "heure": "19:30",
+    "montant_total": 148.71,
+    "moyen_paiement": "Carte bancaire",
+    "devise": "DH"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "file": "facture_service_01.pdf",
+  "category": "facture_service",
+  "kind": "native",
+  "fields": {
+    "fournisseur": "Lydec",
+    "type_service": "Électricité",
+    "numero_contrat": "7021320999",
+    "titulaire": "Karim Chraibi",
+    "periode": "Septembre 2026",
+    "consommation": "84 kWh",
+    "date_echeance": "02/03/2026",
+    "montant_ttc": 641.73
+  }
+}

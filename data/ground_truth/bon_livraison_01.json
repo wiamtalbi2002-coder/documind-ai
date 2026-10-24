@@ -1,0 +1,13 @@
+{
+  "file": "bon_livraison_01.pdf",
+  "category": "bon_livraison",
+  "kind": "native",
+  "fields": {
+    "numero_livraison": "BL-70433",
+    "date": "14/02/2026",
+    "fournisseur": "Ocean Print SARL",
+    "client": "Société Nour Distribution",
+    "numero_commande": "BC-9166",
+    "nombre_articles": 38
+  }
+}

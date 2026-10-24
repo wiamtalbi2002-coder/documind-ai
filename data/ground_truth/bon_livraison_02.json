@@ -1,0 +1,13 @@
+{
+  "file": "bon_livraison_02.pdf",
+  "category": "bon_livraison",
+  "kind": "native",
+  "fields": {
+    "numero_livraison": "BL-88664",
+    "date": "16/07/2026",
+    "fournisseur": "Rif Logistique SARL",
+    "client": "Clinique Al Amal",
+    "numero_commande": "BC-7880",
+    "nombre_articles": 55
+  }
+}

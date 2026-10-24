@@ -1,0 +1,14 @@
+{
+  "file": "recu_01_photo.jpg",
+  "category": "recu",
+  "kind": "photo",
+  "fields": {
+    "commercant": "Marjane Ménara",
+    "date": "19/04/2026",
+    "heure": "21:08",
+    "montant_total": 185.11,
+    "moyen_paiement": "Carte bancaire",
+    "devise": "DH"
+  },
+  "source": "recu_01.pdf"
+}

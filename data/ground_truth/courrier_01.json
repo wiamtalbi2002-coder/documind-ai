@@ -1,0 +1,12 @@
+{
+  "file": "courrier_01.pdf",
+  "category": "courrier",
+  "kind": "native",
+  "fields": {
+    "expediteur": "Atlas Fournitures SARL",
+    "destinataire": "EMSI Marrakech",
+    "date": "17/08/2026",
+    "objet": "Réclamation concernant une livraison",
+    "reference": "DOS-435"
+  }
+}
