@@ -34,6 +34,113 @@ attestation_05.pdf,attestation,native,beneficiaire,Youssef Lahlou,Youssef Lahlou
 attestation_05.pdf,attestation,native,organisme,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
 attestation_05.pdf,attestation,native,date,17/08/2026,17/08/2026,True,False
 attestation_05.pdf,attestation,native,signataire,Le Président de la Commune,Le Président de la Commune,True,False
+bon_commande_01.pdf,bon_commande,native,numero_commande,BC-7508,BC-7508,True,False
+bon_commande_01.pdf,bon_commande,native,date,09/06/2026,09/06/2026,True,False
+bon_commande_01.pdf,bon_commande,native,acheteur,Clinique Al Amal,Clinique Al Amal,True,False
+bon_commande_01.pdf,bon_commande,native,fournisseur,Ocean Print SARL,Ocean Print SARL,True,False
+bon_commande_01.pdf,bon_commande,native,date_livraison,09/07/2026,09/07/2026,True,False
+bon_commande_01.pdf,bon_commande,native,montant_ht,3660.0,3660.0,True,False
+bon_commande_01.pdf,bon_commande,native,tva,732.0,732.0,True,False
+bon_commande_01.pdf,bon_commande,native,montant_ttc,4392.0,4392.0,True,False
+bon_commande_02.pdf,bon_commande,native,numero_commande,BC-9815,BC-9815,True,False
+bon_commande_02.pdf,bon_commande,native,date,10/05/2026,10/05/2026,True,False
+bon_commande_02.pdf,bon_commande,native,acheteur,Hôtel Palmeraie,Hôtel Palmeraie,True,False
+bon_commande_02.pdf,bon_commande,native,fournisseur,Sahara Informatique SARL,Sahara Informatique SARL,True,False
+bon_commande_02.pdf,bon_commande,native,date_livraison,10/06/2026,10/06/2026,True,False
+bon_commande_02.pdf,bon_commande,native,montant_ht,2505.0,2505.0,True,False
+bon_commande_02.pdf,bon_commande,native,tva,501.0,501.0,True,False
+bon_commande_02.pdf,bon_commande,native,montant_ttc,3006.0,3006.0,True,False
+bon_livraison_01.pdf,bon_livraison,native,numero_livraison,BL-70433,BL-70433,True,False
+bon_livraison_01.pdf,bon_livraison,native,date,14/02/2026,14/02/2026,True,False
+bon_livraison_01.pdf,bon_livraison,native,fournisseur,Ocean Print SARL,Ocean Print SARL,True,False
+bon_livraison_01.pdf,bon_livraison,native,client,Société Nour Distribution,Société Nour Distribution,True,False
+bon_livraison_01.pdf,bon_livraison,native,numero_commande,BC-9166,BC-9166,True,False
+bon_livraison_01.pdf,bon_livraison,native,nombre_articles,38,38,True,False
+bon_livraison_02.pdf,bon_livraison,native,numero_livraison,BL-88664,BL-88664,True,False
+bon_livraison_02.pdf,bon_livraison,native,date,16/07/2026,16/07/2026,True,False
+bon_livraison_02.pdf,bon_livraison,native,fournisseur,Rif Logistique SARL,Rif Logistique SARL,True,False
+bon_livraison_02.pdf,bon_livraison,native,client,Clinique Al Amal,Clinique Al Amal,True,False
+bon_livraison_02.pdf,bon_livraison,native,numero_commande,BC-7880,BC-7880,True,False
+bon_livraison_02.pdf,bon_livraison,native,nombre_articles,55,55,True,False
+bulletin_paie_01.pdf,bulletin_paie,native,employeur,Ocean Print SARL,Ocean Print SARL,True,False
+bulletin_paie_01.pdf,bulletin_paie,native,salarie,Mehdi Alaoui,Mehdi Alaoui,True,False
+bulletin_paie_01.pdf,bulletin_paie,native,matricule,M-9269,M-9269,True,False
+bulletin_paie_01.pdf,bulletin_paie,native,periode,Septembre 2026,Septembre 2026,True,False
+bulletin_paie_01.pdf,bulletin_paie,native,salaire_brut,15000.0,15000.0,True,False
+bulletin_paie_01.pdf,bulletin_paie,native,total_retenues,1761.0,1761.0,True,False
+bulletin_paie_01.pdf,bulletin_paie,native,salaire_net,13239.0,13239.0,True,False
+bulletin_paie_01_photo.jpg,bulletin_paie,photo,employeur,Ocean Print SARL,Ocean Print SARL,True,False
+bulletin_paie_01_photo.jpg,bulletin_paie,photo,salarie,Mehdi Alaoui,Mehdi Alaoui,True,False
+bulletin_paie_01_photo.jpg,bulletin_paie,photo,matricule,M-9269,M-9269,True,False
+bulletin_paie_01_photo.jpg,bulletin_paie,photo,periode,Septembre 2026,Septembre 2026,True,False
+bulletin_paie_01_photo.jpg,bulletin_paie,photo,salaire_brut,15000.0,15000.0,True,False
+bulletin_paie_01_photo.jpg,bulletin_paie,photo,total_retenues,1761.0,1761.0,True,False
+bulletin_paie_01_photo.jpg,bulletin_paie,photo,salaire_net,13239.0,13239.0,True,False
+bulletin_paie_02.pdf,bulletin_paie,native,employeur,Sahara Informatique SARL,Sahara Informatique SARL,True,False
+bulletin_paie_02.pdf,bulletin_paie,native,salarie,Salma Kettani,Salma Kettani,True,False
+bulletin_paie_02.pdf,bulletin_paie,native,matricule,M-6013,M-6013,True,False
+bulletin_paie_02.pdf,bulletin_paie,native,periode,Septembre 2026,Septembre 2026,True,False
+bulletin_paie_02.pdf,bulletin_paie,native,salaire_brut,22000.0,22000.0,True,False
+bulletin_paie_02.pdf,bulletin_paie,native,total_retenues,3682.8,3682.8,True,False
+bulletin_paie_02.pdf,bulletin_paie,native,salaire_net,18317.2,18317.2,True,False
+contrat_01.pdf,contrat,native,type_contrat,Contrat de bail,bail,False,False
+contrat_01.pdf,contrat,native,partie_1,Nadia Alaoui,Nadia Alaoui,True,False
+contrat_01.pdf,contrat,native,partie_2,Sara Tazi,Sara Tazi,True,False
+contrat_01.pdf,contrat,native,date_signature,13/01/2026,13/01/2026,True,False
+contrat_01.pdf,contrat,native,date_debut,01/02/2026,01/02/2026,True,False
+contrat_01.pdf,contrat,native,date_fin,28/01/2027,28/01/2027,True,False
+contrat_01.pdf,contrat,native,montant,3500.0,3500.0,True,False
+contrat_02.pdf,contrat,native,type_contrat,Contrat de travail à durée déterminée,CDD,False,False
+contrat_02.pdf,contrat,native,partie_1,Ocean Print SARL,Ocean Print SARL,True,False
+contrat_02.pdf,contrat,native,partie_2,Omar El Amrani,Omar El Amrani,True,False
+contrat_02.pdf,contrat,native,date_signature,27/06/2026,27/06/2026,True,False
+contrat_02.pdf,contrat,native,date_debut,01/07/2026,01/07/2026,True,False
+contrat_02.pdf,contrat,native,date_fin,30/06/2027,30/06/2027,True,False
+contrat_02.pdf,contrat,native,montant,6000.0,6000.0,True,False
+courrier_01.pdf,courrier,native,expediteur,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
+courrier_01.pdf,courrier,native,destinataire,EMSI Marrakech,EMSI Marrakech,True,False
+courrier_01.pdf,courrier,native,date,17/08/2026,17/08/2026,True,False
+courrier_01.pdf,courrier,native,objet,Réclamation concernant une livraison,Réclamation concernant une livraison,True,False
+courrier_01.pdf,courrier,native,reference,DOS-435,DOS-435,True,False
+courrier_02.pdf,courrier,native,expediteur,Ocean Print SARL,Ocean Print SARL,True,False
+courrier_02.pdf,courrier,native,destinataire,Clinique Al Amal,Clinique Al Amal,True,False
+courrier_02.pdf,courrier,native,date,04/08/2026,04/08/2026,True,False
+courrier_02.pdf,courrier,native,objet,Convocation à une réunion de suivi,Convocation à une réunion de suivi,True,False
+courrier_02.pdf,courrier,native,reference,DOS-577,DOS-577,True,False
+devis_01.pdf,devis,native,numero_devis,DV-2026-221,DV-2026-221,True,False
+devis_01.pdf,devis,native,date,11/09/2026,11/09/2026,True,False
+devis_01.pdf,devis,native,date_validite,11/10/2026,11/10/2026,True,False
+devis_01.pdf,devis,native,fournisseur,Rif Logistique SARL,Rif Logistique SARL,True,False
+devis_01.pdf,devis,native,client,EMSI Marrakech,EMSI Marrakech,True,False
+devis_01.pdf,devis,native,montant_ht,27550.0,27550.0,True,False
+devis_01.pdf,devis,native,tva,5510.0,5510.0,True,False
+devis_01.pdf,devis,native,montant_ttc,33060.0,33060.0,True,False
+devis_01_photo.jpg,devis,photo,numero_devis,DV-2026-221,DV-2026-221,True,False
+devis_01_photo.jpg,devis,photo,date,11/09/2026,11/09/2026,True,False
+devis_01_photo.jpg,devis,photo,date_validite,11/10/2026,11/10/2026,True,False
+devis_01_photo.jpg,devis,photo,fournisseur,Rif Logistique SARL,Rif Logistique SARL,True,False
+devis_01_photo.jpg,devis,photo,client,EMSI Marrakech,EMSI Marrakech,True,False
+devis_01_photo.jpg,devis,photo,montant_ht,27550.0,27550.0,True,False
+devis_01_photo.jpg,devis,photo,tva,5510.0,5510.0,True,False
+devis_01_photo.jpg,devis,photo,montant_ttc,33060.0,33060.0,True,False
+devis_02.pdf,devis,native,numero_devis,DV-2026-102,DV-2026-102,True,False
+devis_02.pdf,devis,native,date,20/02/2026,20/02/2026,True,False
+devis_02.pdf,devis,native,date_validite,20/03/2026,20/03/2026,True,False
+devis_02.pdf,devis,native,fournisseur,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
+devis_02.pdf,devis,native,client,Clinique Al Amal,Clinique Al Amal,True,False
+devis_02.pdf,devis,native,montant_ht,3570.0,3570.0,True,False
+devis_02.pdf,devis,native,tva,714.0,714.0,True,False
+devis_02.pdf,devis,native,montant_ttc,4284.0,4284.0,True,False
+document_medical_01.pdf,document_medical,native,type_document,Certificat médical,certificat médical,True,False
+document_medical_01.pdf,document_medical,native,medecin,Dr. Nadia Chraibi,Dr. Nadia Chraibi,True,False
+document_medical_01.pdf,document_medical,native,patient,Salma Idrissi,Salma Idrissi,True,False
+document_medical_01.pdf,document_medical,native,date,06/05/2026,06/05/2026,True,False
+document_medical_01.pdf,document_medical,native,duree_arret_jours,9,9,True,False
+document_medical_02.pdf,document_medical,native,type_document,Ordonnance,ordonnance,True,False
+document_medical_02.pdf,document_medical,native,medecin,Dr. Hamza Berrada,Dr. Hamza Berrada,True,False
+document_medical_02.pdf,document_medical,native,patient,Imane Lahlou,Imane Lahlou,True,False
+document_medical_02.pdf,document_medical,native,date,06/06/2026,06/06/2026,True,False
+document_medical_02.pdf,document_medical,native,duree_arret_jours,,,True,True
 facture_01.pdf,facture,native,numero_facture,FA-2026-754,FA-2026-754,True,False
 facture_01.pdf,facture,native,date,04/01/2026,04/01/2026,True,False
 facture_01.pdf,facture,native,fournisseur,Atlas Fournitures SARL,Atlas Fournitures SARL,True,False
@@ -98,6 +205,30 @@ facture_06.pdf,facture,native,client,Lycée Ibn Rochd,Lycée Ibn Rochd,True,Fals
 facture_06.pdf,facture,native,montant_ht,1890.0,1890.0,True,False
 facture_06.pdf,facture,native,tva,378.0,378.0,True,False
 facture_06.pdf,facture,native,montant_ttc,2268.0,2268.0,True,False
+facture_service_01.pdf,facture_service,native,fournisseur,Lydec,Lydec,True,False
+facture_service_01.pdf,facture_service,native,type_service,Électricité,électricité,True,False
+facture_service_01.pdf,facture_service,native,numero_contrat,7021320999,7021320999,True,False
+facture_service_01.pdf,facture_service,native,titulaire,Karim Chraibi,Karim Chraibi,True,False
+facture_service_01.pdf,facture_service,native,periode,Septembre 2026,Septembre 2026,True,False
+facture_service_01.pdf,facture_service,native,consommation,84 kWh,84 kWh,True,False
+facture_service_01.pdf,facture_service,native,date_echeance,02/03/2026,02/03/2026,True,False
+facture_service_01.pdf,facture_service,native,montant_ttc,641.73,641.73,True,False
+facture_service_02.pdf,facture_service,native,fournisseur,Redal,Redal,True,False
+facture_service_02.pdf,facture_service,native,type_service,Eau,eau,True,False
+facture_service_02.pdf,facture_service,native,numero_contrat,7397429079,7397429079,True,False
+facture_service_02.pdf,facture_service,native,titulaire,Karim Chraibi,Karim Chraibi,True,False
+facture_service_02.pdf,facture_service,native,periode,Septembre 2026,Septembre 2026,True,False
+facture_service_02.pdf,facture_service,native,consommation,318 m3,318 m3,True,False
+facture_service_02.pdf,facture_service,native,date_echeance,17/08/2026,17/08/2026,True,False
+facture_service_02.pdf,facture_service,native,montant_ttc,755.97,755.97,True,False
+facture_service_02_photo.jpg,facture_service,photo,fournisseur,Redal,Redal,True,False
+facture_service_02_photo.jpg,facture_service,photo,type_service,Eau,eau,True,False
+facture_service_02_photo.jpg,facture_service,photo,numero_contrat,7397429079,7397429079,True,False
+facture_service_02_photo.jpg,facture_service,photo,titulaire,Karim Chraibi,Karim Chraibi,True,False
+facture_service_02_photo.jpg,facture_service,photo,periode,Septembre 2026,Septembre 2026,True,False
+facture_service_02_photo.jpg,facture_service,photo,consommation,318 m3,318 m3,True,False
+facture_service_02_photo.jpg,facture_service,photo,date_echeance,17/08/2026,17/08/2026,True,False
+facture_service_02_photo.jpg,facture_service,photo,montant_ttc,755.97,755.97,True,False
 formulaire_01.pdf,formulaire,native,type_formulaire,Formulaire D'Inscription,FORMULAIRE D'INSCRIPTION,True,False
 formulaire_01.pdf,formulaire,native,organisme,Clinique Al Amal,Clinique Al Amal,True,False
 formulaire_01.pdf,formulaire,native,nom,Kettani,KETTANI,True,False
@@ -154,3 +285,71 @@ formulaire_05.pdf,formulaire,native,date_naissance,28/07/1986,28/07/1986,True,Fa
 formulaire_05.pdf,formulaire,native,email,hamza.tazi@exemple.ma,hamza.tazi@exemple.ma,True,False
 formulaire_05.pdf,formulaire,native,telephone,0626064746,0626064746,True,False
 formulaire_05.pdf,formulaire,native,date,23/09/2026,23/09/2026,True,False
+piece_identite_01.pdf,piece_identite,native,type_piece,Carte nationale d'identité électronique,Carte nationale d'identité électronique,True,False
+piece_identite_01.pdf,piece_identite,native,nom,Lahlou,LAHLOU,True,False
+piece_identite_01.pdf,piece_identite,native,prenom,Karim,KARIM,True,False
+piece_identite_01.pdf,piece_identite,native,date_naissance,23/11/1980,23/11/1980,True,False
+piece_identite_01.pdf,piece_identite,native,date_expiration,05/11/2031,05/11/2031,True,False
+piece_identite_01.pdf,piece_identite,native,numero_partiel,560,560,True,False
+piece_identite_01_photo.jpg,piece_identite,photo,type_piece,Carte nationale d'identité électronique,Carte nationale d'identité électronique,True,False
+piece_identite_01_photo.jpg,piece_identite,photo,nom,Lahlou,LAHLOU,True,False
+piece_identite_01_photo.jpg,piece_identite,photo,prenom,Karim,KARIM,True,False
+piece_identite_01_photo.jpg,piece_identite,photo,date_naissance,23/11/1980,,False,True
+piece_identite_01_photo.jpg,piece_identite,photo,date_expiration,05/11/2031,,False,True
+piece_identite_01_photo.jpg,piece_identite,photo,numero_partiel,560,560,True,False
+piece_identite_02.pdf,piece_identite,native,type_piece,Carte nationale d'identité électronique,Carte nationale d'identité électronique,True,False
+piece_identite_02.pdf,piece_identite,native,nom,Alaoui,ALAOUI,True,False
+piece_identite_02.pdf,piece_identite,native,prenom,Salma,SALMA,True,False
+piece_identite_02.pdf,piece_identite,native,date_naissance,22/03/1992,22/03/1992,True,False
+piece_identite_02.pdf,piece_identite,native,date_expiration,09/07/2031,09/07/2031,True,False
+piece_identite_02.pdf,piece_identite,native,numero_partiel,479,479,True,False
+recu_01.pdf,recu,native,commercant,Marjane Ménara,MARJANE MÉNARA,True,False
+recu_01.pdf,recu,native,date,19/04/2026,19/04/2026,True,False
+recu_01.pdf,recu,native,heure,21:08,21:08,True,False
+recu_01.pdf,recu,native,montant_total,185.11,185.11,True,False
+recu_01.pdf,recu,native,moyen_paiement,Carte bancaire,Carte bancaire,True,False
+recu_01.pdf,recu,native,devise,DH,DH,True,False
+recu_01_photo.jpg,recu,photo,commercant,Marjane Ménara,MARJANE MÉNARA,True,False
+recu_01_photo.jpg,recu,photo,date,19/04/2026,19/04/2026,True,False
+recu_01_photo.jpg,recu,photo,heure,21:08,21:08,True,False
+recu_01_photo.jpg,recu,photo,montant_total,185.11,185.11,True,False
+recu_01_photo.jpg,recu,photo,moyen_paiement,Carte bancaire,Carte bancaire,True,False
+recu_01_photo.jpg,recu,photo,devise,DH,DH,True,False
+recu_02.pdf,recu,native,commercant,Marjane Ménara,MARJANE MÉNARA,True,False
+recu_02.pdf,recu,native,date,21/08/2026,21/08/2026,True,False
+recu_02.pdf,recu,native,heure,19:30,19:30,True,False
+recu_02.pdf,recu,native,montant_total,148.71,148.71,True,False
+recu_02.pdf,recu,native,moyen_paiement,Carte bancaire,Carte bancaire,True,False
+recu_02.pdf,recu,native,devise,DH,DH,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,banque,Banque Populaire,Banque Populaire,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,titulaire,Imane Idrissi,Imane Idrissi,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,compte_fin,5136,5136,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,periode_debut,01/09/2026,01/09/2026,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,periode_fin,30/09/2026,30/09/2026,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,solde_initial,4634.46,4634.46,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,total_credits,14164.81,14164.81,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,total_debits,3829.52,3829.52,True,False
+releve_bancaire_01.pdf,releve_bancaire,native,solde_final,14969.75,14969.75,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,banque,Attijariwafa bank,Attijariwafa bank,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,titulaire,Mehdi Fassi,Mehdi Fassi,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,compte_fin,5997,5997,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,periode_debut,01/09/2026,01/09/2026,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,periode_fin,30/09/2026,30/09/2026,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,solde_initial,14415.62,14415.62,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,total_credits,14375.14,14375.14,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,total_debits,7912.23,7912.23,True,False
+releve_bancaire_02.pdf,releve_bancaire,native,solde_final,20878.53,20878.53,True,False
+releve_notes_01.pdf,releve_notes,native,etablissement,EMSI Marrakech,EMSI Marrakech,True,False
+releve_notes_01.pdf,releve_notes,native,etudiant,Mehdi Fassi,Mehdi Fassi,True,False
+releve_notes_01.pdf,releve_notes,native,filiere,Ingénierie IA & Data Science - 5e année,Ingénierie IA & Data Science - 5e année,True,False
+releve_notes_01.pdf,releve_notes,native,annee,2025-2026,2025-2026,True,False
+releve_notes_01.pdf,releve_notes,native,moyenne,13.39,13.39,True,False
+releve_notes_01.pdf,releve_notes,native,mention,Assez bien,Assez bien,True,False
+releve_notes_01.pdf,releve_notes,native,decision,Admis,Admis,True,False
+releve_notes_02.pdf,releve_notes,native,etablissement,Université Cadi Ayyad,Université Cadi Ayyad,True,False
+releve_notes_02.pdf,releve_notes,native,etudiant,Yasmine Tazi,Yasmine Tazi,True,False
+releve_notes_02.pdf,releve_notes,native,filiere,Ingénierie IA & Data Science - 5e année,Ingénierie IA & Data Science,False,False
+releve_notes_02.pdf,releve_notes,native,annee,2025-2026,2025-2026,True,False
+releve_notes_02.pdf,releve_notes,native,moyenne,14.22,14.22,True,False
+releve_notes_02.pdf,releve_notes,native,mention,Bien,Bien,True,False
+releve_notes_02.pdf,releve_notes,native,decision,Admis,Admis,True,False

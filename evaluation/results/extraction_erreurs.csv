@@ -1,3 +1,8 @@
 ﻿file,field,expected,predicted
+contrat_01.pdf,type_contrat,Contrat de bail,bail
+contrat_02.pdf,type_contrat,Contrat de travail à durée déterminée,CDD
 formulaire_01_scan.pdf,organisme,Clinique Al Amal,Clinique AI Amal
 formulaire_02_photo.jpg,nom,Kettani,L KETTANI
+piece_identite_01_photo.jpg,date_naissance,23/11/1980,
+piece_identite_01_photo.jpg,date_expiration,05/11/2031,
+releve_notes_02.pdf,filiere,Ingénierie IA & Data Science - 5e année,Ingénierie IA & Data Science

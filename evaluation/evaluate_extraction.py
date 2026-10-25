@@ -1,4 +1,4 @@
-﻿"""Évaluation de l'extraction des champs DocuMind sur le jeu de test.
+"""Évaluation de l'extraction des champs DocuMind sur le jeu de test.
 
 Pour isoler l'extraction, on donne à l'IA la VRAIE catégorie du document
 (une erreur de classification ne pénalise donc pas l'extraction).
@@ -30,7 +30,8 @@ OUT = ROOT / "evaluation" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE_FILE = OUT / "extraction_cache.json"
 
-AMOUNT_FIELDS = {"montant_ht", "tva", "montant_ttc"}
+from app.categories import CATEGORIES  # noqa: E402
+AMOUNT_FIELDS = {f.name for c in CATEGORIES for f in c.fields if f.type in ("amount", "int")}
 PAUSE_S = 5
 
 
@@ -44,6 +45,8 @@ def normalize_text(value) -> str:
 
 
 def same_value(field: str, expected, predicted) -> bool:
+    if expected in (None, ""):
+        return predicted in (None, "")
     if predicted in (None, ""):
         return False
     if field in AMOUNT_FIELDS:
