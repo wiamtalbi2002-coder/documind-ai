@@ -1,2 +1,199 @@
-# documind-ai
-umérisation et analyse intelligente de documents
+# DocuMind AI
+
+**Numérisation et analyse intelligente de documents administratifs**
+
+[![Tests](https://github.com/wiamtalbi2002-coder/documind-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/wiamtalbi2002-coder/documind-ai/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
+![Streamlit](https://img.shields.io/badge/Interface-Streamlit-FF4B4B)
+![PostgreSQL](https://img.shields.io/badge/Base-PostgreSQL%2016-336791)
+
+DocuMind AI lit un document (PDF, scan ou photo), reconnaît son type parmi **16 catégories**, extrait ses informations clés, vérifie leur cohérence avec des **contrôles métier**, puis laisse l'utilisateur corriger et valider avant l'export en CSV ou JSON.
+
+> Projet du module *Développement d'application IA* — EMSI Marrakech, 5e année IA & Data Science.
+
+---
+
+## Fonctionnalités
+
+- **Import** de PDF natifs, de scans et de photos (PNG, JPG, TIFF, BMP, WEBP)
+- **OCR** : texte natif des PDF avec PyMuPDF, sinon Tesseract (français et anglais) avec score de confiance
+- **Classification par IA** (Google Gemini) parmi 16 catégories, avec justification et score de confiance
+- **Secours par mots-clés** : si l'IA est indisponible, la classification continue
+- **Extraction des champs** propres à chaque catégorie, au format JSON imposé à l'IA
+- **Contrôles métier** : HT + TVA = TTC, ICE à 15 chiffres, brut − retenues = net, solde bancaire, validité d'un devis, pièce d'identité expirée…
+- **Vérification humaine** : aperçu du document original à côté des champs, corrections enregistrées, validation refusée si un contrôle échoue
+- **Export** CSV / JSON, par document ou par catégorie
+- **Historique** des traitements et des corrections
+- **Tableau de bord** : volumes, temps de traitement, taux de secours, taux de correction
+- **Automatisation n8n** : formulaire de dépôt et tri automatique des documents à vérifier
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U([Utilisateur]) --> S[Interface Streamlit]
+    F([Formulaire n8n]) --> N[Workflow n8n]
+    S --> A[API FastAPI]
+    N --> A
+    A --> O[Lecture du texte<br/>PyMuPDF + Tesseract]
+    O --> C[Classification<br/>Gemini + mots-clés]
+    C --> E[Extraction des champs<br/>Gemini]
+    E --> V[Contrôles métier]
+    V --> DB[(PostgreSQL)]
+    K[[Catalogue des<br/>16 catégories]] -.-> C
+    K -.-> E
+    K -.-> V
+```
+
+Tout est piloté par un **catalogue unique** (`backend/app/categories.py`) : description pour l'IA, champs à extraire, mots-clés de secours et contrôles métier. Ajouter une catégorie revient à ajouter une entrée dans ce fichier.
+
+## Les 16 catégories
+
+| Famille | Catégories |
+|---|---|
+| Finance et achats | Facture, Devis, Bon de commande, Bon de livraison, Reçu / ticket de caisse, Facture eau / électricité / télécom, Relevé bancaire |
+| RH et administratif | Attestation, Bulletin de paie, Contrat, Formulaire, Courrier / e-mail |
+| Éducation | Relevé de notes / diplôme |
+| Documents sensibles | Pièce d'identité, Document médical |
+| Autre | Tout le reste (cours, rapport, CV…) |
+
+## Résultats
+
+Évaluation sur un jeu de test **fictif** (`data/ground_truth`), scripts dans `evaluation/`.
+
+### Classification — 71 documents, 16 catégories
+
+| Méthode | Ensemble | Documents « pièges » (15) |
+|---|---|---|
+| **IA (Gemini)** | **100 %** | **100 %** |
+| Mots-clés | 84,5 % | 26,7 % |
+
+Les documents pièges (facture en anglais ou en espagnol, article qui parle de facturation, e-mail qui mentionne une facture…) montrent l'apport de l'IA : les mots-clés s'y trompent, l'IA non. Temps moyen de classification : 2,5 s.
+
+### Extraction des champs — 354 champs, 51 documents
+
+| Indicateur | Résultat |
+|---|---|
+| Champs corrects | **98 %** |
+| Documents entièrement corrects | 88 % |
+| PDF natifs / scans / photos | 98,9 % / 95,2 % / 94,6 % |
+
+Les erreurs restantes viennent surtout de l'**OCR sur des photos bruitées** : c'est pourquoi l'écran de vérification affiche l'original à côté des champs.
+
+> Les documents de test sont générés par l'équipe : ces scores ne garantissent pas les mêmes résultats sur de vrais documents.
+
+## Technologies
+
+| Rôle | Outils |
+|---|---|
+| API | FastAPI, SQLAlchemy 2, Pydantic |
+| Interface | Streamlit, Altair |
+| Base de données | PostgreSQL 16 (Docker) |
+| OCR | PyMuPDF, Tesseract |
+| IA | Google Gemini (sortie JSON structurée, modèles de secours) |
+| Automatisation | n8n (Docker) |
+| Qualité | pytest, GitHub Actions |
+
+## Démarrage rapide
+
+Guide complet : **[INSTALLATION.md](INSTALLATION.md)**.
+
+```powershell
+git clone https://github.com/wiamtalbi2002-coder/documind-ai.git
+cd documind-ai
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r backend\requirements.txt
+pip install streamlit requests pandas altair
+Copy-Item .env.example .env      # puis renseigner GEMINI_API_KEY
+docker compose up -d
+```
+
+Terminal 1 (API) : `cd backend` puis `uvicorn app.main:app --reload --host 0.0.0.0`
+Terminal 2 (interface) : `streamlit run frontend\app.py`
+
+| Service | Adresse |
+|---|---|
+| Interface | http://localhost:8501 |
+| API et documentation | http://localhost:8000/docs |
+| n8n | http://localhost:5678 |
+
+## Routes de l'API
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| GET | `/health` | État de l'API |
+| GET | `/categories` | Catalogue des catégories et de leurs champs |
+| POST | `/documents` | Importer et analyser un document |
+| GET | `/documents` | Historique |
+| GET | `/documents/{id}` | Détail d'un document |
+| GET | `/documents/{id}/preview` | Aperçu PNG d'une page |
+| POST | `/documents/{id}/extract` | Relancer l'extraction |
+| PATCH | `/documents/{id}/fields` | Corriger et valider les champs |
+| GET | `/documents/{id}/corrections` | Historique des corrections |
+| GET | `/documents/{id}/export` | Export CSV / JSON d'un document |
+| GET | `/documents/export?category=` | Export d'une catégorie |
+| GET | `/stats` | Indicateurs du tableau de bord |
+
+## Workflow n8n
+
+`n8n/depot_document.json` — à importer dans n8n :
+
+1. un **formulaire** de dépôt reçoit le fichier ;
+2. n8n l'envoie à l'API (`POST /documents`) ;
+3. un nœud de code décide si le document doit être vérifié (confiance faible, contrôle en échec, extraction ratée) ;
+4. l'utilisateur voit « Document accepté » ou « Document à vérifier », avec les raisons.
+
+## Tests
+
+```powershell
+cd backend
+python -m pytest
+```
+
+48 tests : catalogue, contrôles métier, classification, extraction et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+
+## Structure du projet
+
+```text
+documind-ai/
+├── backend/
+│   ├── app/
+│   │   ├── api/            routes : documents, catégories, statistiques
+│   │   ├── models/         tables : documents, corrections
+│   │   ├── services/       OCR, classification, extraction, appel à Gemini
+│   │   ├── categories.py   catalogue des 16 catégories
+│   │   ├── db.py
+│   │   └── main.py
+│   └── tests/              tests pytest
+├── frontend/               interface Streamlit (app, tableau de bord, thème)
+├── evaluation/             scripts et résultats des évaluations
+├── data/ground_truth/      vérités terrain du jeu de test
+├── n8n/                    workflow exporté
+├── .github/workflows/      intégration continue
+├── docker-compose.yml      PostgreSQL + n8n
+└── INSTALLATION.md
+```
+
+## Confidentialité
+
+- La clé Gemini reste dans `.env`, jamais versionné.
+- Seuls des documents **fictifs ou anonymisés** sont envoyés à l'IA.
+- **Minimisation des données sensibles** : seuls les 4 derniers chiffres d'un compte bancaire et les 3 derniers caractères d'une pièce d'identité sont extraits ; aucun diagnostic médical n'est extrait.
+
+## Limites et perspectives
+
+- Jeu de test fictif : à compléter par de vrais documents anonymisés.
+- OCR fragile sur les photos de mauvaise qualité (flou, angle, éclairage).
+- Dépendance au service Gemini (quotas, surcharges), atténuée par les modèles de secours et les mots-clés.
+- Pistes : détection des doublons, autres workflows n8n (relance automatique, rapport hebdomadaire), recherche dans les documents (RAG), déploiement Docker complet.
+
+## Équipe
+
+- Wiam Talbi — [@wiamtalbi2002-coder](https://github.com/wiamtalbi2002-coder)
+- [Nom du membre 2]
+- [Nom du membre 3]
+- [Nom du membre 4]
+- [Nom du membre 5]
+- [Nom du membre 6]
