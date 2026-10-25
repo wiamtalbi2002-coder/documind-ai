@@ -8,3 +8,4 @@ pymupdf
 pytesseract
 pillow
 google-genai
+pgvector
