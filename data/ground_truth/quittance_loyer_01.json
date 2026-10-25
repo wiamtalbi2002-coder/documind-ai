@@ -1,0 +1,15 @@
+{
+  "file": "quittance_loyer_01.pdf",
+  "category": "quittance_loyer",
+  "kind": "native",
+  "fields": {
+    "bailleur": "Karim Kettani",
+    "locataire": "Sara Berrada",
+    "adresse": "12, Rue Ibn Sina, Guéliz, Marrakech",
+    "periode": "Septembre 2026",
+    "loyer": 5000.0,
+    "charges": 0.0,
+    "montant_total": 5000.0,
+    "date": "21/05/2026"
+  }
+}

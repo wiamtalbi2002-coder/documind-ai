@@ -1,0 +1,15 @@
+{
+  "file": "billet_voyage_01.pdf",
+  "category": "billet_voyage",
+  "kind": "native",
+  "fields": {
+    "transporteur": "ONCF",
+    "passager": "Sara Chraibi",
+    "reference": "287P27",
+    "depart": "Marrakech",
+    "arrivee": "Casablanca Voyageurs",
+    "date_depart": "06/08/2026",
+    "heure_depart": "14:20",
+    "prix": 1552.94
+  }
+}

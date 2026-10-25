@@ -1,0 +1,14 @@
+{
+  "file": "assurance_02.pdf",
+  "category": "assurance",
+  "kind": "native",
+  "fields": {
+    "assureur": "Wafa Assurance",
+    "assure": "Karim Chraibi",
+    "type_assurance": "Habitation",
+    "numero_police": "POL-190613",
+    "date_debut": "01/01/2026",
+    "date_fin": "01/01/2027",
+    "immatriculation": null
+  }
+}

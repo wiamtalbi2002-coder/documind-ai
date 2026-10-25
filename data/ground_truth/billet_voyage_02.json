@@ -1,0 +1,15 @@
+{
+  "file": "billet_voyage_02.pdf",
+  "category": "billet_voyage",
+  "kind": "native",
+  "fields": {
+    "transporteur": "Royal Air Maroc",
+    "passager": "Imane Kettani",
+    "reference": "KPZQGF",
+    "depart": "Marrakech Menara",
+    "arrivee": "Paris Orly",
+    "date_depart": "10/08/2026",
+    "heure_depart": "19:20",
+    "prix": 1699.35
+  }
+}

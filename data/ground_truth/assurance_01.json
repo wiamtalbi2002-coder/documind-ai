@@ -1,0 +1,14 @@
+{
+  "file": "assurance_01.pdf",
+  "category": "assurance",
+  "kind": "native",
+  "fields": {
+    "assureur": "AXA Assurance Maroc",
+    "assure": "Imane Chraibi",
+    "type_assurance": "Habitation",
+    "numero_police": "POL-301708",
+    "date_debut": "01/02/2026",
+    "date_fin": "01/02/2027",
+    "immatriculation": null
+  }
+}

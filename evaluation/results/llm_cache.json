@@ -1,52 +1,100 @@
 {
   "gemini-flash-lite-latest": {
+    "acte_juridique_01.pdf": {
+      "category": "acte_juridique",
+      "confidence": 0.95,
+      "reason": "Le document est une procuration etablie par un notaire, ce qui correspond a un acte juridique.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1357
+    },
+    "acte_juridique_02.pdf": {
+      "category": "acte_juridique",
+      "confidence": 1.0,
+      "reason": "Le document est un jugement émis par un tribunal de commerce, ce qui correspond à un acte juridique.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1092
+    },
+    "article_01.pdf": {
+      "category": "article",
+      "confidence": 1.0,
+      "reason": "Le texte est un article de presse traitant de l'intelligence artificielle au Maroc.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1298
+    },
+    "article_02.pdf": {
+      "category": "article",
+      "confidence": 1.0,
+      "reason": "Le document est un article de presse provenant d'un journal.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1288
+    },
+    "assurance_01.pdf": {
+      "category": "assurance",
+      "confidence": 1.0,
+      "reason": "Le document est une attestation d'assurance habitation émise par AXA.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1163
+    },
+    "assurance_02.pdf": {
+      "category": "assurance",
+      "confidence": 1.0,
+      "reason": "Le document est une attestation d'assurance habitation émise par Wafa Assurance.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1165
+    },
     "attestation_01.pdf": {
       "category": "attestation",
       "confidence": 1.0,
-      "reason": "Le document certifie la situation professionnelle d'un salarié.",
+      "reason": "Le document certifie la situation professionnelle d'un salarié au sein de l'entreprise.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4286
+      "duration_ms": 1977
     },
     "attestation_01_scan.pdf": {
       "category": "attestation",
       "confidence": 1.0,
-      "reason": "Le document certifie la situation professionnelle d'une personne salariée.",
+      "reason": "Le document certifie la situation professionnelle d'une personne salariée au sein de l'entreprise.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4250
+      "duration_ms": 1116
     },
     "attestation_02.pdf": {
+      "category": "attestation",
+      "confidence": 1.0,
+      "reason": "Le document est une attestation de scolarité délivrée par un établissement d'enseignement.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1049
+    },
+    "attestation_02_photo.jpg": {
       "category": "attestation",
       "confidence": 1.0,
       "reason": "Le document certifie l'inscription d'un étudiant et est explicitement intitulé attestation de scolarité.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1988
-    },
-    "attestation_02_photo.jpg": {
-      "category": "attestation",
-      "confidence": 1.0,
-      "reason": "Le document certifie la scolarité d'un étudiant au sein d'un établissement, ce qui correspond à une attestation.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 4652
+      "duration_ms": 1122
     },
     "attestation_03.pdf": {
       "category": "attestation",
       "confidence": 1.0,
-      "reason": "Le document certifie qu'une personne a effectué un stage au sein de l'établissement.",
+      "reason": "Le document certifie qu'une personne a effectué un stage dans un établissement, ce qui correspond à une attestation.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 5147
+      "duration_ms": 1170
     },
     "attestation_04.pdf": {
       "category": "attestation",
       "confidence": 1.0,
-      "reason": "Le document certifie la situation salariale d'une personne, ce qui correspond à une attestation.",
+      "reason": "Le document est une attestation de salaire délivrée par la commune de Marrakech.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 5459
+      "duration_ms": 862
     },
     "attestation_05.pdf": {
       "category": "attestation",
@@ -54,231 +102,351 @@
       "reason": "Le document certifie la résidence d'une personne, ce qui correspond à une attestation.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4649
+      "duration_ms": 1307
     },
     "autre_01.pdf": {
-      "category": "autre",
+      "category": "compte_rendu",
       "confidence": 1.0,
-      "reason": "Le document est un compte rendu de réunion, ce qui correspond à la catégorie autre.",
+      "reason": "Le document est explicitement un compte rendu de réunion avec l'ordre du jour, les participants et les décisions prises.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4422
+      "duration_ms": 974
     },
     "autre_01_scan.pdf": {
-      "category": "autre",
+      "category": "compte_rendu",
       "confidence": 1.0,
-      "reason": "Le document est un compte rendu de réunion, ce qui correspond à la catégorie autre.",
+      "reason": "Le document est un compte rendu de réunion avec l'ordre du jour, les participants et les décisions.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 5172
+      "duration_ms": 1710
     },
     "autre_02.pdf": {
-      "category": "autre",
+      "category": "support_cours",
       "confidence": 1.0,
-      "reason": "Le document est un cours d'introduction au NLP et ne correspond à aucune autre catégorie administrative.",
+      "reason": "Le document presente un cours introductif avec des chapitres et des exercices.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4128
+      "duration_ms": 965
     },
     "autre_03.pdf": {
-      "category": "autre",
+      "category": "cv",
       "confidence": 1.0,
-      "reason": "Le document est un curriculum vitae, qui correspond à la catégorie autre.",
+      "reason": "Le document contient un curriculum vitae avec les compétences et l'expérience d'une candidate.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2696
+      "duration_ms": 982
     },
     "autre_04.pdf": {
-      "category": "autre",
-      "confidence": 1.0,
-      "reason": "Le texte traite d'un article touristique sur Marrakech, ce qui correspond à la catégorie autre.",
+      "category": "article",
+      "confidence": 0.95,
+      "reason": "Le texte traite d'un sujet touristique sous forme d'article informatif.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3429
+      "duration_ms": 1067
+    },
+    "autre_05.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est une recette de cuisine, ce qui correspond a la categorie autre.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1168
+    },
+    "autre_06.pdf": {
+      "category": "autre",
+      "confidence": 1.0,
+      "reason": "Le document est un poème fictif, ce qui correspond à la catégorie autre.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1486
+    },
+    "avis_imposition_01.pdf": {
+      "category": "avis_imposition",
+      "confidence": 1.0,
+      "reason": "Le document est un avis d'imposition émis par la Direction Générale des Impôts avec un montant et une date limite de paiement.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1378
+    },
+    "avis_imposition_01_photo.jpg": {
+      "category": "avis_imposition",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement un avis d'imposition émis par la Direction Générale des Impôts avec un montant à payer.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1452
+    },
+    "avis_imposition_02.pdf": {
+      "category": "avis_imposition",
+      "confidence": 1.0,
+      "reason": "Le document est un avis d'imposition officiel émis par la Direction Générale des Impôts avec un montant et une date limite de paiement.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1070
+    },
+    "billet_voyage_01.pdf": {
+      "category": "billet_voyage",
+      "confidence": 1.0,
+      "reason": "Le document est un billet électronique de train avec les détails du trajet, des sièges et du prix.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 988
+    },
+    "billet_voyage_01_photo.jpg": {
+      "category": "billet_voyage",
+      "confidence": 1.0,
+      "reason": "Le document est un billet <span class=\"math-inline\">electronique de transport de train ONCF avec des informations de trajet et de r></span>servation.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1125
+    },
+    "billet_voyage_02.pdf": {
+      "category": "billet_voyage",
+      "confidence": 1.0,
+      "reason": "Le document est un billet d'avion avec des informations de vol, de passager et de réservation.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1145
     },
     "bon_commande_01.pdf": {
       "category": "bon_commande",
       "confidence": 1.0,
-      "reason": "Le document est explicitement un bon de commande avec un numéro, une date et une liste d'articles à livrer.",
+      "reason": "Le document contient explicitement la mention 'BON DE COMMANDE N° BC-7508' ainsi que les détails des articles commandés au fournisseur.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3123
+      "duration_ms": 1332
     },
     "bon_commande_02.pdf": {
       "category": "bon_commande",
       "confidence": 1.0,
-      "reason": "Le document comporte explicitement la mention BON DE COMMANDE avec les articles commandés et les montants.",
+      "reason": "Le document contient explicitement la mention BON DE COMMANDE avec les articles commandés et les montants.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4954
+      "duration_ms": 1043
     },
     "bon_livraison_01.pdf": {
+      "category": "bon_livraison",
+      "confidence": 1.0,
+      "reason": "Le document est un bon de livraison qui liste les articles livrés sans montant à payer.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1377
+    },
+    "bon_livraison_02.pdf": {
       "category": "bon_livraison",
       "confidence": 1.0,
       "reason": "Le document est explicitement un bon de livraison qui liste les articles livrés sans montant à payer.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3932
-    },
-    "bon_livraison_02.pdf": {
-      "category": "bon_livraison",
-      "confidence": 1.0,
-      "reason": "Le document est explicitement un bon de livraison listant des articles livrés sans montant à payer.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 4041
+      "duration_ms": 2889
     },
     "bulletin_paie_01.pdf": {
-      "category": "bulletin_paie",
-      "confidence": 1.0,
-      "reason": "Le document contient les éléments caractéristiques d'un bulletin de paie avec le salaire de base, les cotisations sociales et le net à payer.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 3443
-    },
-    "bulletin_paie_01_photo.jpg": {
-      "category": "bulletin_paie",
-      "confidence": 1.0,
-      "reason": "Le document contient un salaire brut, des cotisations sociales et un net à payer typiques d'une fiche de paie.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 3479
-    },
-    "bulletin_paie_02.pdf": {
       "category": "bulletin_paie",
       "confidence": 1.0,
       "reason": "Le document contient les éléments caractéristiques d'un bulletin de paie avec le salaire brut, les cotisations et le net à payer.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4764
+      "duration_ms": 1357
+    },
+    "bulletin_paie_01_photo.jpg": {
+      "category": "bulletin_paie",
+      "confidence": 1.0,
+      "reason": "Le document contient les elements d'un bulletin de paie avec le salaire brut, les cotisations et le net a payer.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1005
+    },
+    "bulletin_paie_02.pdf": {
+      "category": "bulletin_paie",
+      "confidence": 1.0,
+      "reason": "Le document contient les éléments caractéristiques d'un bulletin de paie avec le salaire brut, les cotisations sociales et le net à payer.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1038
+    },
+    "carte_grise_01.pdf": {
+      "category": "carte_grise",
+      "confidence": 1.0,
+      "reason": "Le texte mentionne explicitement le certificat d'immatriculation et la carte grise d'un véhicule.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1065
+    },
+    "carte_grise_02.pdf": {
+      "category": "carte_grise",
+      "confidence": 1.0,
+      "reason": "Le document est un certificat d'immatriculation officiel (carte grise) pour un véhicule.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1066
+    },
+    "compte_rendu_01.pdf": {
+      "category": "compte_rendu",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement intitulé 'Compte rendu de réunion' et résume les points abordés.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1429
+    },
+    "compte_rendu_01_photo.jpg": {
+      "category": "compte_rendu",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement intitule 'Compte rendu de reunion' et liste les participants, l'ordre du jour et les decisions prises.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1109
+    },
+    "compte_rendu_02.pdf": {
+      "category": "compte_rendu",
+      "confidence": 1.0,
+      "reason": "Le document est un compte rendu de réunion du conseil pédagogique.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1134
     },
     "contrat_01.pdf": {
       "category": "contrat",
       "confidence": 1.0,
-      "reason": "Le document est un contrat de bail entre un bailleur et un locataire avec des conditions de location.",
+      "reason": "Le document est un contrat de bail signé entre un bailleur et un locataire fixant les conditions de location.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3229
+      "duration_ms": 1264
     },
     "contrat_02.pdf": {
       "category": "contrat",
       "confidence": 1.0,
-      "reason": "Le document est un accord formel de travail à durée déterminée signé entre un employeur et un salarié.",
+      "reason": "Le document est un contrat de travail à durée déterminée signé entre un employeur et un salarié.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3348
+      "duration_ms": 1148
     },
     "courrier_01.pdf": {
       "category": "courrier",
       "confidence": 0.95,
-      "reason": "Le document est une lettre formelle avec un objet de réclamation et une formule de politesse.",
+      "reason": "Le document est une lettre formelle (courrier) adressée à un client concernant une réclamation.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2823
+      "duration_ms": 1326
     },
     "courrier_02.pdf": {
       "category": "courrier",
-      "confidence": 1.0,
-      "reason": "Le document est une lettre formelle contenant une convocation à une réunion.",
+      "confidence": 0.95,
+      "reason": "Le document est une lettre formelle adressée à un client pour une convocation à une réunion.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3537
+      "duration_ms": 1524
+    },
+    "cv_01.pdf": {
+      "category": "cv",
+      "confidence": 1.0,
+      "reason": "Le document contient un curriculum vitae avec les compétences et l'expérience professionnelle de Sara Fassi.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1029
+    },
+    "cv_02.pdf": {
+      "category": "cv",
+      "confidence": 1.0,
+      "reason": "Le document contient un curriculum vitae avec les informations personnelles, compétences et expériences d'un candidat.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 928
     },
     "devis_01.pdf": {
       "category": "devis",
       "confidence": 1.0,
-      "reason": "Le document mentionne clairement un numéro de devis, une durée de validité et une proposition de prix.",
+      "reason": "Le document contient la mention explicite DEVIS ainsi qu'une date de validité et précise qu'il ne vaut pas facture.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4060
+      "duration_ms": 1082
     },
     "devis_01_photo.jpg": {
       "category": "devis",
       "confidence": 1.0,
-      "reason": "Le document contient la mention explicite \"DEVIS N° DV-2026-221\" ainsi qu'une durée de validité et un montant proposé avant vente.",
+      "reason": "Le document est explicitement un devis comportant une date de validité et un montant sans constituer une facture.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2910
+      "duration_ms": 988
     },
     "devis_02.pdf": {
       "category": "devis",
       "confidence": 1.0,
-      "reason": "Le document mentionne clairement un numéro de devis, une date de validité et précise qu'il s'agit d'une proposition de prix.",
+      "reason": "Le document est explicitement identifie comme un devis avec une duree de validite et un montant TTC.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 4960
+      "duration_ms": 1261
     },
     "difficile_01_devis.pdf": {
       "category": "devis",
       "confidence": 1.0,
-      "reason": "Le document contient la mention explicite 'DEVIS N' et indique qu'il s'agit d'une proposition de prix avec une durée de validité.",
+      "reason": "Le document porte la mention explicite 'DEVIS' avec une date de validité et propose une estimation de prix sans constituer une facture.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1877
+      "duration_ms": 1145
     },
     "difficile_02_bon_commande.pdf": {
       "category": "bon_commande",
       "confidence": 1.0,
-      "reason": "Le document contient explicitement la mention 'BON DE COMMANDE N° BC-0457' et détaille les articles commandés à un fournisseur.",
+      "reason": "Le document contient explicitement la mention BON DE COMMANDE avec les articles commandés et les conditions de livraison.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2993
+      "duration_ms": 1050
     },
     "difficile_03_article_facturation.pdf": {
-      "category": "autre",
-      "confidence": 0.95,
-      "reason": "Le document est un article d'information sur la facture électronique et non une facture ou un document administratif réel.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 2793
-    },
-    "difficile_04_guide_formulaire.pdf": {
-      "category": "autre",
-      "confidence": 0.95,
-      "reason": "Le document est un guide explicatif sur la procédure d'obtention d'une attestation de scolarité.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 2897
-    },
-    "difficile_05_email_facture.pdf": {
-      "category": "courrier",
-      "confidence": 0.95,
-      "reason": "Il s'agit d'un e-mail de relance pour une facture impayée et non de la facture elle-même.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 4750
-    },
-    "difficile_06_bill_anglais.pdf": {
-      "category": "facture",
+      "category": "article",
       "confidence": 1.0,
-      "reason": "Le document contient les mentions 'Bill', un numéro de facture, des détails de services avec montants, taxes et le total à payer.",
+      "reason": "Le document est un article de presse ou de blog sur la facture électronique.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
       "duration_ms": 1045
     },
+    "difficile_04_guide_formulaire.pdf": {
+      "category": "support_cours",
+      "confidence": 0.95,
+      "reason": "Le document est un guide pratique expliquant la procédure pour obtenir une attestation de scolarité.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1465
+    },
+    "difficile_05_email_facture.pdf": {
+      "category": "courrier",
+      "confidence": 0.95,
+      "reason": "Le document est un e-mail de relance concernant une facture impayée, ce qui correspond à un courrier.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1329
+    },
+    "difficile_06_bill_anglais.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document comporte tous les éléments d'une facture, y compris les montants HT, la taxe, le total dû et les instructions de paiement.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1023
+    },
     "difficile_07_factura_espagnol.pdf": {
       "category": "facture",
       "confidence": 1.0,
-      "reason": "Le document contient le mot FACTURA, un numéro, des montants avec TVA et un total à payer.",
+      "reason": "Le document comporte les mentions explicites 'FACTURA', un numéro, une date, des montants HT et TVA, ainsi qu'un total à payer.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1059
+      "duration_ms": 1301
     },
     "difficile_08_note_honoraires.pdf": {
       "category": "facture",
-      "confidence": 1.0,
-      "reason": "Le document est une note d'honoraires qui fait office de facture pour des prestations juridiques.",
+      "confidence": 0.95,
+      "reason": "Le document est une note d'honoraires émise par un avocat pour une prestation, ce qui correspond à une facture selon les consignes.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1160
+      "duration_ms": 941
     },
     "difficile_09_confirmation_emploi.pdf": {
       "category": "attestation",
       "confidence": 1.0,
-      "reason": "Le document certifie la situation professionnelle d'une salariée pour faire valoir ses droits.",
+      "reason": "Le document certifie la situation professionnelle d'un salarié, ce qui correspond à une attestation.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 857
+      "duration_ms": 1462
     },
     "difficile_10_employment_letter.pdf": {
       "category": "attestation",
@@ -286,55 +454,55 @@
       "reason": "Le document certifie l'emploi et le salaire d'un salarié, ce qui correspond à une attestation de travail.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1076
+      "duration_ms": 1047
     },
     "difficile_11_dossier_candidature.pdf": {
       "category": "formulaire",
       "confidence": 1.0,
-      "reason": "Le document est un dossier de candidature comportant des champs à remplir.",
+      "reason": "Le document est un dossier de candidature comportant des champs à remplir, ce qui correspond à la catégorie formulaire.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 852
+      "duration_ms": 1157
     },
     "difficile_12_application_form.pdf": {
       "category": "formulaire",
-      "confidence": 0.99,
-      "reason": "Le document comporte des champs à remplir pour une inscription, ce qui correspond à un formulaire.",
+      "confidence": 1.0,
+      "reason": "Le document comporte des champs à remplir pour l'inscription à un marathon.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 956
+      "duration_ms": 1045
     },
     "difficile_13_attestation_paiement.pdf": {
       "category": "attestation",
-      "confidence": 0.95,
-      "reason": "Le document certifie le règlement d'une facture et s'intitule attestation de règlement.",
+      "confidence": 1.0,
+      "reason": "Le document certifie le règlement complet d'une facture par un client.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1122
+      "duration_ms": 1143
     },
     "difficile_14_demande_remboursement.pdf": {
       "category": "formulaire",
-      "confidence": 0.95,
-      "reason": "Le document comporte des champs à remplir pour une demande de remboursement, ce qui correspond à un formulaire.",
+      "confidence": 0.9,
+      "reason": "Le document contient des champs vides à remplir pour une demande de remboursement, ce qui correspond à un formulaire.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1175
+      "duration_ms": 1167
     },
     "difficile_15_facture_tres_degradee.pdf": {
       "category": "facture",
       "confidence": 0.95,
-      "reason": "Le document contient des mentions caractéristiques telles que TVA, Total TTC et un montant en dirhams (DM).",
+      "reason": "Le document contient des mentions de TVA et un total TTC, caractéristiques d'une facture.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 882
+      "duration_ms": 1054
     },
     "document_medical_01.pdf": {
       "category": "document_medical",
       "confidence": 1.0,
-      "reason": "Le document est un certificat médical d'arrêt de travail émis par un médecin.",
+      "reason": "Le document est un certificat médical rédigé par un médecin prescrivant un arrêt de travail.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 972
+      "duration_ms": 1174
     },
     "document_medical_02.pdf": {
       "category": "document_medical",
@@ -342,143 +510,143 @@
       "reason": "Le document est une ordonnance médicale rédigée par un médecin.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 827
+      "duration_ms": 1147
     },
     "facture_01.pdf": {
       "category": "facture",
       "confidence": 1.0,
-      "reason": "Le document contient les mentions explicites d'une facture, avec les détails des articles, les montants HT, la TVA et le total TTC.",
+      "reason": "Le document contient un en-tête de facture, un numéro de facture, des détails d'articles avec des montants HT et TTC ainsi que des conditions de paiement.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 980
+      "duration_ms": 1273
     },
     "facture_01_scan.pdf": {
       "category": "facture",
       "confidence": 1.0,
-      "reason": "Le document contient les mentions explicites 'FACTURE', un numéro de facture, les détails des articles avec les prix HT, la TVA et le total TTC.",
+      "reason": "Le document comporte la mention facture, un numéro, des lignes de produits avec quantités, des montants HT et TTC ainsi qu'un ICE.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 956
+      "duration_ms": 1017
     },
     "facture_02.pdf": {
       "category": "facture",
       "confidence": 1.0,
-      "reason": "Le document comporte les mentions obligatoires d'une facture incluant le numéro, les prix HT, la TVA et le total TTC.",
+      "reason": "Le document comporte la mention explicite FACTURE, un numéro, des montants HT, TVA et TTC ainsi que les coordonnées du fournisseur.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 937
+      "duration_ms": 914
     },
     "facture_02_photo.jpg": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document comporte les mentions explicites d'une facture, avec les montants HT, TVA et TTC.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1290
+    },
+    "facture_03.pdf": {
+      "category": "facture",
+      "confidence": 1.0,
+      "reason": "Le document contient les mentions explicites d'une facture, avec les détails des produits, les montants HT, TVA et TTC.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1038
+    },
+    "facture_04.pdf": {
       "category": "facture",
       "confidence": 1.0,
       "reason": "Le document comporte la mention explicite FACTURE, un numéro de facture, les montants HT, TVA et TTC ainsi que les coordonnées du fournisseur et du client.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1026
-    },
-    "facture_03.pdf": {
-      "category": "facture",
-      "confidence": 1.0,
-      "reason": "Le document comporte la mention explicite 'FACTURE', un numéro de facture, des désignations, des montants HT, TVA et TTC.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 1046
-    },
-    "facture_04.pdf": {
-      "category": "facture",
-      "confidence": 1.0,
-      "reason": "Le document contient les mentions explicites 'FACTURE', un numéro de facture, des détails sur les articles, ainsi que les montants HT, TVA et TTC.",
-      "method": "llm",
-      "model": "gemini-flash-lite-latest",
-      "duration_ms": 3696
+      "duration_ms": 1134
     },
     "facture_05.pdf": {
       "category": "facture",
       "confidence": 1.0,
-      "reason": "Le document contient les mentions obligatoires d'une facture, notamment le numéro, les détails des articles avec les prix HT, la TVA et le total TTC.",
+      "reason": "Le document contient un numéro de facture, des détails sur les articles, ainsi que les montants HT, TVA et TTC.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3100
+      "duration_ms": 1044
     },
     "facture_06.pdf": {
       "category": "facture",
       "confidence": 1.0,
-      "reason": "Le document contient les mentions explicites d'une facture, avec un numéro, des désignations d'articles, des montants HT et TTC ainsi qu'un ICE.",
+      "reason": "Le document contient les mentions 'FACTURE', un numéro de facture, des détails sur les articles, les montants HT, la TVA et le total TTC.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1253
+      "duration_ms": 919
     },
     "facture_service_01.pdf": {
       "category": "facture_service",
-      "confidence": 1.0,
-      "reason": "Il s'agit d'une facture d'électricité émise par Lydec, ce qui correspond à la catégorie des factures de services.",
+      "confidence": 0.99,
+      "reason": "Le document est une facture d'électricité émise par Lydec pour un service d'abonnement.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 955
+      "duration_ms": 958
     },
     "facture_service_02.pdf": {
       "category": "facture_service",
       "confidence": 1.0,
-      "reason": "Le document est une facture d'eau émise par Redal avec un montant TTC et une date limite de paiement.",
+      "reason": "Il s'agit d'une facture d'eau émise par Redal, correspondant à un service à abonnement.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1187
+      "duration_ms": 1226
     },
     "facture_service_02_photo.jpg": {
       "category": "facture_service",
       "confidence": 1.0,
-      "reason": "Le document correspond à une facture d'eau émise par Redal avec un montant TTC et une date limite de règlement.",
+      "reason": "Il s'agit d'une facture d'eau émise par Redal, ce qui correspond à un service public de base.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1003
+      "duration_ms": 1334
     },
     "formulaire_01.pdf": {
       "category": "formulaire",
       "confidence": 1.0,
-      "reason": "Le document contient explicitement les mentions 'FORMULAIRE D'INSCRIPTION' ainsi que des champs à remplir et des cases à cocher.",
+      "reason": "Le document est explicitement un formulaire d'inscription avec des champs à remplir et des cases à cocher.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1042
+      "duration_ms": 1156
     },
     "formulaire_01_scan.pdf": {
       "category": "formulaire",
       "confidence": 1.0,
-      "reason": "Le document contient explicitement les termes 'FORMULAIRE D'INSCRIPTION' ainsi que des champs à remplir (Nom, Prénom, Date de naissance, etc.).",
+      "reason": "Le document est explicitement un formulaire d'inscription comportant des champs à remplir et des cases à cocher.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 745
+      "duration_ms": 1488
     },
     "formulaire_02.pdf": {
       "category": "formulaire",
-      "confidence": 1.0,
-      "reason": "Le document est une demande de congé comportant des champs à remplir, ce qui correspond à un formulaire.",
+      "confidence": 0.99,
+      "reason": "Le document est une demande de congé à remplir avec des informations personnelles.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1142
+      "duration_ms": 1049
     },
     "formulaire_02_photo.jpg": {
       "category": "formulaire",
       "confidence": 1.0,
-      "reason": "Le document comporte des champs à remplir pour une demande de congé, ce qui correspond à un formulaire.",
+      "reason": "Le document est une demande de congé à remplir avec des champs spécifiques.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1130
+      "duration_ms": 1030
     },
     "formulaire_03.pdf": {
       "category": "formulaire",
       "confidence": 1.0,
-      "reason": "Le document est explicitement un formulaire de réclamation comportant des champs à remplir.",
+      "reason": "Le document comporte des champs $$$ $$$ remplir et est explicitement intitul$$$ formulaire de r$$$clamation.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1403
+      "duration_ms": 1292
     },
     "formulaire_04.pdf": {
       "category": "formulaire",
       "confidence": 1.0,
-      "reason": "Le document comporte des champs à remplir pour une demande avec des informations personnelles et des cases à cocher.",
+      "reason": "Le document comporte des champs à remplir pour une demande de bourse.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2399
+      "duration_ms": 1234
     },
     "formulaire_05.pdf": {
       "category": "formulaire",
@@ -486,15 +654,71 @@
       "reason": "Le document est une fiche de renseignements comportant des champs à remplir et à signer.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2973
+      "duration_ms": 1135
+    },
+    "note_frais_01.pdf": {
+      "category": "note_frais",
+      "confidence": 1.0,
+      "reason": "Le document présente explicitement une note de frais d'un salarié avec le détail des dépenses professionnelles.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1140
+    },
+    "note_frais_02.pdf": {
+      "category": "note_frais",
+      "confidence": 1.0,
+      "reason": "Le document est une note de frais détaillant les dépenses professionnelles d'un salarié pour une mission.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 3892
+    },
+    "note_frais_02_photo.jpg": {
+      "category": "note_frais",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement une note de frais détaillée pour un salarié avec un total à rembourser.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1031
+    },
+    "notice_produit_01.pdf": {
+      "category": "notice_produit",
+      "confidence": 1.0,
+      "reason": "Le document est une notice d'utilisation d'une bouilloire électrique avec des caractéristiques techniques et des consignes de sécurité.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1141
+    },
+    "notice_produit_02.pdf": {
+      "category": "notice_produit",
+      "confidence": 1.0,
+      "reason": "Le document est une notice d'utilisation contenant les caractéristiques techniques et consignes de sécurité d'une imprimante.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1178
+    },
+    "ordre_mission_01.pdf": {
+      "category": "ordre_mission",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement un ordre de mission autorisant un déplacement professionnel.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1063
+    },
+    "ordre_mission_02.pdf": {
+      "category": "ordre_mission",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement un ordre de mission autorisant un déplacement professionnel.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1031
     },
     "piece_identite_01.pdf": {
       "category": "piece_identite",
       "confidence": 1.0,
-      "reason": "Le document est une carte nationale d'identité électronique marocaine.",
+      "reason": "Le document est une carte nationale d'identité électronique du Maroc comportant les informations personnelles du titulaire.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3585
+      "duration_ms": 947
     },
     "piece_identite_01_photo.jpg": {
       "category": "piece_identite",
@@ -502,7 +726,7 @@
       "reason": "Le document contient les informations d'une carte nationale d'identité électronique marocaine.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2731
+      "duration_ms": 1070
     },
     "piece_identite_02.pdf": {
       "category": "piece_identite",
@@ -510,63 +734,151 @@
       "reason": "Le document est une carte nationale d'identité électronique marocaine.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 3188
+      "duration_ms": 1058
+    },
+    "planning_01.pdf": {
+      "category": "planning",
+      "confidence": 1.0,
+      "reason": "Le document présente un emploi du temps universitaire avec des horaires et des cours pour une semaine donnée.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 856
+    },
+    "planning_02.pdf": {
+      "category": "planning",
+      "confidence": 1.0,
+      "reason": "Le document indique explicitement qu'il s'agit d'un planning des soutenances avec des horaires et des dates.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1168
+    },
+    "quittance_loyer_01.pdf": {
+      "category": "quittance_loyer",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement une quittance de loyer confirmant le paiement pour le mois de septembre.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1156
+    },
+    "quittance_loyer_02.pdf": {
+      "category": "quittance_loyer",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement une quittance de loyer attestant du paiement pour un mois donné.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 887
+    },
+    "quittance_loyer_02_photo.jpg": {
+      "category": "quittance_loyer",
+      "confidence": 1.0,
+      "reason": "Le document est explicitement une quittance de loyer attestant du paiement du loyer et des charges.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 962
+    },
+    "rapport_01.pdf": {
+      "category": "rapport",
+      "confidence": 1.0,
+      "reason": "Le document est un rapport d'activité annuel comprenant un sommaire et un résumé.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1029
+    },
+    "rapport_02.pdf": {
+      "category": "rapport",
+      "confidence": 0.98,
+      "reason": "Le document est un rapport de stage avec un sommaire et un résumé.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1047
     },
     "recu_01.pdf": {
       "category": "recu",
-      "confidence": 1.0,
-      "reason": "Il s'agit d'un ticket de caisse de supermarché prouvant un paiement par carte bancaire.",
+      "confidence": 0.99,
+      "reason": "Le document est un ticket de caisse d'un supermarché attestant d'un paiement par carte bancaire.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 2056
+      "duration_ms": 1096
     },
     "recu_01_photo.jpg": {
       "category": "recu",
       "confidence": 1.0,
-      "reason": "Il s'agit d'un ticket de caisse émis par un commerce (Marjane) détaillant des achats et un paiement par carte.",
+      "reason": "Il s'agit d'un ticket de caisse d'un supermarché attestant d'un paiement par carte bancaire.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1538
+      "duration_ms": 1348
     },
     "recu_02.pdf": {
       "category": "recu",
       "confidence": 1.0,
-      "reason": "Le document est un ticket de caisse d'un supermarché attestant d'un paiement par carte bancaire.",
+      "reason": "Le document est un ticket de caisse de supermarché prouvant un achat et un paiement par carte bancaire.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1258
+      "duration_ms": 1155
     },
     "releve_bancaire_01.pdf": {
       "category": "releve_bancaire",
       "confidence": 1.0,
-      "reason": "Le document présente un récapitulatif des opérations bancaires d'un compte sur une période avec des soldes et des totaux de crédits et débits.",
+      "reason": "Le document présente un relevé de compte bancaire avec les soldes et les opérations.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1351
+      "duration_ms": 1253
     },
     "releve_bancaire_02.pdf": {
       "category": "releve_bancaire",
       "confidence": 1.0,
-      "reason": "Le document présente le récapitulatif des opérations et des soldes d'un compte bancaire sur une période donnée.",
+      "reason": "Le document présente un relevé de compte bancaire sur une période avec les soldes et les opérations de crédit et débit.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1457
+      "duration_ms": 1163
     },
     "releve_notes_01.pdf": {
       "category": "releve_notes",
       "confidence": 1.0,
-      "reason": "Le document liste les notes d'un étudiant avec sa moyenne générale et une mention.",
+      "reason": "Le document liste les notes d'un étudiant ainsi que sa moyenne générale et sa mention.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1244
+      "duration_ms": 1758
     },
     "releve_notes_02.pdf": {
       "category": "releve_notes",
       "confidence": 1.0,
-      "reason": "Le document contient les notes par matière, la moyenne générale et la mention d'un étudiant de l'université.",
+      "reason": "Le document contient les notes d'un étudiant par matière ainsi que sa moyenne générale et une mention.",
       "method": "llm",
       "model": "gemini-flash-lite-latest",
-      "duration_ms": 1291
+      "duration_ms": 1130
+    },
+    "support_cours_01.pdf": {
+      "category": "support_cours",
+      "confidence": 1.0,
+      "reason": "Le document présente un plan de cours universitaire avec un sommaire et des chapitres.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1057
+    },
+    "support_cours_02.pdf": {
+      "category": "support_cours",
+      "confidence": 1.0,
+      "reason": "Le document est un guide pratique expliquant les étapes d'une démarche, ce qui correspond à un support de cours ou de formation.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1340
+    },
+    "virement_01.pdf": {
+      "category": "virement",
+      "confidence": 1.0,
+      "reason": "Le document est un avis de virement bancaire émis par Attijariwafa bank confirmant une transaction.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1785
+    },
+    "virement_02.pdf": {
+      "category": "virement",
+      "confidence": 1.0,
+      "reason": "Le document est un avis de virement bancaire émis par CIH Bank.",
+      "method": "llm",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1305
     }
   }
 }

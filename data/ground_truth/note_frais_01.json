@@ -1,0 +1,13 @@
+{
+  "file": "note_frais_01.pdf",
+  "category": "note_frais",
+  "kind": "native",
+  "fields": {
+    "salarie": "Nadia Kettani",
+    "entreprise": "Atlas Fournitures SARL",
+    "date": "25/03/2026",
+    "motif": "Salon professionnel à Rabat",
+    "montant_total": 1545.28,
+    "devise": "DH"
+  }
+}

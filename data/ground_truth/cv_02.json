@@ -1,0 +1,13 @@
+{
+  "file": "cv_02.pdf",
+  "category": "cv",
+  "kind": "native",
+  "fields": {
+    "nom_complet": "Karim Bennani",
+    "titre": "Ingénieur Data Science",
+    "email": "karim.bennani@exemple.ma",
+    "telephone": "06 82 93 47 76",
+    "competences": "Python, SQL, Docker",
+    "langues": "Arabe, Français, Anglais"
+  }
+}

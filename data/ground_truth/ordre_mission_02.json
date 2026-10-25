@@ -1,0 +1,14 @@
+{
+  "file": "ordre_mission_02.pdf",
+  "category": "ordre_mission",
+  "kind": "native",
+  "fields": {
+    "salarie": "Hamza El Amrani",
+    "organisme": "Cabinet Benali Conseil",
+    "destination": "Casablanca",
+    "objet": "Formation sur la sécurité informatique",
+    "date_debut": "11/11/2026",
+    "date_fin": "14/11/2026",
+    "moyen_transport": "Voiture de service"
+  }
+}

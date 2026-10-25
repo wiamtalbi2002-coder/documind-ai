@@ -1,0 +1,13 @@
+{
+  "file": "acte_juridique_02.pdf",
+  "category": "acte_juridique",
+  "kind": "native",
+  "fields": {
+    "type_acte": "Jugement",
+    "autorite": "Tribunal de commerce de Marrakech",
+    "partie_1": "Yasmine Idrissi",
+    "partie_2": "Hamza Chraibi",
+    "date": "17/02/2026",
+    "reference": "380/7790/2026"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "support_cours_01.pdf",
+  "category": "support_cours",
+  "kind": "native",
+  "fields": {
+    "titre": "Introduction au Deep Learning",
+    "matiere": "Intelligence artificielle",
+    "niveau": "Master 1",
+    "auteur": "Pr. Nadia Alaoui",
+    "chapitres": "Chapitre 1 : perceptron, Chapitre 2 : rétropropagation, Chapitre 3 : CNN"
+  }
+}

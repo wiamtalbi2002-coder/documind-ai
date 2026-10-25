@@ -1,0 +1,14 @@
+{
+  "file": "note_frais_02_photo.jpg",
+  "category": "note_frais",
+  "kind": "photo",
+  "fields": {
+    "salarie": "Sara Fassi",
+    "entreprise": "Ocean Print SARL",
+    "date": "03/08/2026",
+    "motif": "Mission client à Casablanca",
+    "montant_total": 1309.3,
+    "devise": "DH"
+  },
+  "source": "note_frais_02.pdf"
+}
