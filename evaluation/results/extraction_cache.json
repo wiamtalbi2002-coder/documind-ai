@@ -914,6 +914,1166 @@
       "error": "",
       "model": "gemini-flash-lite-latest",
       "duration_ms": 11448
+    },
+    "bon_commande_01.pdf": {
+      "category": "bon_commande",
+      "fields": {
+        "numero_commande": "BC-7508",
+        "date": "09/06/2026",
+        "acheteur": "Clinique Al Amal",
+        "fournisseur": "Ocean Print SARL",
+        "date_livraison": "09/07/2026",
+        "montant_ht": 3660.0,
+        "tva": 732.0,
+        "montant_ttc": 4392.0
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de date (Livraison souhaitée)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_livraison"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "Livraison après la commande",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date",
+            "date_livraison"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 2860
+    },
+    "bon_commande_02.pdf": {
+      "category": "bon_commande",
+      "fields": {
+        "numero_commande": "BC-9815",
+        "date": "10/05/2026",
+        "acheteur": "Hôtel Palmeraie",
+        "fournisseur": "Sahara Informatique SARL",
+        "date_livraison": "10/06/2026",
+        "montant_ht": 2505.0,
+        "tva": 501.0,
+        "montant_ttc": 3006.0
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de date (Livraison souhaitée)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_livraison"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "Livraison après la commande",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date",
+            "date_livraison"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 3429
+    },
+    "bon_livraison_01.pdf": {
+      "category": "bon_livraison",
+      "fields": {
+        "numero_livraison": "BL-70433",
+        "date": "14/02/2026",
+        "fournisseur": "Ocean Print SARL",
+        "client": "Société Nour Distribution",
+        "numero_commande": "BC-9166",
+        "nombre_articles": 38
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date de livraison)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Nombre d'articles plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "nombre_articles"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4897
+    },
+    "bon_livraison_02.pdf": {
+      "category": "bon_livraison",
+      "fields": {
+        "numero_livraison": "BL-88664",
+        "date": "16/07/2026",
+        "fournisseur": "Rif Logistique SARL",
+        "client": "Clinique Al Amal",
+        "numero_commande": "BC-7880",
+        "nombre_articles": 55
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date de livraison)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Nombre d'articles plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "nombre_articles"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 4273
+    },
+    "bulletin_paie_01.pdf": {
+      "category": "bulletin_paie",
+      "fields": {
+        "employeur": "Ocean Print SARL",
+        "salarie": "Mehdi Alaoui",
+        "matricule": "M-9269",
+        "periode": "Septembre 2026",
+        "salaire_brut": 15000.0,
+        "total_retenues": 1761.0,
+        "salaire_net": 13239.0
+      },
+      "checks": [
+        {
+          "rule": "Brut - retenues = net",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "salaire_brut",
+            "total_retenues",
+            "salaire_net"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 2961
+    },
+    "bulletin_paie_01_photo.jpg": {
+      "category": "bulletin_paie",
+      "fields": {
+        "employeur": "Ocean Print SARL",
+        "salarie": "Mehdi Alaoui",
+        "matricule": "M-9269",
+        "periode": "Septembre 2026",
+        "salaire_brut": 15000.0,
+        "total_retenues": 1761.0,
+        "salaire_net": 13239.0
+      },
+      "checks": [
+        {
+          "rule": "Brut - retenues = net",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "salaire_brut",
+            "total_retenues",
+            "salaire_net"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1383
+    },
+    "bulletin_paie_02.pdf": {
+      "category": "bulletin_paie",
+      "fields": {
+        "employeur": "Sahara Informatique SARL",
+        "salarie": "Salma Kettani",
+        "matricule": "M-6013",
+        "periode": "Septembre 2026",
+        "salaire_brut": 22000.0,
+        "total_retenues": 3682.8,
+        "salaire_net": 18317.2
+      },
+      "checks": [
+        {
+          "rule": "Brut - retenues = net",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "salaire_brut",
+            "total_retenues",
+            "salaire_net"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1968
+    },
+    "contrat_01.pdf": {
+      "category": "contrat",
+      "fields": {
+        "type_contrat": "bail",
+        "partie_1": "Nadia Alaoui",
+        "partie_2": "Sara Tazi",
+        "date_signature": "13/01/2026",
+        "date_debut": "01/02/2026",
+        "date_fin": "28/01/2027",
+        "montant": 3500.0
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date de signature)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_signature"
+          ]
+        },
+        {
+          "rule": "Format de date (Date de début)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_debut"
+          ]
+        },
+        {
+          "rule": "Format de date (Date de fin)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_fin"
+          ]
+        },
+        {
+          "rule": "Fin après le début",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date_debut",
+            "date_fin"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1373
+    },
+    "contrat_02.pdf": {
+      "category": "contrat",
+      "fields": {
+        "type_contrat": "CDD",
+        "partie_1": "Ocean Print SARL",
+        "partie_2": "Omar El Amrani",
+        "date_signature": "27/06/2026",
+        "date_debut": "01/07/2026",
+        "date_fin": "30/06/2027",
+        "montant": 6000.0
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date de signature)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_signature"
+          ]
+        },
+        {
+          "rule": "Format de date (Date de début)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_debut"
+          ]
+        },
+        {
+          "rule": "Format de date (Date de fin)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_fin"
+          ]
+        },
+        {
+          "rule": "Fin après le début",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date_debut",
+            "date_fin"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1114
+    },
+    "courrier_01.pdf": {
+      "category": "courrier",
+      "fields": {
+        "expediteur": "Atlas Fournitures SARL",
+        "destinataire": "EMSI Marrakech",
+        "date": "17/08/2026",
+        "objet": "Réclamation concernant une livraison",
+        "reference": "DOS-435"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1011
+    },
+    "courrier_02.pdf": {
+      "category": "courrier",
+      "fields": {
+        "expediteur": "Ocean Print SARL",
+        "destinataire": "Clinique Al Amal",
+        "date": "04/08/2026",
+        "objet": "Convocation à une réunion de suivi",
+        "reference": "DOS-577"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 2141
+    },
+    "devis_01.pdf": {
+      "category": "devis",
+      "fields": {
+        "numero_devis": "DV-2026-221",
+        "date": "11/09/2026",
+        "date_validite": "11/10/2026",
+        "fournisseur": "Rif Logistique SARL",
+        "client": "EMSI Marrakech",
+        "montant_ht": 27550.0,
+        "tva": 5510.0,
+        "montant_ttc": 33060.0
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de date (Valable jusqu'au)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_validite"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "Validité postérieure à la date du devis",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date",
+            "date_validite"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1117
+    },
+    "devis_01_photo.jpg": {
+      "category": "devis",
+      "fields": {
+        "numero_devis": "DV-2026-221",
+        "date": "11/09/2026",
+        "date_validite": "11/10/2026",
+        "fournisseur": "Rif Logistique SARL",
+        "client": "EMSI Marrakech",
+        "montant_ht": 27550.0,
+        "tva": 5510.0,
+        "montant_ttc": 33060.0
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de date (Valable jusqu'au)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_validite"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "Validité postérieure à la date du devis",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date",
+            "date_validite"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 977
+    },
+    "devis_02.pdf": {
+      "category": "devis",
+      "fields": {
+        "numero_devis": "DV-2026-102",
+        "date": "20/02/2026",
+        "date_validite": "20/03/2026",
+        "fournisseur": "Atlas Fournitures SARL",
+        "client": "Clinique Al Amal",
+        "montant_ht": 3570.0,
+        "tva": 714.0,
+        "montant_ttc": 4284.0
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Format de date (Valable jusqu'au)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_validite"
+          ]
+        },
+        {
+          "rule": "HT + TVA = TTC",
+          "ok": true,
+          "message": "Montants cohérents",
+          "fields": [
+            "montant_ht",
+            "tva",
+            "montant_ttc"
+          ]
+        },
+        {
+          "rule": "Validité postérieure à la date du devis",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date",
+            "date_validite"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1122
+    },
+    "document_medical_01.pdf": {
+      "category": "document_medical",
+      "fields": {
+        "type_document": "certificat médical",
+        "medecin": "Dr. Nadia Chraibi",
+        "patient": "Salma Idrissi",
+        "date": "06/05/2026",
+        "duree_arret_jours": 9
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Durée d'arrêt plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "duree_arret_jours"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 780
+    },
+    "document_medical_02.pdf": {
+      "category": "document_medical",
+      "fields": {
+        "type_document": "ordonnance",
+        "medecin": "Dr. Hamza Berrada",
+        "patient": "Imane Lahlou",
+        "date": "06/06/2026",
+        "duree_arret_jours": null
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        }
+      ],
+      "missing": [
+        "duree_arret_jours"
+      ],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 909
+    },
+    "facture_service_01.pdf": {
+      "category": "facture_service",
+      "fields": {
+        "fournisseur": "Lydec",
+        "type_service": "électricité",
+        "numero_contrat": "7021320999",
+        "titulaire": "Karim Chraibi",
+        "periode": "Septembre 2026",
+        "consommation": "84 kWh",
+        "date_echeance": "02/03/2026",
+        "montant_ttc": 641.73
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date limite de paiement)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_echeance"
+          ]
+        },
+        {
+          "rule": "Montant plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "montant_ttc"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 927
+    },
+    "facture_service_02.pdf": {
+      "category": "facture_service",
+      "fields": {
+        "fournisseur": "Redal",
+        "type_service": "eau",
+        "numero_contrat": "7397429079",
+        "titulaire": "Karim Chraibi",
+        "periode": "Septembre 2026",
+        "consommation": "318 m3",
+        "date_echeance": "17/08/2026",
+        "montant_ttc": 755.97
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date limite de paiement)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_echeance"
+          ]
+        },
+        {
+          "rule": "Montant plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "montant_ttc"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1403
+    },
+    "facture_service_02_photo.jpg": {
+      "category": "facture_service",
+      "fields": {
+        "fournisseur": "Redal",
+        "type_service": "eau",
+        "numero_contrat": "7397429079",
+        "titulaire": "Karim Chraibi",
+        "periode": "Septembre 2026",
+        "consommation": "318 m3",
+        "date_echeance": "17/08/2026",
+        "montant_ttc": 755.97
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date limite de paiement)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_echeance"
+          ]
+        },
+        {
+          "rule": "Montant plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "montant_ttc"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1162
+    },
+    "piece_identite_01.pdf": {
+      "category": "piece_identite",
+      "fields": {
+        "type_piece": "Carte nationale d'identité électronique",
+        "nom": "LAHLOU",
+        "prenom": "KARIM",
+        "date_naissance": "23/11/1980",
+        "date_expiration": "05/11/2031",
+        "numero_partiel": "560"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date de naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (Date d'expiration)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_expiration"
+          ]
+        },
+        {
+          "rule": "Document en cours de validité",
+          "ok": true,
+          "message": "Valide",
+          "fields": [
+            "date_expiration"
+          ]
+        },
+        {
+          "rule": "Naissance avant expiration",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date_naissance",
+            "date_expiration"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1042
+    },
+    "piece_identite_01_photo.jpg": {
+      "category": "piece_identite",
+      "fields": {
+        "type_piece": "Carte nationale d'identité électronique",
+        "nom": "LAHLOU",
+        "prenom": "KARIM",
+        "date_naissance": null,
+        "date_expiration": null,
+        "numero_partiel": "560"
+      },
+      "checks": [],
+      "missing": [
+        "date_naissance",
+        "date_expiration"
+      ],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1059
+    },
+    "piece_identite_02.pdf": {
+      "category": "piece_identite",
+      "fields": {
+        "type_piece": "Carte nationale d'identité électronique",
+        "nom": "ALAOUI",
+        "prenom": "SALMA",
+        "date_naissance": "22/03/1992",
+        "date_expiration": "09/07/2031",
+        "numero_partiel": "479"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date de naissance)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_naissance"
+          ]
+        },
+        {
+          "rule": "Format de date (Date d'expiration)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date_expiration"
+          ]
+        },
+        {
+          "rule": "Document en cours de validité",
+          "ok": true,
+          "message": "Valide",
+          "fields": [
+            "date_expiration"
+          ]
+        },
+        {
+          "rule": "Naissance avant expiration",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "date_naissance",
+            "date_expiration"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1015
+    },
+    "recu_01.pdf": {
+      "category": "recu",
+      "fields": {
+        "commercant": "MARJANE MÉNARA",
+        "date": "19/04/2026",
+        "heure": "21:08",
+        "montant_total": 185.11,
+        "moyen_paiement": "Carte bancaire",
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Montant plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "montant_total"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 859
+    },
+    "recu_01_photo.jpg": {
+      "category": "recu",
+      "fields": {
+        "commercant": "MARJANE MÉNARA",
+        "date": "19/04/2026",
+        "heure": "21:08",
+        "montant_total": 185.11,
+        "moyen_paiement": "Carte bancaire",
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Montant plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "montant_total"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1118
+    },
+    "recu_02.pdf": {
+      "category": "recu",
+      "fields": {
+        "commercant": "MARJANE MÉNARA",
+        "date": "21/08/2026",
+        "heure": "19:30",
+        "montant_total": 148.71,
+        "moyen_paiement": "Carte bancaire",
+        "devise": "DH"
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Date)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "date"
+          ]
+        },
+        {
+          "rule": "Montant plausible",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "montant_total"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1019
+    },
+    "releve_bancaire_01.pdf": {
+      "category": "releve_bancaire",
+      "fields": {
+        "banque": "Banque Populaire",
+        "titulaire": "Imane Idrissi",
+        "compte_fin": "5136",
+        "periode_debut": "01/09/2026",
+        "periode_fin": "30/09/2026",
+        "solde_initial": 4634.46,
+        "total_credits": 14164.81,
+        "total_debits": 3829.52,
+        "solde_final": 14969.75
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Début de période)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "periode_debut"
+          ]
+        },
+        {
+          "rule": "Format de date (Fin de période)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "periode_fin"
+          ]
+        },
+        {
+          "rule": "Solde initial + crédits - débits = solde final",
+          "ok": true,
+          "message": "Solde cohérent",
+          "fields": [
+            "solde_initial",
+            "total_credits",
+            "total_debits",
+            "solde_final"
+          ]
+        },
+        {
+          "rule": "Période cohérente",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "periode_debut",
+            "periode_fin"
+          ]
+        },
+        {
+          "rule": "4 derniers chiffres seulement",
+          "ok": true,
+          "message": "Format valide",
+          "fields": [
+            "compte_fin"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1219
+    },
+    "releve_bancaire_02.pdf": {
+      "category": "releve_bancaire",
+      "fields": {
+        "banque": "Attijariwafa bank",
+        "titulaire": "Mehdi Fassi",
+        "compte_fin": "5997",
+        "periode_debut": "01/09/2026",
+        "periode_fin": "30/09/2026",
+        "solde_initial": 14415.62,
+        "total_credits": 14375.14,
+        "total_debits": 7912.23,
+        "solde_final": 20878.53
+      },
+      "checks": [
+        {
+          "rule": "Format de date (Début de période)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "periode_debut"
+          ]
+        },
+        {
+          "rule": "Format de date (Fin de période)",
+          "ok": true,
+          "message": "Date valide",
+          "fields": [
+            "periode_fin"
+          ]
+        },
+        {
+          "rule": "Solde initial + crédits - débits = solde final",
+          "ok": true,
+          "message": "Solde cohérent",
+          "fields": [
+            "solde_initial",
+            "total_credits",
+            "total_debits",
+            "solde_final"
+          ]
+        },
+        {
+          "rule": "Période cohérente",
+          "ok": true,
+          "message": "Dates cohérentes",
+          "fields": [
+            "periode_debut",
+            "periode_fin"
+          ]
+        },
+        {
+          "rule": "4 derniers chiffres seulement",
+          "ok": true,
+          "message": "Format valide",
+          "fields": [
+            "compte_fin"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 964
+    },
+    "releve_notes_01.pdf": {
+      "category": "releve_notes",
+      "fields": {
+        "etablissement": "EMSI Marrakech",
+        "etudiant": "Mehdi Fassi",
+        "filiere": "Ingénierie IA & Data Science - 5e année",
+        "annee": "2025-2026",
+        "moyenne": 13.39,
+        "mention": "Assez bien",
+        "decision": "Admis"
+      },
+      "checks": [
+        {
+          "rule": "Moyenne entre 0 et 20",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "moyenne"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 1767
+    },
+    "releve_notes_02.pdf": {
+      "category": "releve_notes",
+      "fields": {
+        "etablissement": "Université Cadi Ayyad",
+        "etudiant": "Yasmine Tazi",
+        "filiere": "Ingénierie IA & Data Science",
+        "annee": "2025-2026",
+        "moyenne": 14.22,
+        "mention": "Bien",
+        "decision": "Admis"
+      },
+      "checks": [
+        {
+          "rule": "Moyenne entre 0 et 20",
+          "ok": true,
+          "message": "Valeur plausible",
+          "fields": [
+            "moyenne"
+          ]
+        }
+      ],
+      "missing": [],
+      "method": "llm",
+      "error": "",
+      "model": "gemini-flash-lite-latest",
+      "duration_ms": 996
     }
   }
 }

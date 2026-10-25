@@ -1,4 +1,16 @@
 ﻿category,exactitude,n
 attestation,1.0,35
+bon_commande,1.0,16
+bon_livraison,1.0,12
+bulletin_paie,1.0,21
+contrat,0.857,14
+courrier,1.0,10
+devis,1.0,24
+document_medical,1.0,10
 facture,1.0,64
+facture_service,1.0,24
 formulaire,0.964,56
+piece_identite,0.889,18
+recu,1.0,18
+releve_bancaire,1.0,18
+releve_notes,0.929,14
