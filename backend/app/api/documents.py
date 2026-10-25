@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models.correction import Correction
 from app.models.document import Document
+from app.services import rag
 from app.services.classifier import classify
 from app.services.extractor import SCHEMAS, extract_fields, validate
 from app.services.text_extractor import IMAGE_EXTENSIONS, extract_text
@@ -78,6 +79,17 @@ def _apply_extraction(doc: Document) -> None:
     doc.status = "extracted" if result["method"] == "llm" else "extraction_failed"
 
 
+
+def _index_for_chat(db: Session, doc: Document) -> None:
+    """Indexe le document pour l'assistant ; un échec n'empêche jamais l'import."""
+    if not doc.extracted_text:
+        return
+    try:
+        rag.index_document(db, doc)
+    except Exception:
+        db.rollback()
+
+
 def _get_or_404(db: Session, document_id: int) -> Document:
     doc = db.get(Document, document_id)
     if doc is None:
@@ -132,6 +144,7 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
     db.add(doc)
     db.commit()
     db.refresh(doc)
+    _index_for_chat(db, doc)
     return doc
 
 

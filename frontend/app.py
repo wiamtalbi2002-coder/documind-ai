@@ -258,8 +258,8 @@ with st.sidebar:
         st.stop()
     apply_catalog(load_catalog())
 
-tab_upload, tab_history, tab_export, tab_dashboard = st.tabs(
-    [":material/upload_file: Importer", ":material/history: Historique", ":material/download: Export", ":material/monitoring: Tableau de bord"]
+tab_upload, tab_history, tab_export, tab_dashboard, tab_chat = st.tabs(
+    [":material/upload_file: Importer", ":material/history: Historique", ":material/download: Export", ":material/monitoring: Tableau de bord", ":material/forum: Assistant"]
 )
 
 # ---------- Onglet Importer ----------
@@ -374,3 +374,53 @@ with tab_export:
 with tab_dashboard:
     st.header("Tableau de bord")
     render_dashboard(api_get("/stats").json(), CATEGORY_PLAIN)
+
+
+# ---------- Onglet Assistant (questions sur les documents) ----------
+def render_message(message: dict) -> None:
+    avatar = ":material/person:" if message["role"] == "user" else ":material/smart_toy:"
+    with st.chat_message(message["role"], avatar=avatar):
+        st.markdown(message["content"].replace("$", "\\$"))
+        if message.get("sources"):
+            with st.expander(f"Sources ({len(message['sources'])})", icon=":material/description:"):
+                for source in message["sources"]:
+                    st.markdown(f"**#{source['document_id']} — {source['filename']}** · "
+                                f"{CATEGORY_PLAIN.get(source['category'], source['category'])}")
+                    st.caption(source["excerpt"])
+
+
+with tab_chat:
+    st.header("Assistant documentaire")
+    st.caption("Posez une question sur vos documents : l'IA répond à partir de leur contenu et cite ses sources.")
+
+    status = api_get("/chat/status").json()
+    info_col, button_col = st.columns([3, 1])
+    info_col.caption(f":material/database: {status['indexed']} document(s) indexé(s) sur {status['documents']}")
+    if status["indexed"] < status["documents"]:
+        if button_col.button("Indexer les documents", icon=":material/sync:", key="chat_reindex"):
+            with st.spinner("Indexation des documents..."):
+                report = requests.post(f"{API_URL}/chat/reindex", timeout=600)
+            if report.ok:
+                result = report.json()
+                st.toast(f"{len(result['indexed'])} document(s) indexé(s)", icon=":material/check_circle:")
+                st.rerun()
+            st.error(error_detail(report), icon=":material/error:")
+
+    history = st.session_state.setdefault("chat_history", [])
+    if history and st.button("Nouvelle conversation", icon=":material/restart_alt:", key="chat_clear"):
+        history.clear()
+        st.rerun()
+    for message in history:
+        render_message(message)
+
+    question = st.chat_input("Ex. : Quel est le montant TTC du devis de Sahara Informatique ?")
+    if question:
+        history.append({"role": "user", "content": question})
+        with st.spinner("Recherche dans les documents..."):
+            response = requests.post(f"{API_URL}/chat", json={"question": question}, timeout=120)
+        if response.ok:
+            body = response.json()
+            history.append({"role": "assistant", "content": body["answer"], "sources": body["sources"]})
+        else:
+            history.append({"role": "assistant", "content": f"⚠️ {error_detail(response)}"})
+        st.rerun()
