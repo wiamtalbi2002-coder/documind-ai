@@ -130,20 +130,23 @@ Terminal 2 (interface) : `streamlit run frontend\app.py`
 | GET | `/documents/{id}` | Détail d'un document |
 | GET | `/documents/{id}/preview` | Aperçu PNG d'une page |
 | POST | `/documents/{id}/extract` | Relancer l'extraction |
+| POST | `/documents/retry-failed` | Relancer les extractions en échec (appelé par n8n) |
 | PATCH | `/documents/{id}/fields` | Corriger et valider les champs |
 | GET | `/documents/{id}/corrections` | Historique des corrections |
 | GET | `/documents/{id}/export` | Export CSV / JSON d'un document |
 | GET | `/documents/export?category=` | Export d'une catégorie |
 | GET | `/stats` | Indicateurs du tableau de bord |
 
-## Workflow n8n
+## Workflows n8n
 
-`n8n/depot_document.json` — à importer dans n8n :
+Deux workflows, à importer dans n8n depuis le dossier `n8n/` :
 
-1. un **formulaire** de dépôt reçoit le fichier ;
-2. n8n l'envoie à l'API (`POST /documents`) ;
-3. un nœud de code décide si le document doit être vérifié (confiance faible, contrôle en échec, extraction ratée) ;
-4. l'utilisateur voit « Document accepté » ou « Document à vérifier », avec les raisons.
+| Workflow | Déclenchement | Rôle |
+|---|---|---|
+| `depot_document.json` | Formulaire de dépôt | Envoie le fichier à l'API, puis affiche « Document accepté » ou « Document à vérifier » avec les raisons (confiance faible, contrôle en échec, extraction ratée) |
+| `relance_extractions.json` | Toutes les heures | Appelle `POST /documents/retry-failed` pour récupérer les documents dont l'extraction a échoué (Gemini indisponible), puis produit un bilan |
+
+Le premier montre une interaction avec l'utilisateur, le second une tâche planifiée sans intervention humaine.
 
 ## Tests
 
@@ -152,7 +155,7 @@ cd backend
 python -m pytest
 ```
 
-48 tests : catalogue, contrôles métier, classification, extraction et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+49 tests : catalogue, contrôles métier, classification, extraction et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
 
 ## Structure du projet
 
