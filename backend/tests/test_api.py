@@ -105,3 +105,17 @@ def test_apercu_png(client):
 
 def test_apercu_document_inconnu(client):
     assert client.get("/documents/999999/preview").status_code == 404
+
+
+def test_relance_des_extractions_en_echec(client, make_pdf, fake_llm):
+    fake_llm(fail=True)
+    failed = upload(client, make_pdf(DEVIS_LINES, "devis_en_echec.pdf")).json()
+    assert failed["status"] == "extraction_failed"
+
+    fake_llm(category="devis", fields=DEVIS_FIELDS)          # l'IA est revenue
+    report = client.post("/documents/retry-failed").json()
+    assert failed["id"] in report["recovered"]
+    assert report["still_failed"] == []
+    assert client.get(f"/documents/{failed['id']}").json()["status"] == "extracted"
+
+    assert client.post("/documents/retry-failed").json()["tried"] == 0   # plus rien a relancer

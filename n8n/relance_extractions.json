@@ -1,0 +1,92 @@
+{
+  "name": "DocuMind - Relance des extractions en échec",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "8f3c2a10-1b2c-4d5e-9f60-111111111111",
+      "name": "Toutes les heures",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/documents/retry-failed",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "20"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "8f3c2a10-1b2c-4d5e-9f60-222222222222",
+      "name": "Relancer les extractions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst resume = r.tried === 0\n  ? 'Aucun document en échec'\n  : r.recovered.length + ' document(s) récupéré(s) sur ' + r.tried;\nreturn [{ json: {\n  date: new Date().toISOString(),\n  relances: r.tried,\n  recuperes: r.recovered.length,\n  toujours_en_echec: r.still_failed.length,\n  documents_recuperes: r.recovered,\n  resume,\n} }];"
+      },
+      "id": "8f3c2a10-1b2c-4d5e-9f60-333333333333",
+      "name": "Bilan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Toutes les heures": {
+      "main": [
+        [
+          {
+            "node": "Relancer les extractions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relancer les extractions": {
+      "main": [
+        [
+          {
+            "node": "Bilan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

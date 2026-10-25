@@ -271,3 +271,17 @@ def preview_document(document_id: int, page: int = 1, db: Session = Depends(get_
         zoom = min(110 / 72, 1000 / current.rect.width)  # 110 dpi, 1000 px de large au maximum
         image = current.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom)).tobytes("png")
     return Response(image, media_type="image/png", headers={"X-Page-Count": str(count)})
+
+
+@router.post("/retry-failed")
+def retry_failed_extractions(limit: int = 20, db: Session = Depends(get_db)):
+    """Relance l'extraction des documents en échec (appelé toutes les heures par n8n)."""
+    docs = db.scalars(
+        select(Document).where(Document.status == "extraction_failed").order_by(Document.id).limit(limit)
+    ).all()
+    recovered, still_failed = [], []
+    for doc in docs:
+        _apply_extraction(doc)
+        (recovered if doc.status == "extracted" else still_failed).append(doc.id)
+    db.commit()
+    return {"tried": len(docs), "recovered": recovered, "still_failed": still_failed}
