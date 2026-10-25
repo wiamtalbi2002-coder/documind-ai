@@ -93,3 +93,15 @@ def test_export_categorie_sans_champs(client):
 def test_statistiques(client):
     stats = client.get("/stats")
     assert stats.status_code == 200
+
+
+def test_apercu_png(client):
+    response = client.get("/documents/1/preview")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/png"
+    assert response.content[:8] == b"\x89PNG\r\n\x1a\n"
+    assert response.headers["x-page-count"] == "1"
+
+
+def test_apercu_document_inconnu(client):
+    assert client.get("/documents/999999/preview").status_code == 404

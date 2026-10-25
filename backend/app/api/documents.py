@@ -9,6 +9,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import Response
+import pymupdf
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -255,3 +256,18 @@ def list_corrections(document_id: int, db: Session = Depends(get_db)):
     rows = db.scalars(select(Correction).where(Correction.document_id == document_id).order_by(Correction.id)).all()
     return [{"field": c.field, "old_value": c.old_value, "new_value": c.new_value, "created_at": c.created_at}
             for c in rows]
+
+
+@router.get("/{document_id}/preview")
+def preview_document(document_id: int, page: int = 1, db: Session = Depends(get_db)):
+    """Image PNG d'une page du document, affichée à côté des champs à vérifier."""
+    doc = _get_or_404(db, document_id)
+    path = Path(doc.file_path)
+    if not path.exists():
+        raise HTTPException(404, "Fichier original introuvable")
+    with pymupdf.open(path) as original:
+        count = original.page_count
+        current = original[min(max(page, 1), count) - 1]
+        zoom = min(110 / 72, 1000 / current.rect.width)  # 110 dpi, 1000 px de large au maximum
+        image = current.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom)).tobytes("png")
+    return Response(image, media_type="image/png", headers={"X-Page-Count": str(count)})

@@ -102,6 +102,25 @@ def parse_int(text: str):
     except ValueError:
         return text
 
+# ---------- Aperçu du document original ----------
+@st.cache_data(ttl=600, show_spinner=False)
+def fetch_preview(doc_id: int, page: int):
+    response = requests.get(f"{API_URL}/documents/{doc_id}/preview", params={"page": page}, timeout=30)
+    return response.content if response.ok else None
+
+
+def render_preview(doc: dict, key: str) -> None:
+    pages = doc.get("page_count") or 1
+    page = 1
+    if pages > 1:
+        page = st.number_input("Page", min_value=1, max_value=pages, value=1, key=f"{key}_{doc['id']}_page")
+    image = fetch_preview(doc["id"], page)
+    if image:
+        st.image(image, caption=f"Document original — page {page}/{pages}", width="stretch")
+    else:
+        st.caption("Aperçu indisponible pour ce document.")
+
+
 # ---------- Écran de vérification et de correction ----------
 def render_fields_editor(doc: dict, key: str) -> None:
     """Affiche les champs extraits, les contrôles et permet de corriger, valider et exporter."""
@@ -146,7 +165,10 @@ def render_fields_editor(doc: dict, key: str) -> None:
     if doc.get("status") == "validated":
         st.success("Document vérifié et validé", icon=":material/verified:")
 
-    with st.form(key=f"{key}_form"):
+    preview_col, form_col = st.columns([2, 3], gap="large")
+    with preview_col:
+        render_preview(doc, key)
+    with form_col, st.form(key=f"{key}_form"):
         st.caption("Vérifiez les valeurs proposées par l'IA, corrigez-les si besoin, puis enregistrez.")
         cols = st.columns(2)
         inputs = {}
