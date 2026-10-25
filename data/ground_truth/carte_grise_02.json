@@ -1,0 +1,13 @@
+{
+  "file": "carte_grise_02.pdf",
+  "category": "carte_grise",
+  "kind": "native",
+  "fields": {
+    "immatriculation": "76315-B-21",
+    "marque": "Peugeot",
+    "modele": "208",
+    "titulaire": "Youssef Tazi",
+    "date_mise_circulation": "15/07/2020",
+    "carburant": "Diesel"
+  }
+}

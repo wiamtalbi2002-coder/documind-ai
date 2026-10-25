@@ -1,0 +1,12 @@
+{
+  "file": "rapport_02.pdf",
+  "category": "rapport",
+  "kind": "native",
+  "fields": {
+    "titre": "Rapport de stage : automatisation du traitement des factures",
+    "auteur": "Salma El Amrani",
+    "organisme": "EMSI Marrakech",
+    "date": "02/03/2026",
+    "resume": "Le projet réduit le temps de saisie des documents"
+  }
+}

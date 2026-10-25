@@ -1,0 +1,14 @@
+{
+  "file": "virement_02.pdf",
+  "category": "virement",
+  "kind": "native",
+  "fields": {
+    "banque": "CIH Bank",
+    "donneur_ordre": "Sahara Informatique SARL",
+    "beneficiaire": "EMSI Marrakech",
+    "compte_fin": "9282",
+    "montant": 45194.51,
+    "date": "13/04/2026",
+    "reference": "Règlement facture FA-2026-932"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "file": "quittance_loyer_02_photo.jpg",
+  "category": "quittance_loyer",
+  "kind": "photo",
+  "fields": {
+    "bailleur": "Salma Alaoui",
+    "locataire": "Nadia Kettani",
+    "adresse": "45, Avenue Hassan II, Rabat",
+    "periode": "Septembre 2026",
+    "loyer": 4200.0,
+    "charges": 200.0,
+    "montant_total": 4400.0,
+    "date": "28/10/2026"
+  },
+  "source": "quittance_loyer_02.pdf"
+}

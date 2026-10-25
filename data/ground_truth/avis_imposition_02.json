@@ -1,0 +1,13 @@
+{
+  "file": "avis_imposition_02.pdf",
+  "category": "avis_imposition",
+  "kind": "native",
+  "fields": {
+    "administration": "Direction Générale des Impôts",
+    "contribuable": "Salma Berrada",
+    "type_impot": "Impôt sur le revenu",
+    "annee": "2025",
+    "montant": 9215.55,
+    "date_limite": "06/05/2026"
+  }
+}

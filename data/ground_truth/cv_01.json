@@ -1,0 +1,13 @@
+{
+  "file": "cv_01.pdf",
+  "category": "cv",
+  "kind": "native",
+  "fields": {
+    "nom_complet": "Sara Fassi",
+    "titre": "Ingénieur Data Science",
+    "email": "sara.fassi@exemple.ma",
+    "telephone": "06 68 28 31 68",
+    "competences": "JavaScript, React, Node.js",
+    "langues": "Arabe, Français, Anglais"
+  }
+}

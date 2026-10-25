@@ -29,7 +29,7 @@ def test_health(client):
 
 def test_route_categories(client):
     catalogue = client.get("/categories").json()
-    assert len(catalogue) == 16
+    assert len(catalogue) == 32
     devis = next(c for c in catalogue if c["key"] == "devis")
     assert {"name": "date_validite", "label": "Valable jusqu'au", "type": "date"} in devis["fields"]
 

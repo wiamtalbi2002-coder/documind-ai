@@ -1,0 +1,14 @@
+{
+  "file": "ordre_mission_01.pdf",
+  "category": "ordre_mission",
+  "kind": "native",
+  "fields": {
+    "salarie": "Hiba Bennani",
+    "organisme": "Société Nour Distribution",
+    "destination": "Casablanca",
+    "objet": "Formation sur la sécurité informatique",
+    "date_debut": "20/03/2026",
+    "date_fin": "23/03/2026",
+    "moyen_transport": "Voiture de service"
+  }
+}

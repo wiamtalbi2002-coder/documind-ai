@@ -1,0 +1,14 @@
+{
+  "file": "virement_01.pdf",
+  "category": "virement",
+  "kind": "native",
+  "fields": {
+    "banque": "Attijariwafa bank",
+    "donneur_ordre": "Atlas Fournitures SARL",
+    "beneficiaire": "Cabinet Benali Conseil",
+    "compte_fin": "3219",
+    "montant": 16154.12,
+    "date": "11/07/2026",
+    "reference": "Règlement facture FA-2026-489"
+  }
+}

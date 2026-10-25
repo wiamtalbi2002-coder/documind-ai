@@ -1,0 +1,13 @@
+{
+  "file": "avis_imposition_01.pdf",
+  "category": "avis_imposition",
+  "kind": "native",
+  "fields": {
+    "administration": "Direction Générale des Impôts",
+    "contribuable": "Omar Lahlou",
+    "type_impot": "Impôt sur le revenu",
+    "annee": "2025",
+    "montant": 1128.26,
+    "date_limite": "11/07/2026"
+  }
+}

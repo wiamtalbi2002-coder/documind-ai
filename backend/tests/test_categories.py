@@ -9,8 +9,8 @@ def failed_rules(key, fields):
 
 
 def test_catalogue_complet():
-    assert len(CATEGORIES) == 16
-    assert len(set(CATEGORY_KEYS)) == 16, "chaque catégorie doit avoir une clé unique"
+    assert len(CATEGORIES) == 32
+    assert len(set(CATEGORY_KEYS)) == 32, "chaque catégorie doit avoir une clé unique"
     assert "autre" in BY_KEY and not BY_KEY["autre"].fields
 
 
@@ -80,3 +80,18 @@ def test_formulaire_email_et_telephone():
 
 def test_champs_vides_ne_declenchent_aucun_controle():
     assert validate("facture", {}) == []
+
+
+def test_quittance_loyer_plus_charges():
+    assert failed_rules("quittance_loyer", {"loyer": 3000.0, "charges": 200.0, "montant_total": 3200.0}) == set()
+    assert "Loyer + charges = total" in failed_rules(
+        "quittance_loyer", {"loyer": 3000.0, "charges": 200.0, "montant_total": 3500.0})
+
+
+def test_assurance_fin_apres_debut():
+    assert "Fin de garantie après le début" in failed_rules(
+        "assurance", {"date_debut": "01/09/2026", "date_fin": "01/09/2025"})
+
+
+def test_virement_numero_de_compte_partiel():
+    assert "4 derniers chiffres seulement" in failed_rules("virement", {"compte_fin": "011780000012345678901234"})

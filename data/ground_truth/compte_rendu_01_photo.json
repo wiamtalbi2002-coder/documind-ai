@@ -1,0 +1,13 @@
+{
+  "file": "compte_rendu_01_photo.jpg",
+  "category": "compte_rendu",
+  "kind": "photo",
+  "fields": {
+    "titre": "Réunion de lancement du projet",
+    "date": "07/10/2026",
+    "participants": "Responsables de filière et délégués",
+    "decisions": "Valider le planning de livraison",
+    "prochaine_reunion": "Lundi 16/11/2026 à 10h"
+  },
+  "source": "compte_rendu_01.pdf"
+}

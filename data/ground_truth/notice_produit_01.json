@@ -1,0 +1,12 @@
+{
+  "file": "notice_produit_01.pdf",
+  "category": "notice_produit",
+  "kind": "native",
+  "fields": {
+    "produit": "Bouilloire électrique",
+    "marque": "Moulinex",
+    "reference": "BY2808",
+    "fabricant": "Groupe SEB",
+    "garantie": "2 ans"
+  }
+}

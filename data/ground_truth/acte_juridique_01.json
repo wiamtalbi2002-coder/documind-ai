@@ -1,0 +1,13 @@
+{
+  "file": "acte_juridique_01.pdf",
+  "category": "acte_juridique",
+  "kind": "native",
+  "fields": {
+    "type_acte": "Procuration",
+    "autorite": "Maître Leila Benjelloun, notaire à Marrakech",
+    "partie_1": "Hamza Idrissi",
+    "partie_2": "Anas Idrissi",
+    "date": "20/02/2026",
+    "reference": "888/4136/2026"
+  }
+}

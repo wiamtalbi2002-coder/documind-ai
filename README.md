@@ -8,7 +8,7 @@
 ![Streamlit](https://img.shields.io/badge/Interface-Streamlit-FF4B4B)
 ![PostgreSQL](https://img.shields.io/badge/Base-PostgreSQL%2016-336791)
 
-DocuMind AI lit un document (PDF, scan ou photo), reconnaît son type parmi **16 catégories**, extrait ses informations clés, vérifie leur cohérence avec des **contrôles métier**, puis laisse l'utilisateur corriger et valider avant l'export en CSV ou JSON.
+DocuMind AI lit un document (PDF, scan ou photo), reconnaît son type parmi **32 catégories**, extrait ses informations clés, vérifie leur cohérence avec des **contrôles métier**, puis laisse l'utilisateur corriger et valider avant l'export en CSV ou JSON.
 
 > Projet du module *Développement d'application IA* — EMSI Marrakech, 5e année IA & Data Science.
 
@@ -18,7 +18,7 @@ DocuMind AI lit un document (PDF, scan ou photo), reconnaît son type parmi **16
 
 - **Import** de PDF natifs, de scans et de photos (PNG, JPG, TIFF, BMP, WEBP)
 - **OCR** : texte natif des PDF avec PyMuPDF, sinon Tesseract (français et anglais) avec score de confiance
-- **Classification par IA** (Google Gemini) parmi 16 catégories, avec justification et score de confiance
+- **Classification par IA** (Google Gemini) parmi 32 catégories, avec justification et score de confiance
 - **Secours par mots-clés** : si l'IA est indisponible, la classification continue
 - **Extraction des champs** propres à chaque catégorie, au format JSON imposé à l'IA
 - **Contrôles métier** : HT + TVA = TTC, ICE à 15 chiffres, brut − retenues = net, solde bancaire, validité d'un devis, pièce d'identité expirée…
@@ -42,7 +42,7 @@ flowchart LR
     C --> E[Extraction des champs<br/>Gemini]
     E --> V[Contrôles métier]
     V --> DB[(PostgreSQL)]
-    K[[Catalogue des<br/>16 catégories]] -.-> C
+    K[[Catalogue des<br/>32 catégories]] -.-> C
     K -.-> E
     K -.-> V
     S --> R[Assistant RAG<br/>pgvector + Gemini]
@@ -51,7 +51,7 @@ flowchart LR
 
 Tout est piloté par un **catalogue unique** (`backend/app/categories.py`) : description pour l'IA, champs à extraire, mots-clés de secours et contrôles métier. Ajouter une catégorie revient à ajouter une entrée dans ce fichier.
 
-## Les 16 catégories
+## Les 32 catégories
 
 | Famille | Catégories |
 |---|---|
@@ -59,20 +59,24 @@ Tout est piloté par un **catalogue unique** (`backend/app/categories.py`) : des
 | RH et administratif | Attestation, Bulletin de paie, Contrat, Formulaire, Courrier / e-mail |
 | Éducation | Relevé de notes / diplôme |
 | Documents sensibles | Pièce d'identité, Document médical |
-| Autre | Tout le reste (cours, rapport, CV…) |
+| Fiscalité, véhicule et juridique | Avis d'imposition, Carte grise, Acte juridique |
+| Travail et déplacements | Note de frais, Ordre de mission, Billet / réservation de voyage, Planning / emploi du temps |
+| Logement, assurance et paiements | Quittance de loyer, Assurance, Virement / avis de paiement |
+| Savoirs et communication | CV / candidature, Compte rendu / PV de réunion, Cours / guide / formation, Article / presse, Rapport / étude / mémoire, Notice / fiche technique |
+| Autre | Uniquement si aucune catégorie ne convient (recette, poème…) |
 
 ## Résultats
 
 Évaluation sur un jeu de test **fictif** (`data/ground_truth`), scripts dans `evaluation/`.
 
-### Classification — 71 documents, 16 catégories
+### Classification — 110 documents, 32 catégories
 
 | Méthode | Ensemble | Documents « pièges » (15) |
 |---|---|---|
 | **IA (Gemini)** | **100 %** | **100 %** |
-| Mots-clés | 84,5 % | 26,7 % |
+| Mots-clés | 90 % | 26,7 % |
 
-Les documents pièges (facture en anglais ou en espagnol, article qui parle de facturation, e-mail qui mentionne une facture…) montrent l'apport de l'IA : les mots-clés s'y trompent, l'IA non. Temps moyen de classification : 2,5 s.
+Les documents pièges (facture en anglais ou en espagnol, article qui parle de facturation, e-mail qui mentionne une facture…) montrent l'apport de l'IA : les mots-clés s'y trompent, l'IA non. Temps moyen de classification : 1,2 s.
 
 ### Extraction des champs — 354 champs, 51 documents
 
@@ -170,7 +174,7 @@ cd backend
 python -m pytest
 ```
 
-54 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+73 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
 
 ## Structure du projet
 
@@ -181,7 +185,7 @@ documind-ai/
 │   │   ├── api/            routes : documents, catégories, statistiques
 │   │   ├── models/         tables : documents, corrections
 │   │   ├── services/       OCR, classification, extraction, assistant RAG, appel à Gemini
-│   │   ├── categories.py   catalogue des 16 catégories
+│   │   ├── categories.py   catalogue des 32 catégories
 │   │   ├── db.py
 │   │   └── main.py
 │   └── tests/              tests pytest

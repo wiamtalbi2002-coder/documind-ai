@@ -1,0 +1,13 @@
+{
+  "file": "carte_grise_01.pdf",
+  "category": "carte_grise",
+  "kind": "native",
+  "fields": {
+    "immatriculation": "47861-A-44",
+    "marque": "Peugeot",
+    "modele": "208",
+    "titulaire": "Omar Chraibi",
+    "date_mise_circulation": "28/05/2022",
+    "carburant": "Essence"
+  }
+}

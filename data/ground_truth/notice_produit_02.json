@@ -1,0 +1,12 @@
+{
+  "file": "notice_produit_02.pdf",
+  "category": "notice_produit",
+  "kind": "native",
+  "fields": {
+    "produit": "Imprimante laser",
+    "marque": "HP",
+    "reference": "LaserJet M110",
+    "fabricant": "HP Inc.",
+    "garantie": "2 ans"
+  }
+}
