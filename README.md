@@ -27,6 +27,7 @@ DocuMind AI lit un document (PDF, scan ou photo), reconnaît son type parmi **16
 - **Historique** des traitements et des corrections
 - **Tableau de bord** : volumes, temps de traitement, taux de secours, taux de correction
 - **Automatisation n8n** : formulaire de dépôt et tri automatique des documents à vérifier
+- **Assistant documentaire (RAG)** : questions en langage naturel sur l'ensemble des documents, réponses avec sources
 
 ## Architecture
 
@@ -44,6 +45,8 @@ flowchart LR
     K[[Catalogue des<br/>16 catégories]] -.-> C
     K -.-> E
     K -.-> V
+    S --> R[Assistant RAG<br/>pgvector + Gemini]
+    DB -.-> R
 ```
 
 Tout est piloté par un **catalogue unique** (`backend/app/categories.py`) : description pour l'IA, champs à extraire, mots-clés de secours et contrôles métier. Ajouter une catégorie revient à ajouter une entrée dans ce fichier.
@@ -83,6 +86,15 @@ Les erreurs restantes viennent surtout de l'**OCR sur des photos bruitées** : c
 
 > Les documents de test sont générés par l'équipe : ces scores ne garantissent pas les mêmes résultats sur de vrais documents.
 
+## Assistant documentaire (RAG)
+
+L'onglet **Assistant** répond en langage naturel aux questions sur l'ensemble des documents, en citant ses sources.
+
+1. **Indexation** : à l'import, chaque document est découpé en morceaux d'environ 900 caractères, plus une « fiche » qui résume sa catégorie et ses champs. Chaque morceau est transformé en vecteur (embedding Gemini, 768 dimensions) et stocké dans PostgreSQL avec **pgvector**.
+2. **Recherche** : la question est transformée en vecteur ; les 6 morceaux les plus proches sont retrouvés par distance cosinus.
+3. **Réponse** : Gemini répond **uniquement à partir de ces extraits**, cite les documents utilisés et dit clairement quand l'information n'y est pas.
+
+Exemple : « Quel est le montant TTC du devis de Sahara Informatique ? » → « 18 480,00 DH », avec le document source.
 ## Technologies
 
 | Rôle | Outils |
@@ -91,7 +103,7 @@ Les erreurs restantes viennent surtout de l'**OCR sur des photos bruitées** : c
 | Interface | Streamlit, Altair |
 | Base de données | PostgreSQL 16 (Docker) |
 | OCR | PyMuPDF, Tesseract |
-| IA | Google Gemini (sortie JSON structurée, modèles de secours) |
+| IA | Google Gemini (sortie JSON structurée, modèles de secours), embeddings Gemini + pgvector (RAG) |
 | Automatisation | n8n (Docker) |
 | Qualité | pytest, GitHub Actions |
 
@@ -131,6 +143,9 @@ Terminal 2 (interface) : `streamlit run frontend\app.py`
 | GET | `/documents/{id}/preview` | Aperçu PNG d'une page |
 | POST | `/documents/{id}/extract` | Relancer l'extraction |
 | POST | `/documents/retry-failed` | Relancer les extractions en échec (appelé par n8n) |
+| POST | `/chat` | Poser une question à l'assistant |
+| GET | `/chat/status` | Documents indexés pour l'assistant |
+| POST | `/chat/reindex` | Indexer les documents existants |
 | PATCH | `/documents/{id}/fields` | Corriger et valider les champs |
 | GET | `/documents/{id}/corrections` | Historique des corrections |
 | GET | `/documents/{id}/export` | Export CSV / JSON d'un document |
@@ -155,7 +170,7 @@ cd backend
 python -m pytest
 ```
 
-49 tests : catalogue, contrôles métier, classification, extraction et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+54 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
 
 ## Structure du projet
 
@@ -165,7 +180,7 @@ documind-ai/
 │   ├── app/
 │   │   ├── api/            routes : documents, catégories, statistiques
 │   │   ├── models/         tables : documents, corrections
-│   │   ├── services/       OCR, classification, extraction, appel à Gemini
+│   │   ├── services/       OCR, classification, extraction, assistant RAG, appel à Gemini
 │   │   ├── categories.py   catalogue des 16 catégories
 │   │   ├── db.py
 │   │   └── main.py
@@ -190,7 +205,8 @@ documind-ai/
 - Jeu de test fictif : à compléter par de vrais documents anonymisés.
 - OCR fragile sur les photos de mauvaise qualité (flou, angle, éclairage).
 - Dépendance au service Gemini (quotas, surcharges), atténuée par les modèles de secours et les mots-clés.
-- Pistes : détection des doublons, autres workflows n8n (relance automatique, rapport hebdomadaire), recherche dans les documents (RAG), déploiement Docker complet.
+- L'assistant lit les 6 extraits les plus proches de la question : excellent pour retrouver une information précise, moins adapté aux questions de type liste ou total (utiliser l'export par catégorie).
+- Pistes : détection des doublons, rapport hebdomadaire n8n, recherche hybride (mots-clés + vecteurs) pour l'assistant, déploiement Docker complet.
 
 ## Équipe
 
