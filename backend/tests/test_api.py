@@ -119,3 +119,12 @@ def test_relance_des_extractions_en_echec(client, make_pdf, fake_llm):
     assert client.get(f"/documents/{failed['id']}").json()["status"] == "extracted"
 
     assert client.post("/documents/retry-failed").json()["tried"] == 0   # plus rien a relancer
+
+
+def test_apercu_surligne_les_valeurs(client, make_pdf, fake_llm):
+    fake_llm(category="devis", fields=DEVIS_FIELDS)
+    doc = upload(client, make_pdf(DEVIS_LINES, "devis_surligne.pdf")).json()
+    response = client.get(f"/documents/{doc['id']}/preview", params={"highlight": "all"})
+    assert response.status_code == 200
+    assert set(response.headers["x-found-fields"].split(",")) == set(DEVIS_FIELDS)
+    assert response.headers["x-missing-fields"] == ""

@@ -104,21 +104,38 @@ def parse_int(text: str):
 
 # ---------- Aperçu du document original ----------
 @st.cache_data(ttl=600, show_spinner=False)
-def fetch_preview(doc_id: int, page: int):
-    response = requests.get(f"{API_URL}/documents/{doc_id}/preview", params={"page": page}, timeout=30)
-    return response.content if response.ok else None
+def fetch_preview(doc_id: int, page: int, highlight: str = "none", version: str = ""):
+    response = requests.get(f"{API_URL}/documents/{doc_id}/preview",
+                            params={"page": page, "highlight": highlight}, timeout=60)
+    if not response.ok:
+        return None, []
+    missing = [m for m in response.headers.get("X-Missing-Fields", "").split(",") if m]
+    return response.content, missing
 
 
 def render_preview(doc: dict, key: str) -> None:
     pages = doc.get("page_count") or 1
+    labels = FIELD_LABELS.get(doc.get("category"), {})
+    fields = doc.get("fields") or {}
+    filled = [name for name in labels if fields.get(name) not in (None, "")]
+    names = {"all": "Toutes les valeurs", "none": "Aucune", **labels}
+    hl_col, page_col = st.columns([3, 1]) if pages > 1 else (st.container(), None)
+    highlight = "none"
+    if filled:
+        highlight = hl_col.selectbox("Surligner sur le document", ["all", "none"] + filled,
+                                     format_func=names.get, key=f"{key}_{doc['id']}_hl")
     page = 1
-    if pages > 1:
-        page = st.number_input("Page", min_value=1, max_value=pages, value=1, key=f"{key}_{doc['id']}_page")
-    image = fetch_preview(doc["id"], page)
+    if page_col is not None:
+        page = page_col.number_input("Page", min_value=1, max_value=pages, value=1, key=f"{key}_{doc['id']}_page")
+    with st.spinner("Préparation de l'aperçu..."):
+        image, missing = fetch_preview(doc["id"], page, highlight, repr(sorted(fields.items())))
     if image:
         st.image(image, caption=f"Document original — page {page}/{pages}", width="stretch")
     else:
         st.caption("Aperçu indisponible pour ce document.")
+    if missing and highlight != "none":
+        st.caption(":material/search_off: Non localisé(s) sur cette page : "
+                   + ", ".join(labels.get(m, m) for m in missing) + " — à vérifier.")
 
 
 # ---------- Écran de vérification et de correction ----------
