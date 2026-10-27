@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models.correction import Correction
 from app.models.document import Document
-from app.services import rag
+from app.services import feedback, rag
 from app.categories import BY_KEY
 from app.services.locate import render_with_highlights
 from app.services.classifier import classify
@@ -66,12 +66,13 @@ class FieldsUpdate(BaseModel):
     validate_document: bool = False   # True = l'utilisateur a tout vérifié
 
 
-def _apply_extraction(doc: Document) -> None:
+def _apply_extraction(doc: Document, db: Session | None = None) -> None:
     """Lance (ou relance) l'extraction des champs et met le document à jour."""
     if doc.category not in SCHEMAS or not doc.extracted_text:
         doc.extraction_status = "none"
         return
-    result = extract_fields(doc.extracted_text, doc.category)
+    guidance = feedback.build_guidance(db, doc.category, exclude_id=doc.id)[0] if db is not None else ""
+    result = extract_fields(doc.extracted_text, doc.category, guidance)
     doc.fields = result["fields"] or None
     doc.field_checks = result["checks"] or None
     doc.extraction_status = result["method"]
@@ -138,7 +139,7 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
     )
 
     # 3. Extraction des champs selon la catégorie
-    _apply_extraction(doc)
+    _apply_extraction(doc, db)
     doc.processing_time_ms = (
         extraction["duration_ms"] + classification["duration_ms"] + (doc.extraction_time_ms or 0)
     )
@@ -198,7 +199,7 @@ def get_document(document_id: int, db: Session = Depends(get_db)):
 def rerun_extraction(document_id: int, db: Session = Depends(get_db)):
     """Relance l'extraction des champs (utile si l'IA était indisponible)."""
     doc = _get_or_404(db, document_id)
-    _apply_extraction(doc)
+    _apply_extraction(doc, db)
     db.commit()
     db.refresh(doc)
     return doc
@@ -296,7 +297,15 @@ def retry_failed_extractions(limit: int = 20, db: Session = Depends(get_db)):
     ).all()
     recovered, still_failed = [], []
     for doc in docs:
-        _apply_extraction(doc)
+        _apply_extraction(doc, db)
         (recovered if doc.status == "extracted" else still_failed).append(doc.id)
     db.commit()
     return {"tried": len(docs), "recovered": recovered, "still_failed": still_failed}
+
+
+@router.get("/learning/{category}")
+def learning_status(category: str, db: Session = Depends(get_db)):
+    """Ce que l'IA a appris des vérifications humaines pour cette catégorie."""
+    _, examples, corrections = feedback.build_guidance(db, category)
+    return {"category": category, "enabled": feedback.is_allowed(category),
+            "examples": examples, "corrections": corrections}

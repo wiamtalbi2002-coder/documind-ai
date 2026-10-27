@@ -1,0 +1,9 @@
+{
+  "modele": "gemini-flash-lite-latest",
+  "documents": 60,
+  "champs": 389,
+  "exactitude_sans_apprentissage": 0.977,
+  "exactitude_avec_apprentissage": 0.997,
+  "documents_ameliores": 8,
+  "documents_degrades": 0
+}
