@@ -43,7 +43,8 @@ def test_somme_calculee_sur_toute_la_base(client, make_pdf, fake_llm, monkeypatc
     fake_llm(category="devis", fields=DEVIS_FIELDS)
     upload(client, make_pdf(DEVIS_LINES, "devis_somme.pdf"))
     expected = sum(float(d["fields"]["montant_ttc"]) for d in client.get("/documents").json()
-                   if d["category"] == "devis" and d["fields"] and d["fields"].get("montant_ttc") is not None)
+                   if d["category"] == "devis" and d["fields"] and d["fields"].get("montant_ttc") is not None
+                   and d.get("duplicate_of") is None)
     script(monkeypatch, {"intent": "somme", "category": "devis", "amount_field": "montant_ttc"})
     body = client.post("/chat", json={"question": "Quel est le total TTC de tous les devis ?"}).json()
     assert body["mode"] == "sql" and body["intent"] == "somme"

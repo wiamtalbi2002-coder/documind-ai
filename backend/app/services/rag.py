@@ -164,7 +164,7 @@ def _fmt(x: float) -> str:
 
 
 def _matching_documents(db: Session, plan: QueryPlan) -> list[Document]:
-    query = select(Document).where(Document.extracted_text.isnot(None))
+    query = select(Document).where(Document.extracted_text.isnot(None), Document.duplicate_of.is_(None))
     if plan.category:
         query = query.where(Document.category == plan.category)
     if plan.search_text:

@@ -360,10 +360,15 @@ with tab_upload:
                 "Catégorie": CATEGORY_PLAIN.get(r.get("category"), r.get("category") or "—"),
                 "Confiance": (r.get("category_confidence") or 0) * 100,
                 "Contrôles": (f"{failed} en échec" if failed else "OK") if checks else "—",
-                "Statut": ("À vérifier — " if needs_review(r) else "") + STATUS_LABELS.get(r["status"], r["status"]),
+                "Statut": (f"Doublon de #{r['duplicate_of']} — " if r.get("duplicate_of")
+                           else "À vérifier — " if needs_review(r) else "") + STATUS_LABELS.get(r["status"], r["status"]),
             })
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
                      column_config={"Confiance": st.column_config.NumberColumn(format="%.0f %%")})
+        copies = [r for r in analysed if r.get("duplicate_of")]
+        if copies:
+            st.caption(f":material/content_copy: {len(copies)} doublon(s) : fichier(s) déjà importé(s), "
+                       "analyse réutilisée sans appel à l'IA.")
 
         if analysed:
             order = to_review + [d for d in analysed if d not in to_review]   # les documents à vérifier d'abord
@@ -380,6 +385,13 @@ with tab_upload:
     doc = st.session_state.get("upload_doc")
     if doc:
         st.success(f"Document #{doc['id']} analysé : {doc['filename']}", icon=":material/check_circle:")
+        if doc.get("duplicate_of"):
+            st.warning(f"Ce fichier a déjà été importé (document #{doc['duplicate_of']}) : l'analyse existante "
+                       "a été réutilisée sans nouvel appel à l'IA, et l'assistant l'ignore.", icon=":material/content_copy:")
+            if st.button("Supprimer ce doublon", icon=":material/delete:", key=f"del_dup_{doc['id']}"):
+                requests.delete(f"{API_URL}/documents/{doc['id']}", timeout=30)
+                st.session_state.pop("upload_doc", None)
+                st.rerun()
         render_classification(doc)
         st.subheader("Informations extraites")
         render_fields_editor(doc, key="upload")
@@ -396,6 +408,33 @@ with tab_history:
     if not docs:
         st.info("Aucun document traité pour l'instant", icon=":material/inbox:")
     else:
+        dups = [d for d in docs if d.get("duplicate_of")]
+        others = [d for d in docs if d["category"] == "autre" and d["status"] != "validated" and not d.get("duplicate_of")]
+        if dups or others:
+            tool1, tool2 = st.columns(2)
+            if dups:
+                tool1.warning(f"{len(dups)} doublon(s) détecté(s) : "
+                              + ", ".join(f"#{d['id']} = #{d['duplicate_of']}" for d in dups[:8]),
+                              icon=":material/content_copy:")
+                if tool1.button(f"Supprimer les doublons ({len(dups)})", icon=":material/delete:", key="hist_del_dups"):
+                    for d in dups:
+                        requests.delete(f"{API_URL}/documents/{d['id']}", timeout=30)
+                    st.session_state["hist_msg"] = f"{len(dups)} doublon(s) supprimé(s)"
+                    st.rerun()
+            if others:
+                tool2.info(f"{len(others)} document(s) classé(s) « Autre » : l'IA peut les reclasser "
+                           "parmi les 32 catégories.", icon=":material/category:")
+                if tool2.button("Reclasser les documents « Autre »", icon=":material/auto_awesome:", key="hist_reclassify"):
+                    with st.spinner("Reclassement en cours..."):
+                        report = requests.post(f"{API_URL}/documents/reclassify-others", params={"limit": 50}, timeout=900)
+                    if report.ok:
+                        for k in [k for k in st.session_state if k.startswith("hist_") and k.endswith("_doc")]:
+                            del st.session_state[k]
+                        st.session_state["hist_msg"] = f"{len(report.json()['changed'])} document(s) reclassé(s)"
+                        st.rerun()
+                    tool2.error(error_detail(report), icon=":material/error:")
+        if st.session_state.get("hist_msg"):
+            st.toast(st.session_state.pop("hist_msg"), icon=":material/check_circle:")
         df = pd.DataFrame(docs)
         df["status"] = df["status"].map(STATUS_LABELS).fillna(df["status"])
         df["category"] = df["category"].map(CATEGORY_PLAIN).fillna("—")
@@ -409,7 +448,7 @@ with tab_history:
         )
         st.dataframe(
             df[["id", "filename", "category", "category_confidence", "classification_method",
-                "extraction_method", "ocr_confidence", "status", "processing_time_ms", "created_at"]],
+                "extraction_method", "ocr_confidence", "status", "duplicate_of", "processing_time_ms", "created_at"]],
             hide_index=True,
             width="stretch",
             column_config={
@@ -421,6 +460,7 @@ with tab_history:
                 "extraction_method": "Lecture",
                 "ocr_confidence": st.column_config.NumberColumn("Confiance OCR", format="%.1f %%"),
                 "status": "Statut",
+                "duplicate_of": st.column_config.NumberColumn("Doublon de", format="#%d"),
                 "processing_time_ms": st.column_config.NumberColumn("Temps (s)", format="%.1f"),
                 "created_at": "Date",
             },

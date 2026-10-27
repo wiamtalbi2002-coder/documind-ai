@@ -36,6 +36,8 @@ class Document(Base):
 
     status: Mapped[str] = mapped_column(String(20), default="uploaded")
     processing_time_ms: Mapped[int | None] = mapped_column(Integer)  # temps total
+    file_hash: Mapped[str | None] = mapped_column(String(64), index=True)   # empreinte SHA-256 du fichier
+    duplicate_of: Mapped[int | None] = mapped_column(Integer)              # id de l'original si doublon
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

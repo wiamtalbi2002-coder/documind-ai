@@ -2,6 +2,7 @@ import csv
 import io
 import json
 import shutil
+import time
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -17,7 +18,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models.correction import Correction
 from app.models.document import Document
-from app.services import feedback, rag
+from app.services import duplicates, feedback, rag
 from app.categories import BY_KEY
 from app.services.locate import render_with_highlights
 from app.services.classifier import classify
@@ -58,6 +59,7 @@ class DocumentOut(BaseModel):
     processing_time_ms: int | None
     created_at: datetime
     extracted_text: str | None
+    duplicate_of: int | None = None
 
 
 class FieldsUpdate(BaseModel):
@@ -108,9 +110,23 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
         accepted = ", ".join(sorted(ALLOWED_EXTENSIONS))
         raise HTTPException(400, f"Format non supporté : {ext}. Formats acceptés : {accepted}")
 
+    start = time.perf_counter()
+    content = file.file.read()
     stored_path = UPLOAD_DIR / f"{uuid.uuid4().hex}{ext}"
-    with stored_path.open("wb") as f:
-        shutil.copyfileobj(file.file, f)
+    stored_path.write_bytes(content)
+    file_hash = duplicates.sha256_bytes(content)
+
+    # 0. Fichier déjà importé : on réutilise son analyse, sans appeler l'IA
+    original = duplicates.find_original(db, file_hash)
+    if original is not None:
+        doc = Document(filename=file.filename, file_path=str(stored_path), content_type=file.content_type,
+                       file_hash=file_hash)
+        duplicates.copy_analysis(original, doc)
+        doc.processing_time_ms = int((time.perf_counter() - start) * 1000)
+        db.add(doc)
+        db.commit()
+        db.refresh(doc)
+        return doc
 
     # 1. Lecture du texte (natif ou OCR)
     try:
@@ -126,6 +142,7 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
         filename=file.filename,
         file_path=str(stored_path),
         content_type=file.content_type,
+        file_hash=file_hash,
         page_count=extraction["page_count"],
         extracted_text=extraction["text"],
         extraction_method=extraction["method"],
@@ -187,6 +204,48 @@ def export_documents(
         media = "text/csv"
     return Response(content, media_type=f"{media}; charset=utf-8",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+
+
+@router.get("/duplicates")
+def list_duplicates(db: Session = Depends(get_db)):
+    """Doublons détectés : fichiers identiques à un document déjà importé."""
+    docs = db.scalars(select(Document).where(Document.duplicate_of.isnot(None)).order_by(Document.id)).all()
+    originals = {d.id: d.filename for d in db.scalars(
+        select(Document).where(Document.id.in_({d.duplicate_of for d in docs})))} if docs else {}
+    return [{"document_id": d.id, "filename": d.filename, "duplicate_of": d.duplicate_of,
+             "original_filename": originals.get(d.duplicate_of)} for d in docs]
+
+
+def _reclassify(db: Session, doc: Document) -> None:
+    """Refait la classification puis l'extraction ; les doublons du document suivent."""
+    classification = classify(doc.extracted_text or "")
+    doc.category = classification["category"]
+    doc.category_confidence = classification["confidence"]
+    doc.category_reason = classification["reason"]
+    doc.classification_method = classification["method"]
+    doc.classification_time_ms = classification["duration_ms"]
+    doc.fields, doc.field_checks = None, None
+    doc.status = "classified" if doc.extracted_text else "empty"
+    _apply_extraction(doc, db)
+    for copy in db.scalars(select(Document).where(Document.duplicate_of == doc.id)).all():
+        duplicates.copy_analysis(doc, copy)
+    db.commit()
+    db.refresh(doc)
+    _index_for_chat(db, doc)
+
+
+@router.post("/reclassify-others")
+def reclassify_others(limit: int = 20, db: Session = Depends(get_db)):
+    """Reclasse les documents « Autre » non validés (importés avant l'ajout des 32 catégories)."""
+    docs = db.scalars(select(Document).where(
+        Document.category == "autre", Document.status != "validated", Document.duplicate_of.is_(None),
+        Document.extracted_text.isnot(None)).order_by(Document.id).limit(limit)).all()
+    changed, unchanged = [], []
+    for doc in docs:
+        _reclassify(db, doc)
+        entry = {"document_id": doc.id, "filename": doc.filename, "category": doc.category}
+        (changed if doc.category != "autre" else unchanged).append(entry)
+    return {"tried": len(docs), "changed": changed, "unchanged": unchanged}
 
 
 @router.get("/{document_id}", response_model=DocumentOut)
@@ -309,3 +368,25 @@ def learning_status(category: str, db: Session = Depends(get_db)):
     _, examples, corrections = feedback.build_guidance(db, category)
     return {"category": category, "enabled": feedback.is_allowed(category),
             "examples": examples, "corrections": corrections}
+
+
+@router.post("/{document_id}/reclassify", response_model=DocumentOut)
+def reclassify_document(document_id: int, db: Session = Depends(get_db)):
+    """Refait la classification et l'extraction d'un document."""
+    doc = _get_or_404(db, document_id)
+    _reclassify(db, doc)
+    return doc
+
+
+@router.delete("/{document_id}", status_code=204)
+def delete_document(document_id: int, db: Session = Depends(get_db)):
+    """Supprime un document (et son fichier) ; si c'était un original, son premier doublon prend sa place."""
+    doc = _get_or_404(db, document_id)
+    path = Path(doc.file_path)
+    new_original = duplicates.promote_after_delete(db, doc.id)
+    db.delete(doc)
+    db.commit()
+    path.unlink(missing_ok=True)
+    if new_original is not None:
+        _index_for_chat(db, new_original)
+    return Response(status_code=204)
