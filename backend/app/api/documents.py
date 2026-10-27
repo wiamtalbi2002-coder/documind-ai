@@ -18,6 +18,8 @@ from app.db import get_db
 from app.models.correction import Correction
 from app.models.document import Document
 from app.services import rag
+from app.categories import BY_KEY
+from app.services.locate import render_with_highlights
 from app.services.classifier import classify
 from app.services.extractor import SCHEMAS, extract_fields, validate
 from app.services.text_extractor import IMAGE_EXTENSIONS, extract_text
@@ -272,18 +274,18 @@ def list_corrections(document_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{document_id}/preview")
-def preview_document(document_id: int, page: int = 1, db: Session = Depends(get_db)):
-    """Image PNG d'une page du document, affichée à côté des champs à vérifier."""
+def preview_document(document_id: int, page: int = 1, highlight: str = "none", db: Session = Depends(get_db)):
+    """Image PNG d'une page ; highlight = all, none ou un nom de champ à surligner."""
     doc = _get_or_404(db, document_id)
     path = Path(doc.file_path)
     if not path.exists():
         raise HTTPException(404, "Fichier original introuvable")
-    with pymupdf.open(path) as original:
-        count = original.page_count
-        current = original[min(max(page, 1), count) - 1]
-        zoom = min(110 / 72, 1000 / current.rect.width)  # 110 dpi, 1000 px de large au maximum
-        image = current.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom)).tobytes("png")
-    return Response(image, media_type="image/png", headers={"X-Page-Count": str(count)})
+    cat = BY_KEY.get(doc.category)
+    types = {f.name: f.type for f in cat.fields} if cat else {}
+    image, count, found, missing = render_with_highlights(
+        str(path), page, doc.fields or {}, types, native=doc.extraction_method == "native", selected=highlight)
+    return Response(image, media_type="image/png", headers={
+        "X-Page-Count": str(count), "X-Found-Fields": ",".join(found), "X-Missing-Fields": ",".join(missing)})
 
 
 @router.post("/retry-failed")
