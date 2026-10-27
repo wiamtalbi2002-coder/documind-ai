@@ -1,0 +1,422 @@
+[
+  {
+    "file": "acte_juridique_01.pdf",
+    "category": "acte_juridique",
+    "n": 6,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "acte_juridique_02.pdf",
+    "category": "acte_juridique",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "article_01.pdf",
+    "category": "article",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "article_02.pdf",
+    "category": "article",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "assurance_01.pdf",
+    "category": "assurance",
+    "n": 7,
+    "sans": 6,
+    "avec": 7
+  },
+  {
+    "file": "assurance_02.pdf",
+    "category": "assurance",
+    "n": 7,
+    "sans": 6,
+    "avec": 7
+  },
+  {
+    "file": "attestation_01.pdf",
+    "category": "attestation",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "attestation_02.pdf",
+    "category": "attestation",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "attestation_03.pdf",
+    "category": "attestation",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "attestation_04.pdf",
+    "category": "attestation",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "attestation_05.pdf",
+    "category": "attestation",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "billet_voyage_01.pdf",
+    "category": "billet_voyage",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "billet_voyage_02.pdf",
+    "category": "billet_voyage",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "bon_commande_01.pdf",
+    "category": "bon_commande",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "bon_commande_02.pdf",
+    "category": "bon_commande",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "bon_livraison_01.pdf",
+    "category": "bon_livraison",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "bon_livraison_02.pdf",
+    "category": "bon_livraison",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "carte_grise_01.pdf",
+    "category": "carte_grise",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "carte_grise_02.pdf",
+    "category": "carte_grise",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "compte_rendu_01.pdf",
+    "category": "compte_rendu",
+    "n": 5,
+    "sans": 4,
+    "avec": 5
+  },
+  {
+    "file": "compte_rendu_02.pdf",
+    "category": "compte_rendu",
+    "n": 5,
+    "sans": 4,
+    "avec": 5
+  },
+  {
+    "file": "contrat_01.pdf",
+    "category": "contrat",
+    "n": 7,
+    "sans": 6,
+    "avec": 7
+  },
+  {
+    "file": "contrat_02.pdf",
+    "category": "contrat",
+    "n": 7,
+    "sans": 6,
+    "avec": 7
+  },
+  {
+    "file": "courrier_01.pdf",
+    "category": "courrier",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "courrier_02.pdf",
+    "category": "courrier",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "cv_01.pdf",
+    "category": "cv",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "cv_02.pdf",
+    "category": "cv",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "devis_01.pdf",
+    "category": "devis",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "devis_02.pdf",
+    "category": "devis",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_01.pdf",
+    "category": "facture",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_02.pdf",
+    "category": "facture",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_03.pdf",
+    "category": "facture",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_04.pdf",
+    "category": "facture",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_05.pdf",
+    "category": "facture",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_06.pdf",
+    "category": "facture",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_service_01.pdf",
+    "category": "facture_service",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "facture_service_02.pdf",
+    "category": "facture_service",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "formulaire_01.pdf",
+    "category": "formulaire",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "formulaire_02.pdf",
+    "category": "formulaire",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "formulaire_03.pdf",
+    "category": "formulaire",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "formulaire_04.pdf",
+    "category": "formulaire",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "formulaire_05.pdf",
+    "category": "formulaire",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "note_frais_01.pdf",
+    "category": "note_frais",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "note_frais_02.pdf",
+    "category": "note_frais",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "notice_produit_01.pdf",
+    "category": "notice_produit",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "notice_produit_02.pdf",
+    "category": "notice_produit",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "ordre_mission_01.pdf",
+    "category": "ordre_mission",
+    "n": 7,
+    "sans": 7,
+    "avec": 7
+  },
+  {
+    "file": "ordre_mission_02.pdf",
+    "category": "ordre_mission",
+    "n": 7,
+    "sans": 7,
+    "avec": 7
+  },
+  {
+    "file": "planning_01.pdf",
+    "category": "planning",
+    "n": 4,
+    "sans": 3,
+    "avec": 4
+  },
+  {
+    "file": "planning_02.pdf",
+    "category": "planning",
+    "n": 4,
+    "sans": 4,
+    "avec": 4
+  },
+  {
+    "file": "quittance_loyer_01.pdf",
+    "category": "quittance_loyer",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "quittance_loyer_02.pdf",
+    "category": "quittance_loyer",
+    "n": 8,
+    "sans": 8,
+    "avec": 8
+  },
+  {
+    "file": "rapport_01.pdf",
+    "category": "rapport",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "rapport_02.pdf",
+    "category": "rapport",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "recu_01.pdf",
+    "category": "recu",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "recu_02.pdf",
+    "category": "recu",
+    "n": 6,
+    "sans": 6,
+    "avec": 6
+  },
+  {
+    "file": "releve_notes_01.pdf",
+    "category": "releve_notes",
+    "n": 7,
+    "sans": 7,
+    "avec": 7
+  },
+  {
+    "file": "releve_notes_02.pdf",
+    "category": "releve_notes",
+    "n": 7,
+    "sans": 6,
+    "avec": 7
+  },
+  {
+    "file": "support_cours_01.pdf",
+    "category": "support_cours",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  },
+  {
+    "file": "support_cours_02.pdf",
+    "category": "support_cours",
+    "n": 5,
+    "sans": 5,
+    "avec": 5
+  }
+]

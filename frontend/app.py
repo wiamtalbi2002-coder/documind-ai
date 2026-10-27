@@ -102,6 +102,12 @@ def parse_int(text: str):
     except ValueError:
         return text
 
+@st.cache_data(ttl=60, show_spinner=False)
+def fetch_learning(category: str):
+    response = requests.get(f"{API_URL}/documents/learning/{category}", timeout=10)
+    return response.json() if response.ok else None
+
+
 # ---------- Aperçu du document original ----------
 @st.cache_data(ttl=600, show_spinner=False)
 def fetch_preview(doc_id: int, page: int, highlight: str = "none", version: str = ""):
@@ -164,6 +170,12 @@ def render_fields_editor(doc: dict, key: str) -> None:
     if category in SENSITIVE:
         st.caption(":material/lock: Données sensibles : seules les informations nécessaires sont extraites "
                    "(numéros partiels, aucun diagnostic).")
+    learning = fetch_learning(category) if category not in SENSITIVE else None
+    if learning and (learning["examples"] or learning["corrections"]):
+        st.caption(f":material/school: Apprentissage : l'IA s'appuie sur {learning['examples']} document(s) "
+                   f"validé(s) et {learning['corrections']} correction(s) de ce type.")
+    elif learning:
+        st.caption(":material/school: Corrigez puis validez : l'IA s'en servira pour les prochains documents de ce type.")
     checks = doc.get("field_checks") or []
     flagged = {field: c["message"] for c in checks if not c["ok"] for field in c["fields"]}
     fields = doc.get("fields") or {}

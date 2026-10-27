@@ -18,6 +18,7 @@ Règles :
 Champs à extraire :
 {guide}
 
+{guidance}
 Texte du document entre les balises :
 <<<DEBUT>>>
 {text}
@@ -25,7 +26,7 @@ Texte du document entre les balises :
 """
 
 
-def extract_fields(text: str, category: str) -> dict:
+def extract_fields(text: str, category: str, guidance: str = "") -> dict:
     """Extrait les champs importants selon la catégorie du document (décrite dans le catalogue)."""
     start = time.perf_counter()
     result = {"category": category, "fields": {}, "checks": [], "missing": [], "method": "none", "error": ""}
@@ -38,7 +39,7 @@ def extract_fields(text: str, category: str) -> dict:
     cat = BY_KEY[category]
     guide = "\n".join(f"- {f.name} : {f.hint}" for f in cat.fields)
     try:
-        answer = generate_json(PROMPT.format(label=cat.label, guide=guide, text=text[:MAX_CHARS]), schema)
+        answer = generate_json(PROMPT.format(label=cat.label, guide=guide, guidance=guidance, text=text[:MAX_CHARS]), schema)
         fields = answer["data"].model_dump()
         result["fields"] = fields
         result["missing"] = [k for k, v in fields.items() if v in (None, "")]
