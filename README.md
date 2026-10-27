@@ -188,7 +188,7 @@ cd backend
 python -m pytest
 ```
 
-83 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+87 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
 
 ## Structure du projet
 
@@ -234,13 +234,20 @@ L'assistant analyse d'abord chaque question avec Gemini (sortie JSON imposée) e
 - **Mémoire de conversation** : les 6 derniers messages sont envoyés avec la question ; « Et son montant HT ? » est compris comme la suite de la question précédente.
 - L'interface indique pour chaque réponse si elle est *calculée sur toute la base* ou *rédigée par l'IA à partir des extraits cités*.
 
+## Doublons et reclassement
+
+- **Détection des doublons** : chaque fichier importé reçoit une empreinte SHA-256. Un fichier déjà connu n'est pas ré-analysé : l'analyse de l'original est réutilisée (aucun appel à l'IA, réponse instantanée) et le document est marqué « Doublon de #N ».
+- Les doublons sont **ignorés par l'assistant** (listes, comptages, sommes) et ne sont pas indexés.
+- Au démarrage, l'API repère les doublons déjà présents dans la base ; l'onglet Historique permet de les supprimer en un clic (si un original est supprimé, son premier doublon prend sa place).
+- **Reclassement** : les documents « Autre » importés avant l'ajout des 32 catégories peuvent être reclassés par l'IA (`POST /documents/reclassify-others`, ou `POST /documents/{id}/reclassify`).
+
 ## Limites et perspectives
 
 - Jeu de test fictif : à compléter par de vrais documents anonymisés.
 - OCR fragile sur les photos de mauvaise qualité (flou, angle, éclairage).
 - Dépendance au service Gemini (quotas, surcharges), atténuée par les modèles de secours et les mots-clés.
-- Les sommes et listes portent sur les valeurs extraites : un document importé deux fois est compté deux fois (d'où la piste « détection des doublons »).
-- Pistes : détection des doublons, rapport hebdomadaire n8n, déploiement Docker complet.
+- Seuls les fichiers strictement identiques sont reconnus comme doublons : une nouvelle photo ou un nouveau scan du même document est analysé comme un nouveau document.
+- Pistes : rapport hebdomadaire n8n, déploiement Docker complet.
 
 ## Équipe
 

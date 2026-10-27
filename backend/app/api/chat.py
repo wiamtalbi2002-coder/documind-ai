@@ -23,7 +23,8 @@ class Question(BaseModel):
 
 def _not_indexed():
     has_chunks = exists(select(DocumentChunk.id).where(DocumentChunk.document_id == Document.id))
-    return select(Document).where(Document.extracted_text.isnot(None), Document.extracted_text != "", ~has_chunks)
+    return select(Document).where(Document.extracted_text.isnot(None), Document.extracted_text != "", ~has_chunks,
+                                 Document.duplicate_of.is_(None))
 
 
 @router.post("")
@@ -38,7 +39,7 @@ def ask_question(payload: Question, db: Session = Depends(get_db)):
 @router.get("/status")
 def index_status(db: Session = Depends(get_db)):
     """Nombre de documents lisibles et nombre de documents indexés pour l'assistant."""
-    readable = db.scalar(select(func.count(Document.id)).where(Document.extracted_text.isnot(None),
+    readable = db.scalar(select(func.count(Document.id)).where(Document.duplicate_of.is_(None), Document.extracted_text.isnot(None),
                                                                Document.extracted_text != ""))
     indexed = db.scalar(select(func.count(func.distinct(DocumentChunk.document_id))))
     return {"documents": readable, "indexed": indexed}
@@ -47,7 +48,8 @@ def index_status(db: Session = Depends(get_db)):
 @router.post("/reindex")
 def reindex(limit: int = 50, force: bool = False, db: Session = Depends(get_db)):
     """Indexe les documents qui ne le sont pas encore (ou tous si force=true)."""
-    query = (select(Document).where(Document.extracted_text.isnot(None), Document.extracted_text != "")
+    query = (select(Document).where(Document.extracted_text.isnot(None), Document.extracted_text != "",
+                                Document.duplicate_of.is_(None))
              if force else _not_indexed())
     docs = db.scalars(query.order_by(Document.id).limit(limit)).all()
     indexed, failed = [], []

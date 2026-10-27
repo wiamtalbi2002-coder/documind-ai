@@ -5,6 +5,7 @@
 """
 import os
 import sys
+import uuid
 from pathlib import Path
 
 import psycopg
@@ -87,6 +88,7 @@ def make_pdf(tmp_path):
         for line in lines:
             page.insert_text((60, y), line, fontsize=12)
             y += 22
+        doc.set_metadata({"subject": uuid.uuid4().hex})   # fichier unique (sinon : doublon)
         doc.save(path)
         doc.close()
         return path
