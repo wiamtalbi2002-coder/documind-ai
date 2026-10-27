@@ -188,7 +188,7 @@ cd backend
 python -m pytest
 ```
 
-78 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+83 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
 
 ## Structure du projet
 
@@ -218,13 +218,29 @@ documind-ai/
 - Seuls des documents **fictifs ou anonymisés** sont envoyés à l'IA.
 - **Minimisation des données sensibles** : seuls les 4 derniers chiffres d'un compte bancaire et les 3 derniers caractères d'une pièce d'identité sont extraits ; aucun diagnostic médical n'est extrait.
 
+## Assistant v2 : routage des questions
+
+L'assistant analyse d'abord chaque question avec Gemini (sortie JSON imposée) et choisit la bonne stratégie :
+
+| Type de question | Exemple | Stratégie |
+|---|---|---|
+| Liste | « Quels documents concernent EMSI Marrakech ? » | requête SQL sur toute la base (texte, nom de fichier, champs extraits) |
+| Comptage | « Combien de devis avons-nous ? » | requête SQL, nombre exact |
+| Somme | « Quel est le total TTC des factures ? » | requête SQL sur le champ numérique, total + détail par document |
+| Question précise | « Quel est le montant TTC du devis de Sahara Informatique ? » | RAG hybride : vecteurs pgvector + recherche plein texte PostgreSQL (`to_tsvector('french')`), fusion par Reciprocal Rank Fusion, puis réponse rédigée par Gemini avec les sources |
+
+- **Réponses calculées** : listes, comptages et sommes ne passent pas par l'IA générative, donc aucun risque d'invention et aucun document oublié.
+- **Recherche hybride** : les vecteurs trouvent le sens, la recherche plein texte trouve les noms propres et références exactes (« Zanzibar », « DV-2026-418 »).
+- **Mémoire de conversation** : les 6 derniers messages sont envoyés avec la question ; « Et son montant HT ? » est compris comme la suite de la question précédente.
+- L'interface indique pour chaque réponse si elle est *calculée sur toute la base* ou *rédigée par l'IA à partir des extraits cités*.
+
 ## Limites et perspectives
 
 - Jeu de test fictif : à compléter par de vrais documents anonymisés.
 - OCR fragile sur les photos de mauvaise qualité (flou, angle, éclairage).
 - Dépendance au service Gemini (quotas, surcharges), atténuée par les modèles de secours et les mots-clés.
-- L'assistant lit les 6 extraits les plus proches de la question : excellent pour retrouver une information précise, moins adapté aux questions de type liste ou total (utiliser l'export par catégorie).
-- Pistes : détection des doublons, rapport hebdomadaire n8n, recherche hybride (mots-clés + vecteurs) pour l'assistant, déploiement Docker complet.
+- Les sommes et listes portent sur les valeurs extraites : un document importé deux fois est compté deux fois (d'où la piste « détection des doublons »).
+- Pistes : détection des doublons, rapport hebdomadaire n8n, déploiement Docker complet.
 
 ## Équipe
 
