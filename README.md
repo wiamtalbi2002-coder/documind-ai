@@ -28,6 +28,9 @@ DocuMind AI lit un document (PDF, scan ou photo), reconnaît son type parmi **32
 - **Tableau de bord** : volumes, temps de traitement, taux de secours, taux de correction
 - **Automatisation n8n** : formulaire de dépôt et tri automatique des documents à vérifier
 - **Assistant documentaire (RAG)** : questions en langage naturel sur l'ensemble des documents, réponses avec sources
+- **Import en lot** : plusieurs fichiers d'un coup, récapitulatif, documents à vérifier en premier
+- **Surlignage des valeurs** sur l'aperçu du document (PDF natif ou OCR), avec alerte si une valeur n'est pas retrouvée
+- **Apprentissage par les corrections** : les documents validés guident les extractions suivantes (few-shot)
 
 ## Architecture
 
@@ -90,6 +93,16 @@ Les erreurs restantes viennent surtout de l'**OCR sur des photos bruitées** : c
 
 > Les documents de test sont générés par l'équipe : ces scores ne garantissent pas les mêmes résultats sur de vrais documents.
 
+### Apprentissage par les corrections — 60 documents, 389 champs
+
+Les documents validés par un utilisateur servent d'exemples, et ses corrections de conventions, pour les documents suivants du même type (*few-shot learning*, sans réentraînement ; désactivé pour les catégories sensibles). Mesure « leave-one-out » (`evaluation/evaluate_feedback.py`) :
+
+| | Sans apprentissage | Avec apprentissage |
+|---|---|---|
+| Champs corrects | 97,7 % | **99,7 %** |
+| Erreurs | 9 | **1** |
+| Documents améliorés / dégradés | — | **8 / 0** |
+
 ## Assistant documentaire (RAG)
 
 L'onglet **Assistant** répond en langage naturel aux questions sur l'ensemble des documents, en citant ses sources.
@@ -144,12 +157,13 @@ Terminal 2 (interface) : `streamlit run frontend\app.py`
 | POST | `/documents` | Importer et analyser un document |
 | GET | `/documents` | Historique |
 | GET | `/documents/{id}` | Détail d'un document |
-| GET | `/documents/{id}/preview` | Aperçu PNG d'une page |
+| GET | `/documents/{id}/preview` | Aperçu PNG d'une page, avec surlignage des valeurs (`highlight`) |
 | POST | `/documents/{id}/extract` | Relancer l'extraction |
 | POST | `/documents/retry-failed` | Relancer les extractions en échec (appelé par n8n) |
 | POST | `/chat` | Poser une question à l'assistant |
 | GET | `/chat/status` | Documents indexés pour l'assistant |
 | POST | `/chat/reindex` | Indexer les documents existants |
+| GET | `/documents/learning/{categorie}` | Ce que l'IA a appris des corrections |
 | PATCH | `/documents/{id}/fields` | Corriger et valider les champs |
 | GET | `/documents/{id}/corrections` | Historique des corrections |
 | GET | `/documents/{id}/export` | Export CSV / JSON d'un document |
@@ -174,7 +188,7 @@ cd backend
 python -m pytest
 ```
 
-73 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+78 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
 
 ## Structure du projet
 
