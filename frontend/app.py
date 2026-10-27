@@ -295,22 +295,87 @@ tab_upload, tab_history, tab_export, tab_dashboard, tab_chat = st.tabs(
 with tab_upload:
     render_hero()
     st.header("Importer un document")
-    uploaded = st.file_uploader("Déposez un PDF ou une image (scan, photo)", type=ACCEPTED_TYPES)
+    uploaded_files = st.file_uploader("Déposez un ou plusieurs PDF ou images (scan, photo)", type=ACCEPTED_TYPES,
+                                      accept_multiple_files=True)
+    count = len(uploaded_files or [])
+    label = "Analyser le document" if count <= 1 else f"Analyser les {count} documents"
 
-    if uploaded and st.button("Analyser le document", type="primary", icon=":material/auto_awesome:"):
+    if uploaded_files and st.button(label, type="primary", icon=":material/auto_awesome:"):
         scan = st.empty()
         scan.markdown(SCAN_HTML, unsafe_allow_html=True)
-        response = requests.post(
-            f"{API_URL}/documents",
-            files={"file": (uploaded.name, uploaded.getvalue(), uploaded.type)},
-            timeout=300,
-        )
+        progress = st.progress(0.0, text="Analyse en cours...")
+        results = []
+        for i, file in enumerate(uploaded_files, 1):
+            progress.progress((i - 1) / count, text=f"Analyse de {file.name} ({i}/{count})...")
+            try:
+                response = requests.post(f"{API_URL}/documents",
+                                         files={"file": (file.name, file.getvalue(), file.type)}, timeout=300)
+            except requests.RequestException as exc:
+                results.append({"filename": file.name, "error": str(exc)})
+                continue
+            if response.status_code == 201:
+                results.append(response.json())
+            else:
+                results.append({"filename": file.name, "error": error_detail(response)})
+        progress.empty()
         scan.empty()
-        if response.status_code == 201:
-            st.session_state["upload_doc"] = response.json()
+        if count == 1:
+            st.session_state.pop("batch_results", None)
+            if "id" in results[0]:
+                st.session_state["upload_doc"] = results[0]
+            else:
+                st.session_state.pop("upload_doc", None)
+                st.error(results[0]["error"], icon=":material/error:")
         else:
             st.session_state.pop("upload_doc", None)
-            st.error(error_detail(response), icon=":material/error:")
+            st.session_state["batch_results"] = results
+
+    batch = st.session_state.get("batch_results")
+    if batch:
+        analysed = [r for r in batch if "id" in r]
+
+        def needs_review(d):
+            failed = any(not c["ok"] for c in (d.get("field_checks") or []))
+            return failed or d.get("status") in ("extraction_failed", "empty") or (d.get("category_confidence") or 0) < 0.7
+
+        to_review = [d for d in analysed if needs_review(d)]
+        times = [d["processing_time_ms"] / 1000 for d in analysed if d.get("processing_time_ms")]
+        st.success(f"Lot terminé : {len(analysed)} document(s) analysé(s) sur {len(batch)}", icon=":material/task_alt:")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric(":material/description: Documents", len(batch))
+        m2.metric(":material/check_circle: Analysés", len(analysed))
+        m3.metric(":material/warning: À vérifier", len(to_review))
+        m4.metric(":material/timer: Temps moyen", f"{sum(times) / len(times):.1f} s" if times else "—")
+
+        rows = []
+        for r in batch:
+            if "id" not in r:
+                rows.append({"N°": None, "Fichier": r["filename"], "Catégorie": "—", "Confiance": None,
+                             "Contrôles": "—", "Statut": f"Erreur : {r['error'][:80]}"})
+                continue
+            checks = r.get("field_checks") or []
+            failed = sum(not c["ok"] for c in checks)
+            rows.append({
+                "N°": r["id"], "Fichier": r["filename"],
+                "Catégorie": CATEGORY_PLAIN.get(r.get("category"), r.get("category") or "—"),
+                "Confiance": (r.get("category_confidence") or 0) * 100,
+                "Contrôles": (f"{failed} en échec" if failed else "OK") if checks else "—",
+                "Statut": ("À vérifier — " if needs_review(r) else "") + STATUS_LABELS.get(r["status"], r["status"]),
+            })
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                     column_config={"Confiance": st.column_config.NumberColumn(format="%.0f %%")})
+
+        if analysed:
+            order = to_review + [d for d in analysed if d not in to_review]   # les documents à vérifier d'abord
+            chosen_id = st.selectbox(
+                "Vérifier un document du lot", [d["id"] for d in order],
+                format_func=lambda i: next(f"#{d['id']} — {d['filename']}" + (" ⚠" if d in to_review else "")
+                                           for d in order if d["id"] == i),
+                key="batch_choice")
+            key = f"batch_{chosen_id}"
+            chosen = st.session_state.get(f"{key}_doc") or next(d for d in analysed if d["id"] == chosen_id)
+            render_classification(chosen)
+            render_fields_editor(chosen, key=key)
 
     doc = st.session_state.get("upload_doc")
     if doc:
