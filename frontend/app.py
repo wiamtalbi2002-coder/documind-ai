@@ -475,6 +475,10 @@ def render_message(message: dict) -> None:
     avatar = ":material/person:" if message["role"] == "user" else ":material/smart_toy:"
     with st.chat_message(message["role"], avatar=avatar):
         st.markdown(message["content"].replace("$", "\\$"))
+        if message.get("mode") == "sql":
+            st.caption(":material/database: Réponse calculée sur toute la base de données")
+        elif message.get("mode") == "rag":
+            st.caption(":material/auto_awesome: Réponse rédigée par l'IA à partir des extraits cités")
         if message.get("sources"):
             with st.expander(f"Sources ({len(message['sources'])})", icon=":material/description:"):
                 for source in message["sources"]:
@@ -507,14 +511,16 @@ with tab_chat:
     for message in history:
         render_message(message)
 
-    question = st.chat_input("Ex. : Quel est le montant TTC du devis de Sahara Informatique ?")
+    question = st.chat_input("Ex. : Quel est le total TTC des factures ? Quels documents concernent EMSI Marrakech ?")
     if question:
         history.append({"role": "user", "content": question})
         with st.spinner("Recherche dans les documents..."):
-            response = requests.post(f"{API_URL}/chat", json={"question": question}, timeout=120)
+            past = [{"role": m["role"], "content": m["content"]} for m in history[:-1]][-6:]
+            response = requests.post(f"{API_URL}/chat", json={"question": question, "history": past}, timeout=120)
         if response.ok:
             body = response.json()
-            history.append({"role": "assistant", "content": body["answer"], "sources": body["sources"]})
+            history.append({"role": "assistant", "content": body["answer"], "sources": body["sources"],
+                            "mode": body.get("mode")})
         else:
             history.append({"role": "assistant", "content": f"⚠️ {error_detail(response)}"})
         st.rerun()

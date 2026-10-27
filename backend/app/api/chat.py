@@ -11,8 +11,14 @@ from app.services import rag
 router = APIRouter(prefix="/chat", tags=["assistant"])
 
 
+class Message(BaseModel):
+    role: str = Field(pattern="^(user|assistant)$")
+    content: str = Field(max_length=4000)
+
+
 class Question(BaseModel):
     question: str = Field(min_length=2, max_length=500)
+    history: list[Message] = Field(default_factory=list, max_length=12)   # derniers échanges
 
 
 def _not_indexed():
@@ -24,7 +30,7 @@ def _not_indexed():
 def ask_question(payload: Question, db: Session = Depends(get_db)):
     """Répond à une question sur les documents, en citant les documents utilisés."""
     try:
-        return rag.ask(db, payload.question)
+        return rag.ask(db, payload.question, [m.model_dump() for m in payload.history])
     except Exception as exc:
         raise HTTPException(503, f"Assistant indisponible : {str(exc)[:200]}")
 
