@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from fastapi.responses import Response
 import pymupdf
 from pydantic import BaseModel, ConfigDict
@@ -18,6 +18,8 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models.correction import Correction
 from app.models.document import Document
+from app.models.user import User
+from app.security import any_user, audit, can_edit, can_upload, get_document_for, require_roles, visible
 from app.services import duplicates, feedback, rag
 from app.categories import BY_KEY
 from app.services.locate import render_with_highlights
@@ -60,6 +62,7 @@ class DocumentOut(BaseModel):
     created_at: datetime
     extracted_text: str | None
     duplicate_of: int | None = None
+    owner_id: int | None = None
 
 
 class FieldsUpdate(BaseModel):
@@ -95,15 +98,9 @@ def _index_for_chat(db: Session, doc: Document) -> None:
         db.rollback()
 
 
-def _get_or_404(db: Session, document_id: int) -> Document:
-    doc = db.get(Document, document_id)
-    if doc is None:
-        raise HTTPException(404, "Document introuvable")
-    return doc
-
-
 @router.post("", response_model=DocumentOut, status_code=201)
-def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db)):
+def upload_document(request: Request, file: UploadFile = File(...), user: User = Depends(can_upload),
+                    db: Session = Depends(get_db)):
     """Importe un document : lecture du texte, classification, puis extraction des champs."""
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
@@ -117,13 +114,15 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
     file_hash = duplicates.sha256_bytes(content)
 
     # 0. Fichier déjà importé : on réutilise son analyse, sans appeler l'IA
-    original = duplicates.find_original(db, file_hash)
+    original = duplicates.find_original(db, file_hash, owner_id=user.id)
     if original is not None:
         doc = Document(filename=file.filename, file_path=str(stored_path), content_type=file.content_type,
-                       file_hash=file_hash)
+                       file_hash=file_hash, owner_id=user.id)
         duplicates.copy_analysis(original, doc)
         doc.processing_time_ms = int((time.perf_counter() - start) * 1000)
         db.add(doc)
+        db.flush()
+        audit(db, user, "import", doc.id, {"fichier": file.filename, "doublon_de": original.id}, request)
         db.commit()
         db.refresh(doc)
         return doc
@@ -143,6 +142,7 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
         file_path=str(stored_path),
         content_type=file.content_type,
         file_hash=file_hash,
+        owner_id=user.id,
         page_count=extraction["page_count"],
         extracted_text=extraction["text"],
         extraction_method=extraction["method"],
@@ -162,6 +162,8 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
     )
 
     db.add(doc)
+    db.flush()
+    audit(db, user, "import", doc.id, {"fichier": file.filename, "categorie": doc.category}, request)
     db.commit()
     db.refresh(doc)
     _index_for_chat(db, doc)
@@ -169,22 +171,23 @@ def upload_document(file: UploadFile = File(...), db: Session = Depends(get_db))
 
 
 @router.get("", response_model=list[DocumentOut])
-def list_documents(db: Session = Depends(get_db)):
-    """Historique des documents traités, du plus récent au plus ancien."""
-    return db.scalars(select(Document).order_by(Document.created_at.desc())).all()
+def list_documents(user: User = Depends(any_user), db: Session = Depends(get_db)):
+    """Historique des documents traités (les siens, ou tous pour l'administrateur et le lecteur)."""
+    return db.scalars(visible(select(Document), user).order_by(Document.created_at.desc())).all()
 
 
 @router.get("/export")
 def export_documents(
     category: str,
     format: Literal["csv", "json"] = "csv",
+    user: User = Depends(any_user),
     db: Session = Depends(get_db),
 ):
     """Exporte les champs de tous les documents d'une catégorie (un document par ligne)."""
     if category not in SCHEMAS:
         raise HTTPException(400, f"Catégorie sans champs à exporter : {category}")
     docs = db.scalars(
-        select(Document).where(Document.category == category).order_by(Document.id)
+        visible(select(Document).where(Document.category == category), user).order_by(Document.id)
     ).all()
     columns = list(SCHEMAS[category].model_fields)
     rows = [
@@ -207,9 +210,10 @@ def export_documents(
 
 
 @router.get("/duplicates")
-def list_duplicates(db: Session = Depends(get_db)):
+def list_duplicates(user: User = Depends(any_user), db: Session = Depends(get_db)):
     """Doublons détectés : fichiers identiques à un document déjà importé."""
-    docs = db.scalars(select(Document).where(Document.duplicate_of.isnot(None)).order_by(Document.id)).all()
+    docs = db.scalars(visible(select(Document).where(Document.duplicate_of.isnot(None)), user)
+                      .order_by(Document.id)).all()
     originals = {d.id: d.filename for d in db.scalars(
         select(Document).where(Document.id.in_({d.duplicate_of for d in docs})))} if docs else {}
     return [{"document_id": d.id, "filename": d.filename, "duplicate_of": d.duplicate_of,
@@ -235,11 +239,11 @@ def _reclassify(db: Session, doc: Document) -> None:
 
 
 @router.post("/reclassify-others")
-def reclassify_others(limit: int = 20, db: Session = Depends(get_db)):
+def reclassify_others(limit: int = 20, user: User = Depends(can_edit), db: Session = Depends(get_db)):
     """Reclasse les documents « Autre » non validés (importés avant l'ajout des 32 catégories)."""
-    docs = db.scalars(select(Document).where(
+    docs = db.scalars(visible(select(Document).where(
         Document.category == "autre", Document.status != "validated", Document.duplicate_of.is_(None),
-        Document.extracted_text.isnot(None)).order_by(Document.id).limit(limit)).all()
+        Document.extracted_text.isnot(None)), user).order_by(Document.id).limit(limit)).all()
     changed, unchanged = [], []
     for doc in docs:
         _reclassify(db, doc)
@@ -249,15 +253,15 @@ def reclassify_others(limit: int = 20, db: Session = Depends(get_db)):
 
 
 @router.get("/{document_id}", response_model=DocumentOut)
-def get_document(document_id: int, db: Session = Depends(get_db)):
+def get_document(document_id: int, user: User = Depends(any_user), db: Session = Depends(get_db)):
     """Renvoie un document par son identifiant."""
-    return _get_or_404(db, document_id)
+    return get_document_for(db, document_id, user)
 
 
 @router.post("/{document_id}/extract", response_model=DocumentOut)
-def rerun_extraction(document_id: int, db: Session = Depends(get_db)):
+def rerun_extraction(document_id: int, user: User = Depends(can_edit), db: Session = Depends(get_db)):
     """Relance l'extraction des champs (utile si l'IA était indisponible)."""
-    doc = _get_or_404(db, document_id)
+    doc = get_document_for(db, document_id, user)
     _apply_extraction(doc, db)
     db.commit()
     db.refresh(doc)
@@ -265,9 +269,10 @@ def rerun_extraction(document_id: int, db: Session = Depends(get_db)):
 
 
 @router.patch("/{document_id}/fields", response_model=DocumentOut)
-def update_fields(document_id: int, payload: FieldsUpdate, db: Session = Depends(get_db)):
+def update_fields(document_id: int, payload: FieldsUpdate, request: Request, user: User = Depends(can_edit),
+                  db: Session = Depends(get_db)):
     """Enregistre les corrections de l'utilisateur, refait les contrôles métier et valide si demandé."""
-    doc = _get_or_404(db, document_id)
+    doc = get_document_for(db, document_id, user)
     if doc.category not in SCHEMAS:
         raise HTTPException(400, "Ce type de document n'a pas de champs à corriger")
 
@@ -300,15 +305,19 @@ def update_fields(document_id: int, payload: FieldsUpdate, db: Session = Depends
         doc.status = "validated"
     elif changes:
         doc.status = "extracted"               # modifié après coup : il faudra le revalider
+    if changes or payload.validate_document:
+        audit(db, user, "validation" if payload.validate_document else "correction", doc.id,
+              {"champs_corriges": [name for name, _, _ in changes]}, request)
     db.commit()
     db.refresh(doc)
     return doc
 
 
 @router.get("/{document_id}/export")
-def export_document(document_id: int, format: Literal["csv", "json"] = "json", db: Session = Depends(get_db)):
+def export_document(document_id: int, format: Literal["csv", "json"] = "json", user: User = Depends(any_user),
+                    db: Session = Depends(get_db)):
     """Exporte les champs d'un document en JSON ou en CSV."""
-    doc = _get_or_404(db, document_id)
+    doc = get_document_for(db, document_id, user)
     data = {"id": doc.id, "fichier": doc.filename, "categorie": doc.category, "statut": doc.status,
             **(doc.fields or {})}
     stem = Path(doc.filename).stem
@@ -325,18 +334,19 @@ def export_document(document_id: int, format: Literal["csv", "json"] = "json", d
 
 
 @router.get("/{document_id}/corrections")
-def list_corrections(document_id: int, db: Session = Depends(get_db)):
+def list_corrections(document_id: int, user: User = Depends(any_user), db: Session = Depends(get_db)):
     """Historique des corrections faites sur un document."""
-    _get_or_404(db, document_id)
+    get_document_for(db, document_id, user)
     rows = db.scalars(select(Correction).where(Correction.document_id == document_id).order_by(Correction.id)).all()
     return [{"field": c.field, "old_value": c.old_value, "new_value": c.new_value, "created_at": c.created_at}
             for c in rows]
 
 
 @router.get("/{document_id}/preview")
-def preview_document(document_id: int, page: int = 1, highlight: str = "none", db: Session = Depends(get_db)):
+def preview_document(document_id: int, page: int = 1, highlight: str = "none", user: User = Depends(any_user),
+                     db: Session = Depends(get_db)):
     """Image PNG d'une page ; highlight = all, none ou un nom de champ à surligner."""
-    doc = _get_or_404(db, document_id)
+    doc = get_document_for(db, document_id, user)
     path = Path(doc.file_path)
     if not path.exists():
         raise HTTPException(404, "Fichier original introuvable")
@@ -349,7 +359,8 @@ def preview_document(document_id: int, page: int = 1, highlight: str = "none", d
 
 
 @router.post("/retry-failed")
-def retry_failed_extractions(limit: int = 20, db: Session = Depends(get_db)):
+def retry_failed_extractions(limit: int = 20, _: User = Depends(require_roles("admin", "service")),
+                             db: Session = Depends(get_db)):
     """Relance l'extraction des documents en échec (appelé toutes les heures par n8n)."""
     docs = db.scalars(
         select(Document).where(Document.status == "extraction_failed").order_by(Document.id).limit(limit)
@@ -363,7 +374,7 @@ def retry_failed_extractions(limit: int = 20, db: Session = Depends(get_db)):
 
 
 @router.get("/learning/{category}")
-def learning_status(category: str, db: Session = Depends(get_db)):
+def learning_status(category: str, _: User = Depends(any_user), db: Session = Depends(get_db)):
     """Ce que l'IA a appris des vérifications humaines pour cette catégorie."""
     _, examples, corrections = feedback.build_guidance(db, category)
     return {"category": category, "enabled": feedback.is_allowed(category),
@@ -371,19 +382,21 @@ def learning_status(category: str, db: Session = Depends(get_db)):
 
 
 @router.post("/{document_id}/reclassify", response_model=DocumentOut)
-def reclassify_document(document_id: int, db: Session = Depends(get_db)):
+def reclassify_document(document_id: int, user: User = Depends(can_edit), db: Session = Depends(get_db)):
     """Refait la classification et l'extraction d'un document."""
-    doc = _get_or_404(db, document_id)
+    doc = get_document_for(db, document_id, user)
     _reclassify(db, doc)
     return doc
 
 
 @router.delete("/{document_id}", status_code=204)
-def delete_document(document_id: int, db: Session = Depends(get_db)):
+def delete_document(document_id: int, request: Request, user: User = Depends(can_edit),
+                    db: Session = Depends(get_db)):
     """Supprime un document (et son fichier) ; si c'était un original, son premier doublon prend sa place."""
-    doc = _get_or_404(db, document_id)
+    doc = get_document_for(db, document_id, user)
     path = Path(doc.file_path)
     new_original = duplicates.promote_after_delete(db, doc.id)
+    audit(db, user, "suppression", doc.id, {"fichier": doc.filename}, request)
     db.delete(doc)
     db.commit()
     path.unlink(missing_ok=True)

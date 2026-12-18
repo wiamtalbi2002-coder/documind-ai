@@ -35,9 +35,12 @@ def sha256_file(path: str | Path) -> str | None:
     return digest.hexdigest()
 
 
-def find_original(db: Session, file_hash: str, exclude_id: int | None = None) -> Document | None:
-    """Le plus ancien document (non doublon) ayant la même empreinte."""
-    query = select(Document).where(Document.file_hash == file_hash, Document.duplicate_of.is_(None))
+def find_original(db: Session, file_hash: str, exclude_id: int | None = None,
+                  owner_id: int | None = None) -> Document | None:
+    """Le plus ancien document (non doublon) ayant la même empreinte, chez le même propriétaire
+    (un utilisateur n'apprend jamais qu'un autre a importé le même fichier)."""
+    query = select(Document).where(Document.file_hash == file_hash, Document.duplicate_of.is_(None),
+                                   Document.owner_id.is_(None) if owner_id is None else Document.owner_id == owner_id)
     if exclude_id is not None:
         query = query.where(Document.id != exclude_id)
     return db.scalars(query.order_by(Document.id).limit(1)).first()
@@ -63,7 +66,7 @@ def backfill(db: Session) -> int:
     found = 0
     first_by_hash = {}
     for doc in db.scalars(select(Document).where(Document.file_hash.isnot(None)).order_by(Document.id)).all():
-        original_id = first_by_hash.setdefault(doc.file_hash, doc.id)
+        original_id = first_by_hash.setdefault((doc.owner_id, doc.file_hash), doc.id)
         if original_id != doc.id and doc.duplicate_of is None:
             doc.duplicate_of = original_id
             drop_chunks(db, doc.id)

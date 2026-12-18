@@ -30,6 +30,8 @@
       "parameters": {
         "method": "POST",
         "url": "http://host.docker.internal:8000/documents",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -52,7 +54,13 @@
         0
       ],
       "id": "b12b39d7-6632-40ae-bdd3-fa540072be84",
-      "name": "HTTP Request"
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "documindApiKey",
+          "name": "DocuMind API (X-API-Key)"
+        }
+      }
     },
     {
       "parameters": {
