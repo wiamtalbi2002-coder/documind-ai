@@ -47,6 +47,10 @@ code .env
 Dans `.env`, remplacez :
 - `GEMINI_API_KEY` par **votre propre clé**, créée gratuitement sur https://aistudio.google.com/apikey
 - `TESSERACT_CMD` par le chemin de Tesseract s'il est différent de `C:\Program Files\Tesseract-OCR\tesseract.exe`
+- `JWT_SECRET` par un secret aléatoire (il signe les jetons de connexion). Pour le générer :
+  `python -c "import secrets; print(secrets.token_urlsafe(48))"`
+
+Au premier lancement de l'interface, créez le **compte administrateur** ; les autres comptes se créent ensuite dans l'onglet **Administration**.
 
 Règles de sécurité :
 - ne **jamais** publier sa clé (pas de commit du `.env`, pas de capture d'écran) ;

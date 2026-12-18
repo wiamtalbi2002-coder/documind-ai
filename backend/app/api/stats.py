@@ -8,6 +8,8 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models.correction import Correction
 from app.models.document import Document
+from app.models.user import User
+from app.security import any_user, visible
 
 router = APIRouter(prefix="/stats", tags=["stats"])
 
@@ -23,10 +25,11 @@ def _median(values):
 
 
 @router.get("")
-def get_stats(db: Session = Depends(get_db)):
-    """Indicateurs d'utilisation calculés à partir de la base de données."""
-    docs = db.scalars(select(Document)).all()
-    corrections = db.scalars(select(Correction)).all()
+def get_stats(user: User = Depends(any_user), db: Session = Depends(get_db)):
+    """Indicateurs d'utilisation calculés sur les documents visibles par l'utilisateur."""
+    docs = db.scalars(visible(select(Document), user)).all()
+    corrections = db.scalars(visible(select(Correction).join(Document, Document.id == Correction.document_id),
+                                     user)).all()
     total = len(docs)
     if total == 0:
         return {"total_documents": 0}

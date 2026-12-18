@@ -142,6 +142,8 @@ docker compose up -d
 Terminal 1 (API) : `cd backend` puis `uvicorn app.main:app --reload --host 0.0.0.0`
 Terminal 2 (interface) : `streamlit run frontend\app.py`
 
+Au premier lancement, l'interface propose de **créer le compte administrateur** ; les documents déjà importés lui sont attribués. Ajoutez `JWT_SECRET` dans `.env` (voir [Authentification](#authentification-et-rôles)).
+
 | Service | Adresse |
 |---|---|
 | Interface | http://localhost:8501 |
@@ -150,10 +152,19 @@ Terminal 2 (interface) : `streamlit run frontend\app.py`
 
 ## Routes de l'API
 
+Toutes les routes demandent un jeton (`Authorization: Bearer ...`) ou une clé d'API (`X-API-Key`), sauf `/health`, `/categories` et les routes de connexion.
+
 | Méthode | Route | Rôle |
 |---|---|---|
 | GET | `/health` | État de l'API |
 | GET | `/categories` | Catalogue des catégories et de leurs champs |
+| GET / POST | `/auth/setup-status`, `/auth/setup` | Premier lancement : création du compte administrateur |
+| POST | `/auth/token` | Connexion (identifiant + mot de passe) → jeton JWT |
+| GET | `/auth/me` | Compte connecté |
+| POST | `/auth/password` | Changer son mot de passe |
+| GET / POST / PATCH | `/users`, `/users/{id}` | Gestion des comptes (administrateur) |
+| POST | `/users/{id}/api-key` | Clé d'API d'un compte de service (n8n) |
+| GET | `/audit` | Journal d'audit (administrateur) |
 | POST | `/documents` | Importer et analyser un document |
 | GET | `/documents` | Historique |
 | GET | `/documents/{id}` | Détail d'un document |
@@ -181,6 +192,8 @@ Deux workflows, à importer dans n8n depuis le dossier `n8n/` :
 
 Le premier montre une interaction avec l'utilisateur, le second une tâche planifiée sans intervention humaine.
 
+Les deux nœuds HTTP s'authentifient avec un identifiant n8n de type **Header Auth** nommé « DocuMind API (X-API-Key) » : nom `X-API-Key`, valeur = la clé générée dans l'onglet **Administration** pour un compte de rôle « Service (n8n) ».
+
 ## Tests
 
 ```powershell
@@ -188,7 +201,7 @@ cd backend
 python -m pytest
 ```
 
-87 tests : catalogue, contrôles métier, classification, extraction, assistant RAG et API de bout en bout. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
+107 tests : catalogue, contrôles métier, classification, extraction, assistant RAG, API de bout en bout, authentification, rôles et isolation des documents entre utilisateurs. Ils tournent sur une base PostgreSQL séparée (`documind_test`) et **n'appellent jamais Gemini** (réponses simulées). GitHub Actions les lance à chaque push sur `main` et sur chaque Pull Request.
 
 ## Structure du projet
 
@@ -196,8 +209,9 @@ python -m pytest
 documind-ai/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            routes : documents, catégories, statistiques
-│   │   ├── models/         tables : documents, corrections
+│   │   ├── api/            routes : authentification, documents, catégories, statistiques, assistant
+│   │   ├── models/         tables : documents, corrections, utilisateurs, clés d'API, journal d'audit
+│   │   ├── security.py     jetons, mots de passe, rôles, isolation des documents
 │   │   ├── services/       OCR, classification, extraction, assistant RAG, appel à Gemini
 │   │   ├── categories.py   catalogue des 32 catégories
 │   │   ├── db.py
@@ -211,6 +225,24 @@ documind-ai/
 ├── docker-compose.yml      PostgreSQL + n8n
 └── INSTALLATION.md
 ```
+
+## Authentification et rôles
+
+- **Connexion** : identifiant + mot de passe ; l'API renvoie un **jeton JWT** signé (PyJWT, HS256), valable 2 heures (`ACCESS_TOKEN_MINUTES`). Le secret de signature est `JWT_SECRET` dans `.env`.
+- **Mots de passe** : jamais stockés, seulement leur empreinte **Argon2id** (pwdlib). 8 caractères minimum, lettres et chiffres.
+- **Anti-force brute** : après 5 échecs consécutifs, le compte est bloqué 15 minutes. Le message d'erreur est le même que le compte existe ou non.
+- **Révocation immédiate** : changer son mot de passe, changer de rôle ou désactiver un compte invalide tous ses jetons.
+- **n8n** : compte de rôle « service » avec une **clé d'API** (en-tête `X-API-Key`) ; seule l'empreinte SHA-256 de la clé est stockée.
+- **Journal d'audit** : connexions (réussies, échouées, bloquées), imports, corrections, validations, suppressions, gestion des comptes.
+
+| Rôle | Documents visibles | Importer, corriger, valider, supprimer | Gérer les comptes |
+|---|---|---|---|
+| Administrateur | Tous | Oui | Oui |
+| Utilisateur | Les siens | Oui (les siens) | Non |
+| Lecteur | Tous | Non (lecture seule) | Non |
+| Service (n8n) | Les siens | Importer et relancer les extractions | Non |
+
+**Isolation des documents** : chaque document a un propriétaire. Un utilisateur ne peut ni voir, ni exporter, ni modifier les documents d'un autre (réponse 404 : l'API ne révèle même pas qu'ils existent). L'isolation s'applique aussi à l'**assistant** (calculs SQL et recherche dans les extraits), au **tableau de bord** et à la **détection des doublons**. Des tests le vérifient, par exemple : « le chatbot de A ne lit jamais les extraits de B ».
 
 ## Confidentialité
 

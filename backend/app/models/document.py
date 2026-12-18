@@ -1,6 +1,6 @@
 ﻿from datetime import datetime
 
-from sqlalchemy import DateTime, Float, Integer, String, Text, func
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -38,6 +38,7 @@ class Document(Base):
     processing_time_ms: Mapped[int | None] = mapped_column(Integer)  # temps total
     file_hash: Mapped[str | None] = mapped_column(String(64), index=True)   # empreinte SHA-256 du fichier
     duplicate_of: Mapped[int | None] = mapped_column(Integer)              # id de l'original si doublon
+    owner_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)  # qui l'a importé
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

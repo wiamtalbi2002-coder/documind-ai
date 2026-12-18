@@ -9,3 +9,5 @@ pytesseract
 pillow
 google-genai
 pgvector
+pyjwt
+pwdlib[argon2]
