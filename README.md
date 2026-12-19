@@ -283,9 +283,9 @@ L'assistant analyse d'abord chaque question avec Gemini (sortie JSON imposée) e
 
 ## Équipe
 
-- Wiam Talbi — [@wiamtalbi2002-coder](https://github.com/wiamtalbi2002-coder)
-- [Nom du membre 2]
-- [Nom du membre 3]
-- [Nom du membre 4]
-- [Nom du membre 5]
-- [Nom du membre 6]
+- Wiam Talbi Alami Idrissi — [@wiamtalbi2002-coder](https://github.com/wiamtalbi2002-coder)
+- Salma Elfataoui — [@salivx](https://github.com/salivx)
+- Mohammed Manour
+- Youssef Ould Bouya
+- Othmane El Kiassi
+- Kenza Galmani
