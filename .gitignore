@@ -223,3 +223,9 @@ __marimo__/
 uploads/
 data/samples/*
 !data/samples/.gitkeep
+
+# mots de passe provisoires des comptes (ne jamais versionner)
+comptes_documind*.txt
+outils/creer_comptes_equipe.log
+_git_*.bat
+_git_*.log
