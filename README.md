@@ -288,4 +288,3 @@ L'assistant analyse d'abord chaque question avec Gemini (sortie JSON imposée) e
 - Mohammed Manour — [@manourmohammed](https://github.com/manourmohammed)
 - Youssef Ould Bouya — [@Youssef-olb10](https://github.com/Youssef-olb10)
 - Othmane El Kiassi — [@Othmaneelkiassi](https://github.com/Othmaneelkiassi)
-- Kenza Galmani — [@Kenzagl](https://github.com/Kenzagl)

@@ -234,3 +234,5 @@ _n8n_*.log
 n8n/_credential_tmp.json
 n8n/_relance_tmp.json
 _n8n_*.js
+_desactiver_*.py
+_kenza.*
